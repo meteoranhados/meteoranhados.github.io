@@ -1,10 +1,10 @@
 {
-  "generated_utc": "2026-11-30T00:01:53+00:00",
+  "generated_utc": "2026-12-01T00:02:00+00:00",
   "metadata": {
     "label": "Referência da estação 2022–presente",
     "not_a_climatological_normal": true,
     "available_from": "2022-01-01",
-    "latest_closed_day": "2026-11-29",
+    "latest_closed_day": "2026-11-30",
     "temperature_monthly_method": "Média dos meses fechados que não tenham >3 falhas consecutivas nem >5 falhas no total.",
     "precipitation_monthly_method": "Total mensal entra apenas com todos os dias presentes; não é feito preenchimento por modelo/reanálise.",
     "count_index_method": "Nos meses termicamente válidos com falhas toleradas, índices de contagem são ajustados proporcionalmente aos dias disponíveis.",
@@ -729,42 +729,45 @@
       "month": 11,
       "month_name": "Novembro",
       "station": {
-        "tmax_mean_c": 13.78,
-        "tmean_c": 9.87,
-        "tmin_mean_c": 6.6,
+        "tmax_mean_c": 13.7,
+        "tmean_c": 9.91,
+        "tmin_mean_c": 6.78,
         "tropical_nights": 0.0,
-        "frost_days": 0.75,
-        "tmin_le_0": 0.75,
+        "frost_days": 0.6,
+        "tmin_le_0": 0.8,
         "tmax_ge_25": 0.0,
         "tmax_ge_30": 0.0,
         "tmax_gt_35": 0.0,
         "tmax_ge_40": 0.0,
-        "precip_mm": 164.7,
-        "rain_days": 12.33,
-        "rain_gt_10": 5.33,
-        "rain_gt_20": 2.67,
-        "rain_gt_30": 1.33
+        "precip_mm": 181.95,
+        "rain_days": 13.75,
+        "rain_gt_10": 6.25,
+        "rain_gt_20": 3,
+        "rain_gt_30": 1.5
       },
       "temperature_years_used": [
         2022,
         2023,
         2024,
-        2025
+        2025,
+        2026
       ],
-      "temperature_sample_count": 4,
+      "temperature_sample_count": 5,
       "precipitation_years_used": [
         2022,
         2023,
-        2025
+        2025,
+        2026
       ],
-      "precipitation_sample_count": 3,
+      "precipitation_sample_count": 4,
       "years_used": [
         2022,
         2023,
         2024,
-        2025
+        2025,
+        2026
       ],
-      "sample_count": 4,
+      "sample_count": 5,
       "excluded_temperature_years": [],
       "excluded_precipitation_years": [
         {
@@ -786,11 +789,11 @@
         "rain_gt_30": 0.17
       },
       "difference_station_vs_1991_2020": {
-        "tmax_c": 1.94,
-        "tmean_c": 1.94,
-        "tmin_c": 2.58,
-        "precip_mm": 96.2,
-        "precip_pct_normal": 240.4
+        "tmax_c": 1.86,
+        "tmean_c": 1.98,
+        "tmin_c": 2.76,
+        "precip_mm": 113.45,
+        "precip_pct_normal": 265.6
       }
     },
     "12": {
@@ -969,26 +972,27 @@
       "season_key": "autumn",
       "season_name": "Outono",
       "station": {
-        "tmax_mean_c": 19.84,
-        "tmean_c": 14.35,
-        "tmin_mean_c": 9.96,
-        "precip_mm": 428.5,
-        "tropical_nights": 0,
+        "tmax_mean_c": 20.39,
+        "tmean_c": 14.92,
+        "tmin_mean_c": 10.44,
+        "precip_mm": 339.6,
+        "tropical_nights": 1,
         "frost_days": 0,
-        "tmin_le_0": 0,
+        "tmin_le_0": 0.5,
         "tmax_ge_25": 27,
-        "tmax_ge_30": 3,
-        "tmax_gt_35": 0,
+        "tmax_ge_30": 8,
+        "tmax_gt_35": 0.5,
         "tmax_ge_40": 0,
-        "rain_days": 35,
-        "rain_gt_10": 16,
-        "rain_gt_20": 9,
+        "rain_days": 28.5,
+        "rain_gt_10": 12.5,
+        "rain_gt_20": 6.5,
         "rain_gt_30": 2
       },
       "season_years_used": [
-        2023
+        2023,
+        2026
       ],
-      "sample_count": 1,
+      "sample_count": 2,
       "excluded_seasons": [
         {
           "season_year": 2022,
@@ -1008,7 +1012,7 @@
   "annual_profile": {
     "tmax_mean_c": 19.78,
     "tmean_c": 13.76,
-    "tmin_mean_c": 8.45,
-    "precip_mm": 956.73
+    "tmin_mean_c": 8.46,
+    "precip_mm": 973.98
   }
 }
