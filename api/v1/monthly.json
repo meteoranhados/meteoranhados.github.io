@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-01T00:02:00+00:00",
+  "generated_utc": "2026-12-02T00:01:35+00:00",
   "months": [
     {
       "start": "2022-01-01",
@@ -8005,6 +8005,126 @@
       },
       "precipitation_quality": {
         "valid": true,
+        "rule": "total mensal da estação apenas com 0 dias em falta",
+        "missing_days": 0
+      }
+    },
+    {
+      "start": "2026-12-01",
+      "end": "2026-12-01",
+      "days_expected": 1,
+      "days_available": 1,
+      "coverage_pct": 100.0,
+      "missing_day_count": 0,
+      "missing_days": [],
+      "complete": true,
+      "comparison_eligible": true,
+      "observed": {
+        "tmax_mean_c": 5.7,
+        "tmean_c": 5.2,
+        "tmin_mean_c": 4.7,
+        "precip_mm": 0.0,
+        "tropical_nights": 0,
+        "frost_days": 0,
+        "tmin_le_0": 0,
+        "tmax_ge_25": 0,
+        "tmax_ge_30": 0,
+        "tmax_gt_35": 0,
+        "tmax_ge_40": 0,
+        "rain_days": 0,
+        "rain_gt_10": 0,
+        "rain_gt_20": 0,
+        "rain_gt_30": 0,
+        "heatwave_days": 0,
+        "coldwave_days": 0,
+        "et_mm": 0.21,
+        "sunshine_hours": 0.0,
+        "heating_degree_days": 13.1,
+        "cooling_degree_days": 0.0,
+        "chill_hours_season_end": 159.4
+      },
+      "normal_1991_2020_same_period": {
+        "tmax_mean_c": 8.77,
+        "tmean_c": 5.32,
+        "tmin_mean_c": 1.88,
+        "precip_mm": 78.9,
+        "tropical_nights": 0.0,
+        "cold_hours": 17.47,
+        "frost_days": 0.27,
+        "tmax_gt_35": 0.0,
+        "rain_days": 0.27,
+        "rain_gt_10": 0.09,
+        "rain_gt_20": 0.03,
+        "rain_gt_30": 0.01
+      },
+      "anomaly": {
+        "tmax_c": -3.07,
+        "tmean_c": -0.12,
+        "tmin_c": 2.82,
+        "precip_mm": -78.9,
+        "precip_pct_normal": 0.0
+      },
+      "quadrant_simple": "frio / seco",
+      "extremes": {
+        "tmax_absolute": {
+          "value_c": 5.7,
+          "date": "2026-12-01"
+        },
+        "tmin_absolute": {
+          "value_c": 4.7,
+          "date": "2026-12-01"
+        },
+        "max_daily_precip": {
+          "value_mm": 0.0,
+          "date": "2026-12-01"
+        }
+      },
+      "rolling_precip_max": {
+        "1": {
+          "window_days": 1,
+          "precip_mm": 0.0,
+          "start": "2026-12-01",
+          "end": "2026-12-01"
+        },
+        "3": null,
+        "5": null,
+        "10": null
+      },
+      "dry_spell": {
+        "threshold_mm": 1.0,
+        "definition": "dia seco: precipitação < 1 mm",
+        "current_streak_days": 1,
+        "current_streak_start": "2026-12-01",
+        "max_streak_days": 1,
+        "max_streak_start": "2026-12-01",
+        "max_streak_end": "2026-12-01"
+      },
+      "normal_1991_2020_until_date": {
+        "precip_mm": 2.55,
+        "comparison_end": "2026-12-01",
+        "method": "normal mensal repartida uniformemente por dias; aproximação, não normal diária observada"
+      },
+      "normal_1991_2020_full_month": {
+        "precip_mm": 78.9,
+        "month": 12,
+        "reference_period": "1991-2020"
+      },
+      "precip_reference_basis": "full_calendar_month",
+      "year": 2026,
+      "month": 12,
+      "month_name": "Dezembro",
+      "calendar_period_complete": false,
+      "max_consecutive_missing_days": 0,
+      "temperature_month_valid": false,
+      "precipitation_month_valid": false,
+      "temperature_quality": {
+        "valid": false,
+        "rule": "<=5 dias em falta no total e <=3 consecutivos",
+        "missing_days": 0,
+        "max_consecutive_missing_days": 0
+      },
+      "precipitation_quality": {
+        "valid": false,
         "rule": "total mensal da estação apenas com 0 dias em falta",
         "missing_days": 0
       }

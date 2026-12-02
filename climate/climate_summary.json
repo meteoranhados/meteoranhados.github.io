@@ -1,14 +1,14 @@
 {
   "engine_version": "3.3.1",
-  "generated_utc": "2026-12-01T23:55:17+00:00",
+  "generated_utc": "2026-12-02T00:05:39+00:00",
   "station": "Ranhados",
   "reference_period": "1991-2020",
-  "source_last_closed_day": "2026-11-30",
+  "source_last_closed_day": "2026-12-01",
   "live": {
-    "date": "2026-12-01",
-    "tmin": 4.7,
-    "tmax": 5.7,
-    "tmean": 5.2,
+    "date": "2026-12-02",
+    "tmin": 4.8,
+    "tmax": 4.8,
+    "tmean": 4.8,
     "rain": 0.0,
     "provisional": true,
     "source": "Cumulus MX Local API"
@@ -52,7 +52,7 @@
   "current_dry_spell": {
     "threshold_mm": 1.0,
     "definition": "dia seco: precipitação < 1 mm",
-    "current_streak_days": 4,
+    "current_streak_days": 5,
     "current_streak_start": "2026-11-27",
     "max_streak_days": 81,
     "max_streak_start": "2023-06-13",
@@ -61,179 +61,165 @@
   "current_year_dry_spell": {
     "threshold_mm": 1.0,
     "definition": "dia seco: precipitação < 1 mm",
-    "current_streak_days": 4,
+    "current_streak_days": 5,
     "current_streak_start": "2026-11-27",
     "max_streak_days": 66,
     "max_streak_start": "2026-06-18",
     "max_streak_end": "2026-08-22"
   },
   "current_month": {
-    "start": "2026-11-01",
-    "end": "2026-11-30",
-    "days_expected": 30,
-    "days_available": 30,
+    "start": "2026-12-01",
+    "end": "2026-12-01",
+    "days_expected": 1,
+    "days_available": 1,
     "coverage_pct": 100.0,
     "missing_day_count": 0,
     "missing_days": [],
     "complete": true,
     "comparison_eligible": true,
     "observed": {
-      "tmax_mean_c": 13.38,
-      "tmean_c": 10.09,
-      "tmin_mean_c": 7.49,
-      "precip_mm": 233.7,
+      "tmax_mean_c": 5.7,
+      "tmean_c": 5.2,
+      "tmin_mean_c": 4.7,
+      "precip_mm": 0.0,
       "tropical_nights": 0,
       "frost_days": 0,
-      "tmin_le_0": 1,
+      "tmin_le_0": 0,
       "tmax_ge_25": 0,
       "tmax_ge_30": 0,
       "tmax_gt_35": 0,
       "tmax_ge_40": 0,
-      "rain_days": 18,
-      "rain_gt_10": 9,
-      "rain_gt_20": 4,
-      "rain_gt_30": 2,
+      "rain_days": 0,
+      "rain_gt_10": 0,
+      "rain_gt_20": 0,
+      "rain_gt_30": 0,
       "heatwave_days": 0,
       "coldwave_days": 0,
-      "et_mm": 20.75,
-      "sunshine_hours": 56.8,
-      "heating_degree_days": 246.3,
+      "et_mm": 0.21,
+      "sunshine_hours": 0.0,
+      "heating_degree_days": 13.1,
       "cooling_degree_days": 0.0,
-      "chill_hours_season_end": 135.3
+      "chill_hours_season_end": 159.4
     },
     "normal_1991_2020_same_period": {
-      "tmax_mean_c": 11.84,
-      "tmean_c": 7.93,
-      "tmin_mean_c": 4.02,
-      "precip_mm": 68.5,
+      "tmax_mean_c": 8.77,
+      "tmean_c": 5.32,
+      "tmin_mean_c": 1.88,
+      "precip_mm": 78.9,
       "tropical_nights": 0.0,
-      "cold_hours": 338.7,
-      "frost_days": 2.97,
+      "cold_hours": 17.47,
+      "frost_days": 0.27,
       "tmax_gt_35": 0.0,
-      "rain_days": 8.63,
-      "rain_gt_10": 2.27,
-      "rain_gt_20": 0.77,
-      "rain_gt_30": 0.17
+      "rain_days": 0.27,
+      "rain_gt_10": 0.09,
+      "rain_gt_20": 0.03,
+      "rain_gt_30": 0.01
     },
     "anomaly": {
-      "tmax_c": 1.54,
-      "tmean_c": 2.16,
-      "tmin_c": 3.47,
-      "precip_mm": 165.2,
-      "precip_pct_normal": 341.2
+      "tmax_c": -3.07,
+      "tmean_c": -0.12,
+      "tmin_c": 2.82,
+      "precip_mm": -78.9,
+      "precip_pct_normal": 0.0
     },
-    "quadrant_simple": "quente / chuvoso",
+    "quadrant_simple": "frio / seco",
     "extremes": {
       "tmax_absolute": {
-        "value_c": 18.5,
-        "date": "2026-11-01"
+        "value_c": 5.7,
+        "date": "2026-12-01"
       },
       "tmin_absolute": {
-        "value_c": 0.0,
-        "date": "2026-11-05"
+        "value_c": 4.7,
+        "date": "2026-12-01"
       },
       "max_daily_precip": {
-        "value_mm": 44.7,
-        "date": "2026-11-21"
+        "value_mm": 0.0,
+        "date": "2026-12-01"
       }
     },
     "rolling_precip_max": {
       "1": {
         "window_days": 1,
-        "precip_mm": 44.7,
-        "start": "2026-11-21",
-        "end": "2026-11-21"
+        "precip_mm": 0.0,
+        "start": "2026-12-01",
+        "end": "2026-12-01"
       },
-      "3": {
-        "window_days": 3,
-        "precip_mm": 89.7,
-        "start": "2026-11-09",
-        "end": "2026-11-11"
-      },
-      "5": {
-        "window_days": 5,
-        "precip_mm": 113.0,
-        "start": "2026-11-09",
-        "end": "2026-11-13"
-      },
-      "10": {
-        "window_days": 10,
-        "precip_mm": 156.0,
-        "start": "2026-11-09",
-        "end": "2026-11-18"
-      }
+      "3": null,
+      "5": null,
+      "10": null
     },
     "dry_spell": {
       "threshold_mm": 1.0,
       "definition": "dia seco: precipitação < 1 mm",
-      "current_streak_days": 4,
-      "current_streak_start": "2026-11-27",
-      "max_streak_days": 5,
-      "max_streak_start": "2026-11-01",
-      "max_streak_end": "2026-11-05"
+      "current_streak_days": 1,
+      "current_streak_start": "2026-12-01",
+      "max_streak_days": 1,
+      "max_streak_start": "2026-12-01",
+      "max_streak_end": "2026-12-01"
     },
     "normal_1991_2020_until_date": {
-      "precip_mm": 68.5,
-      "comparison_end": "2026-11-30",
+      "precip_mm": 2.55,
+      "comparison_end": "2026-12-01",
       "method": "normal mensal repartida uniformemente por dias; aproximação, não normal diária observada"
     },
     "normal_1991_2020_full_month": {
-      "precip_mm": 68.5,
-      "month": 11,
+      "precip_mm": 78.9,
+      "month": 12,
       "reference_period": "1991-2020"
     },
     "precip_reference_basis": "full_calendar_month",
     "year": 2026,
-    "month": 11,
-    "month_name": "Novembro",
-    "calendar_period_complete": true,
+    "month": 12,
+    "month_name": "Dezembro",
+    "calendar_period_complete": false,
     "max_consecutive_missing_days": 0,
-    "temperature_month_valid": true,
-    "precipitation_month_valid": true,
+    "temperature_month_valid": false,
+    "precipitation_month_valid": false,
     "temperature_quality": {
-      "valid": true,
+      "valid": false,
       "rule": "<=5 dias em falta no total e <=3 consecutivos",
       "missing_days": 0,
       "max_consecutive_missing_days": 0
     },
     "precipitation_quality": {
-      "valid": true,
+      "valid": false,
       "rule": "total mensal da estação apenas com 0 dias em falta",
       "missing_days": 0
     }
   },
   "current_month_station_reference_prior_years": {
-    "sample_count": 3,
+    "sample_count": 4,
     "years_used": [
       2022,
       2023,
+      2024,
       2025
     ],
     "observed_average": {
-      "tmax_mean_c": 13.37,
-      "tmean_c": 9.43,
-      "tmin_mean_c": 6.06,
-      "precip_mm": 164.7,
-      "sunshine_hours": 38.27,
-      "et_mm": 8.62,
-      "heating_degree_days": 127.7,
+      "tmax_mean_c": 11.35,
+      "tmean_c": 7.15,
+      "tmin_mean_c": 3.57,
+      "precip_mm": 0.12,
+      "sunshine_hours": 1.8,
+      "et_mm": 0.3,
+      "heating_degree_days": 7.72,
       "cooling_degree_days": 0.0
     }
   },
   "current_year": {
     "start": "2026-01-01",
-    "end": "2026-11-30",
-    "days_expected": 334,
-    "days_available": 334,
+    "end": "2026-12-01",
+    "days_expected": 335,
+    "days_available": 335,
     "coverage_pct": 100.0,
     "missing_day_count": 0,
     "missing_days": [],
     "complete": true,
     "comparison_eligible": true,
     "observed": {
-      "tmax_mean_c": 21.01,
-      "tmean_c": 15.19,
-      "tmin_mean_c": 10.14,
+      "tmax_mean_c": 20.96,
+      "tmean_c": 15.16,
+      "tmin_mean_c": 10.12,
       "precip_mm": 1026.2,
       "tropical_nights": 8,
       "frost_days": 5,
@@ -248,34 +234,34 @@
       "rain_gt_30": 7,
       "heatwave_days": 48,
       "coldwave_days": 0,
-      "et_mm": 870.17,
+      "et_mm": 870.38,
       "sunshine_hours": 1866.9,
-      "heating_degree_days": 1685.1,
+      "heating_degree_days": 1698.2,
       "cooling_degree_days": 649.0,
-      "chill_hours_season_end": 135.3,
+      "chill_hours_season_end": 159.4,
       "heatwave_days_pct_annual_normal": 160.0,
       "coldwave_days_pct_annual_normal": 0.0
     },
     "normal_1991_2020_same_period": {
-      "tmax_mean_c": 18.93,
-      "tmean_c": 13.12,
-      "tmin_mean_c": 7.31,
-      "precip_mm": 511.8,
+      "tmax_mean_c": 18.9,
+      "tmean_c": 13.09,
+      "tmin_mean_c": 7.29,
+      "precip_mm": 514.35,
       "tropical_nights": 1.8,
-      "cold_hours": 2098.97,
-      "frost_days": 27.46,
+      "cold_hours": 2116.44,
+      "frost_days": 27.73,
       "tmax_gt_35": 3.76,
-      "rain_days": 67.48,
-      "rain_gt_10": 15.78,
-      "rain_gt_20": 4.88,
-      "rain_gt_30": 1.5
+      "rain_days": 67.75,
+      "rain_gt_10": 15.87,
+      "rain_gt_20": 4.91,
+      "rain_gt_30": 1.51
     },
     "anomaly": {
-      "tmax_c": 2.08,
+      "tmax_c": 2.06,
       "tmean_c": 2.07,
       "tmin_c": 2.83,
-      "precip_mm": 514.4,
-      "precip_pct_normal": 200.5
+      "precip_mm": 511.85,
+      "precip_pct_normal": 199.5
     },
     "quadrant_simple": "quente / chuvoso",
     "extremes": {
@@ -321,17 +307,17 @@
     "dry_spell": {
       "threshold_mm": 1.0,
       "definition": "dia seco: precipitação < 1 mm",
-      "current_streak_days": 4,
+      "current_streak_days": 5,
       "current_streak_start": "2026-11-27",
       "max_streak_days": 66,
       "max_streak_start": "2026-06-18",
       "max_streak_end": "2026-08-22"
     },
     "temperature_normal_observed_dates": {
-      "tmax_mean_c": 18.93,
-      "tmean_c": 13.12,
-      "tmin_mean_c": 7.31,
-      "days_matched": 334,
+      "tmax_mean_c": 18.9,
+      "tmean_c": 13.09,
+      "tmin_mean_c": 7.29,
+      "days_matched": 335,
       "method": "normal mensal 1991–2020 ponderada apenas pelas datas observadas"
     },
     "year": 2026,
@@ -366,17 +352,17 @@
       2025
     ],
     "sample_year_count": 4,
-    "calendar_days_expected": 334,
-    "calendar_days_with_reference": 334,
+    "calendar_days_expected": 335,
+    "calendar_days_with_reference": 335,
     "reference_coverage_pct": 100.0,
     "daily_sample_count_min": 2,
     "daily_sample_count_max": 4,
     "daily_sample_count_mean": 3.9,
     "observed_reference": {
-      "tmax_mean_c": 20.67,
-      "tmean_c": 14.23,
-      "tmin_mean_c": 8.54,
-      "precip_mm": 786.84,
+      "tmax_mean_c": 20.64,
+      "tmean_c": 14.21,
+      "tmin_mean_c": 8.52,
+      "precip_mm": 786.97,
       "tropical_nights": 4.67,
       "frost_days": 24.5,
       "tmax_ge_25": 108.17,
@@ -390,10 +376,10 @@
     }
   },
   "current_year_difference_vs_station_reference": {
-    "tmax_c": 0.34,
-    "tmean_c": 0.96,
+    "tmax_c": 0.32,
+    "tmean_c": 0.95,
     "tmin_c": 1.6,
-    "precip_mm": 239.36,
+    "precip_mm": 239.23,
     "precip_pct_reference": 130.4,
     "tropical_nights": 3.33,
     "frost_days": -19.5,
@@ -408,18 +394,18 @@
   },
   "current_hydrological_year": {
     "start": "2026-10-01",
-    "end": "2026-11-30",
-    "days_expected": 61,
-    "days_available": 61,
+    "end": "2026-12-01",
+    "days_expected": 62,
+    "days_available": 62,
     "coverage_pct": 100.0,
     "missing_day_count": 0,
     "missing_days": [],
     "complete": true,
     "comparison_eligible": true,
     "observed": {
-      "tmax_mean_c": 17.04,
-      "tmean_c": 12.39,
-      "tmin_mean_c": 8.68,
+      "tmax_mean_c": 16.86,
+      "tmean_c": 12.27,
+      "tmin_mean_c": 8.61,
       "precip_mm": 242.9,
       "tropical_nights": 0,
       "frost_days": 0,
@@ -434,32 +420,32 @@
       "rain_gt_30": 2,
       "heatwave_days": 7,
       "coldwave_days": 0,
-      "et_mm": 73.08,
+      "et_mm": 73.29,
       "sunshine_hours": 181.5,
-      "heating_degree_days": 378.3,
+      "heating_degree_days": 391.4,
       "cooling_degree_days": 17.3,
-      "chill_hours_season_end": 135.3
+      "chill_hours_season_end": 159.4
     },
     "normal_1991_2020_same_period": {
-      "tmax_mean_c": 14.96,
-      "tmean_c": 10.49,
-      "tmin_mean_c": 6.01,
-      "precip_mm": 142.6,
+      "tmax_mean_c": 14.86,
+      "tmean_c": 10.4,
+      "tmin_mean_c": 5.95,
+      "precip_mm": 145.15,
       "tropical_nights": 0.0,
-      "cold_hours": 429.0,
-      "frost_days": 3.3,
+      "cold_hours": 446.47,
+      "frost_days": 3.57,
       "tmax_gt_35": 0.0,
-      "rain_days": 17.0,
-      "rain_gt_10": 4.8,
-      "rain_gt_20": 1.6,
-      "rain_gt_30": 0.37
+      "rain_days": 17.27,
+      "rain_gt_10": 4.89,
+      "rain_gt_20": 1.63,
+      "rain_gt_30": 0.38
     },
     "anomaly": {
-      "tmax_c": 2.08,
-      "tmean_c": 1.9,
-      "tmin_c": 2.67,
-      "precip_mm": 100.3,
-      "precip_pct_normal": 170.3
+      "tmax_c": 2.0,
+      "tmean_c": 1.87,
+      "tmin_c": 2.66,
+      "precip_mm": 97.75,
+      "precip_pct_normal": 167.3
     },
     "quadrant_simple": "quente / chuvoso",
     "extremes": {
@@ -505,7 +491,7 @@
     "dry_spell": {
       "threshold_mm": 1.0,
       "definition": "dia seco: precipitação < 1 mm",
-      "current_streak_days": 4,
+      "current_streak_days": 5,
       "current_streak_start": "2026-11-27",
       "max_streak_days": 30,
       "max_streak_start": "2026-10-07",
@@ -536,6 +522,16 @@
         "normal_cumulative_mm": 142.6,
         "coverage_pct": 100.0,
         "partial_month": false
+      },
+      {
+        "month": 12,
+        "month_name": "Dez",
+        "year": 2026,
+        "end": "2026-12-01",
+        "observed_cumulative_mm": 242.9,
+        "normal_cumulative_mm": 145.15,
+        "coverage_pct": 100.0,
+        "partial_month": true
       }
     ]
   },
@@ -548,74 +544,67 @@
       "precip_mm": 973.98
     },
     "current_calendar_month": {
-      "month": 11,
-      "month_name": "Novembro",
+      "month": 12,
+      "month_name": "Dezembro",
       "station": {
-        "tmax_mean_c": 13.7,
-        "tmean_c": 9.91,
-        "tmin_mean_c": 6.78,
+        "tmax_mean_c": 9.39,
+        "tmean_c": 6.4,
+        "tmin_mean_c": 3.74,
         "tropical_nights": 0.0,
-        "frost_days": 0.6,
-        "tmin_le_0": 0.8,
+        "frost_days": 5.25,
+        "tmin_le_0": 5.5,
         "tmax_ge_25": 0.0,
         "tmax_ge_30": 0.0,
         "tmax_gt_35": 0.0,
         "tmax_ge_40": 0.0,
-        "precip_mm": 181.95,
-        "rain_days": 13.75,
-        "rain_gt_10": 6.25,
-        "rain_gt_20": 3,
-        "rain_gt_30": 1.5
+        "precip_mm": 108.2,
+        "rain_days": 10.5,
+        "rain_gt_10": 4.25,
+        "rain_gt_20": 1.5,
+        "rain_gt_30": 0.5
       },
       "temperature_years_used": [
         2022,
         2023,
         2024,
-        2025,
-        2026
+        2025
       ],
-      "temperature_sample_count": 5,
+      "temperature_sample_count": 4,
       "precipitation_years_used": [
         2022,
         2023,
-        2025,
-        2026
+        2024,
+        2025
       ],
       "precipitation_sample_count": 4,
       "years_used": [
         2022,
         2023,
         2024,
-        2025,
-        2026
+        2025
       ],
-      "sample_count": 5,
+      "sample_count": 4,
       "excluded_temperature_years": [],
-      "excluded_precipitation_years": [
-        {
-          "year": 2024,
-          "missing_days": 1
-        }
-      ],
+      "excluded_precipitation_years": [],
       "official_normal_1991_2020": {
-        "tmax_mean_c": 11.84,
-        "tmean_c": 7.93,
-        "tmin_mean_c": 4.02,
-        "precip_mm": 68.5,
+        "tmax_mean_c": 8.77,
+        "tmean_c": 5.32,
+        "tmin_mean_c": 1.88,
+        "precip_mm": 78.9,
         "tropical_nights": 0.0,
-        "frost_days": 2.97,
+        "frost_days": 8.43,
         "tmax_gt_35": 0.0,
-        "rain_days": 8.63,
-        "rain_gt_10": 2.27,
-        "rain_gt_20": 0.77,
-        "rain_gt_30": 0.17
+        "rain_days": 8.23,
+        "rain_gt_10": 2.7,
+        "rain_gt_20": 1.0,
+        "rain_gt_30": 0.33
       },
       "difference_station_vs_1991_2020": {
-        "tmax_c": 1.86,
-        "tmean_c": 1.98,
-        "tmin_c": 2.76,
-        "precip_mm": 113.45,
-        "precip_pct_normal": 265.6
+        "tmax_c": 0.62,
+        "tmean_c": 1.08,
+        "tmin_c": 1.86,
+        "precip_mm": 29.3,
+        "precip_pct_normal": 137.1
       }
     }
   },
@@ -636,7 +625,7 @@
     "coldwave_days": 18.0
   },
   "quality": {
-    "valid_days": 1763,
+    "valid_days": 1764,
     "missing_day_count": 32,
     "invalid_row_count": 0,
     "duplicate_count": 0
