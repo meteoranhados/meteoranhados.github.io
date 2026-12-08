@@ -1,16 +1,16 @@
 {
   "available": true,
-  "generated_utc": "2026-12-07T00:01:48+00:00",
+  "generated_utc": "2026-12-08T00:01:15+00:00",
   "metadata": {
     "unit": "km/h",
     "calm_threshold": 1.0,
     "log_directory": "/cumulus-data",
     "source": "Cumulus standard monthly log files",
     "file_count": 38,
-    "sample_count": 1225484,
+    "sample_count": 1226921,
     "invalid_row_count": 61,
     "first": "2023-11-20T11:36",
-    "last": "2026-12-07T00:01",
+    "last": "2026-12-08T00:01",
     "nominal_interval_minutes": 1,
     "bearing_current_pct": 100.0,
     "bearing_fallback_pct": 0.0,
@@ -390,13 +390,13 @@
       },
       {
         "file": "202612log.txt",
-        "valid_rows": 8642,
+        "valid_rows": 10079,
         "invalid_rows": 0,
         "first": "2026-12-01T00:00",
-        "last": "2026-12-07T00:01",
+        "last": "2026-12-08T00:01",
         "nominal_interval_minutes": 1,
-        "sample_density_pct": 100.0,
-        "largest_gap_minutes": 1.0
+        "sample_density_pct": 99.97,
+        "largest_gap_minutes": 4.0
       }
     ],
     "file_count": 38,
@@ -499,59 +499,59 @@
     ]
   },
   "overall": {
-    "sample_count": 1225484,
-    "day_count": 1089,
+    "sample_count": 1226921,
+    "day_count": 1090,
     "first": "2023-11-20T11:36",
-    "last": "2026-12-07T00:01",
+    "last": "2026-12-08T00:01",
     "avg_speed": 2.93,
     "avg_latest_speed": 4.96,
     "max_gust": 64.4,
     "max_gust_datetime": "2025-03-20T03:20",
     "calm_threshold": 1.0,
-    "calm_frequency_pct": 21.82,
+    "calm_frequency_pct": 21.84,
     "dominant_sector": "WNW",
-    "dominant_sector_frequency_pct": 8.66,
+    "dominant_sector_frequency_pct": 8.67,
     "rose": [
       {
         "sector": "N",
         "bearing_deg": 0.0,
-        "count": 24024,
+        "count": 24102,
         "frequency_pct": 1.96,
         "frequency_directional_pct": 2.51,
-        "mean_latest_speed": 6.6,
+        "mean_latest_speed": 6.59,
         "max_gust": 46.0
       },
       {
         "sector": "NNE",
         "bearing_deg": 22.5,
-        "count": 25168,
-        "frequency_pct": 2.05,
-        "frequency_directional_pct": 2.63,
-        "mean_latest_speed": 5.89,
+        "count": 25283,
+        "frequency_pct": 2.06,
+        "frequency_directional_pct": 2.64,
+        "mean_latest_speed": 5.88,
         "max_gust": 48.0
       },
       {
         "sector": "NE",
         "bearing_deg": 45.0,
-        "count": 33975,
+        "count": 34016,
         "frequency_pct": 2.77,
         "frequency_directional_pct": 3.55,
-        "mean_latest_speed": 5.78,
+        "mean_latest_speed": 5.77,
         "max_gust": 50.0
       },
       {
         "sector": "ENE",
         "bearing_deg": 67.5,
-        "count": 56491,
+        "count": 56541,
         "frequency_pct": 4.61,
         "frequency_directional_pct": 5.9,
-        "mean_latest_speed": 6.25,
+        "mean_latest_speed": 6.24,
         "max_gust": 52.0
       },
       {
         "sector": "E",
         "bearing_deg": 90.0,
-        "count": 61658,
+        "count": 61743,
         "frequency_pct": 5.03,
         "frequency_directional_pct": 6.44,
         "mean_latest_speed": 6.43,
@@ -560,17 +560,17 @@
       {
         "sector": "ESE",
         "bearing_deg": 112.5,
-        "count": 48617,
+        "count": 48672,
         "frequency_pct": 3.97,
-        "frequency_directional_pct": 5.07,
-        "mean_latest_speed": 6.83,
+        "frequency_directional_pct": 5.08,
+        "mean_latest_speed": 6.82,
         "max_gust": 64.4
       },
       {
         "sector": "SE",
         "bearing_deg": 135.0,
-        "count": 39294,
-        "frequency_pct": 3.21,
+        "count": 39309,
+        "frequency_pct": 3.2,
         "frequency_directional_pct": 4.1,
         "mean_latest_speed": 6.82,
         "max_gust": 56.8
@@ -578,7 +578,7 @@
       {
         "sector": "SSE",
         "bearing_deg": 157.5,
-        "count": 38826,
+        "count": 38833,
         "frequency_pct": 3.17,
         "frequency_directional_pct": 4.05,
         "mean_latest_speed": 6.77,
@@ -587,8 +587,8 @@
       {
         "sector": "S",
         "bearing_deg": 180.0,
-        "count": 62582,
-        "frequency_pct": 5.11,
+        "count": 62589,
+        "frequency_pct": 5.1,
         "frequency_directional_pct": 6.53,
         "mean_latest_speed": 6.49,
         "max_gust": 60.0
@@ -597,25 +597,25 @@
         "sector": "SSW",
         "bearing_deg": 202.5,
         "count": 73008,
-        "frequency_pct": 5.96,
-        "frequency_directional_pct": 7.62,
+        "frequency_pct": 5.95,
+        "frequency_directional_pct": 7.61,
         "mean_latest_speed": 6.39,
         "max_gust": 60.0
       },
       {
         "sector": "SW",
         "bearing_deg": 225.0,
-        "count": 81524,
-        "frequency_pct": 6.65,
-        "frequency_directional_pct": 8.51,
+        "count": 81525,
+        "frequency_pct": 6.64,
+        "frequency_directional_pct": 8.5,
         "mean_latest_speed": 6.16,
         "max_gust": 60.0
       },
       {
         "sector": "WSW",
         "bearing_deg": 247.5,
-        "count": 90763,
-        "frequency_pct": 7.41,
+        "count": 90764,
+        "frequency_pct": 7.4,
         "frequency_directional_pct": 9.47,
         "mean_latest_speed": 5.81,
         "max_gust": 60.0
@@ -623,60 +623,60 @@
       {
         "sector": "W",
         "bearing_deg": 270.0,
-        "count": 105187,
+        "count": 105284,
         "frequency_pct": 8.58,
         "frequency_directional_pct": 10.98,
-        "mean_latest_speed": 5.96,
+        "mean_latest_speed": 5.95,
         "max_gust": 60.0
       },
       {
         "sector": "WNW",
         "bearing_deg": 292.5,
-        "count": 106143,
-        "frequency_pct": 8.66,
-        "frequency_directional_pct": 11.08,
-        "mean_latest_speed": 6.04,
+        "count": 106345,
+        "frequency_pct": 8.67,
+        "frequency_directional_pct": 11.09,
+        "mean_latest_speed": 6.03,
         "max_gust": 57.0
       },
       {
         "sector": "NW",
         "bearing_deg": 315.0,
-        "count": 72121,
-        "frequency_pct": 5.89,
+        "count": 72204,
+        "frequency_pct": 5.88,
         "frequency_directional_pct": 7.53,
-        "mean_latest_speed": 6.98,
+        "mean_latest_speed": 6.97,
         "max_gust": 52.0
       },
       {
         "sector": "NNW",
         "bearing_deg": 337.5,
-        "count": 38646,
+        "count": 38703,
         "frequency_pct": 3.15,
-        "frequency_directional_pct": 4.03,
-        "mean_latest_speed": 7.47,
+        "frequency_directional_pct": 4.04,
+        "mean_latest_speed": 7.46,
         "max_gust": 52.0
       }
     ],
     "speed_bins": [
       {
         "label": "<1",
-        "count": 405632,
-        "frequency_pct": 33.1
+        "count": 405995,
+        "frequency_pct": 33.09
       },
       {
         "label": "1–5",
-        "count": 534721,
-        "frequency_pct": 43.63
+        "count": 535668,
+        "frequency_pct": 43.66
       },
       {
         "label": "5–10",
-        "count": 227344,
-        "frequency_pct": 18.55
+        "count": 227471,
+        "frequency_pct": 18.54
       },
       {
         "label": "10–20",
         "count": 56567,
-        "frequency_pct": 4.62
+        "frequency_pct": 4.61
       },
       {
         "label": "20–30",
@@ -693,169 +693,169 @@
       {
         "hour": 0,
         "label": "00h",
-        "samples": 50933,
+        "samples": 50993,
         "avg_speed": 2.44,
         "max_gust": 51.5
       },
       {
         "hour": 1,
         "label": "01h",
-        "samples": 50790,
+        "samples": 50850,
         "avg_speed": 2.41,
         "max_gust": 55.0
       },
       {
         "hour": 2,
         "label": "02h",
-        "samples": 50805,
+        "samples": 50865,
         "avg_speed": 2.29,
         "max_gust": 46.0
       },
       {
         "hour": 3,
         "label": "03h",
-        "samples": 50614,
+        "samples": 50674,
         "avg_speed": 2.29,
         "max_gust": 64.4
       },
       {
         "hour": 4,
         "label": "04h",
-        "samples": 50505,
+        "samples": 50565,
         "avg_speed": 2.26,
         "max_gust": 56.8
       },
       {
         "hour": 5,
         "label": "05h",
-        "samples": 50417,
+        "samples": 50477,
         "avg_speed": 2.11,
         "max_gust": 46.0
       },
       {
         "hour": 6,
         "label": "06h",
-        "samples": 50266,
+        "samples": 50326,
         "avg_speed": 1.97,
         "max_gust": 49.7
       },
       {
         "hour": 7,
         "label": "07h",
-        "samples": 50163,
+        "samples": 50223,
         "avg_speed": 2.12,
         "max_gust": 46.0
       },
       {
         "hour": 8,
         "label": "08h",
-        "samples": 49970,
-        "avg_speed": 2.48,
+        "samples": 50030,
+        "avg_speed": 2.47,
         "max_gust": 58.7
       },
       {
         "hour": 9,
         "label": "09h",
-        "samples": 50887,
+        "samples": 50947,
         "avg_speed": 3.11,
         "max_gust": 46.0
       },
       {
         "hour": 10,
         "label": "10h",
-        "samples": 51186,
+        "samples": 51246,
         "avg_speed": 3.51,
         "max_gust": 55.0
       },
       {
         "hour": 11,
         "label": "11h",
-        "samples": 51237,
+        "samples": 51297,
         "avg_speed": 3.79,
         "max_gust": 53.3
       },
       {
         "hour": 12,
         "label": "12h",
-        "samples": 51384,
-        "avg_speed": 4.04,
+        "samples": 51444,
+        "avg_speed": 4.03,
         "max_gust": 48.0
       },
       {
         "hour": 13,
         "label": "13h",
-        "samples": 51440,
+        "samples": 51500,
         "avg_speed": 4.06,
         "max_gust": 53.0
       },
       {
         "hour": 14,
         "label": "14h",
-        "samples": 51621,
+        "samples": 51681,
         "avg_speed": 4.01,
         "max_gust": 51.0
       },
       {
         "hour": 15,
         "label": "15h",
-        "samples": 51908,
+        "samples": 51968,
         "avg_speed": 3.87,
         "max_gust": 49.7
       },
       {
         "hour": 16,
         "label": "16h",
-        "samples": 51777,
+        "samples": 51837,
         "avg_speed": 3.62,
         "max_gust": 43.9
       },
       {
         "hour": 17,
         "label": "17h",
-        "samples": 51751,
-        "avg_speed": 3.4,
+        "samples": 51811,
+        "avg_speed": 3.39,
         "max_gust": 52.0
       },
       {
         "hour": 18,
         "label": "18h",
-        "samples": 51498,
+        "samples": 51555,
         "avg_speed": 3.12,
         "max_gust": 53.0
       },
       {
         "hour": 19,
         "label": "19h",
-        "samples": 51363,
+        "samples": 51423,
         "avg_speed": 2.86,
         "max_gust": 51.5
       },
       {
         "hour": 20,
         "label": "20h",
-        "samples": 51364,
+        "samples": 51424,
         "avg_speed": 2.63,
         "max_gust": 53.3
       },
       {
         "hour": 21,
         "label": "21h",
-        "samples": 51302,
+        "samples": 51362,
         "avg_speed": 2.63,
         "max_gust": 55.0
       },
       {
         "hour": 22,
         "label": "22h",
-        "samples": 51213,
+        "samples": 51273,
         "avg_speed": 2.61,
         "max_gust": 60.0
       },
       {
         "hour": 23,
         "label": "23h",
-        "samples": 51090,
-        "avg_speed": 2.55,
+        "samples": 51150,
+        "avg_speed": 2.54,
         "max_gust": 57.0
       }
     ],
@@ -1964,97 +1964,97 @@
       "quality": {}
     },
     "2026": {
-      "sample_count": 485648,
-      "day_count": 341,
+      "sample_count": 487085,
+      "day_count": 342,
       "first": "2026-01-01T00:00",
-      "last": "2026-12-07T00:01",
-      "avg_speed": 4.5,
-      "avg_latest_speed": 5.78,
+      "last": "2026-12-08T00:01",
+      "avg_speed": 4.49,
+      "avg_latest_speed": 5.77,
       "max_gust": 60.0,
       "max_gust_datetime": "2026-01-26T22:49",
       "calm_threshold": 1.0,
-      "calm_frequency_pct": 15.09,
+      "calm_frequency_pct": 15.16,
       "dominant_sector": "W",
       "dominant_sector_frequency_pct": 9.37,
       "rose": [
         {
           "sector": "N",
           "bearing_deg": 0.0,
-          "count": 10427,
-          "frequency_pct": 2.15,
-          "frequency_directional_pct": 2.53,
-          "mean_latest_speed": 7.91,
+          "count": 10505,
+          "frequency_pct": 2.16,
+          "frequency_directional_pct": 2.54,
+          "mean_latest_speed": 7.88,
           "max_gust": 46.0
         },
         {
           "sector": "NNE",
           "bearing_deg": 22.5,
-          "count": 13915,
-          "frequency_pct": 2.87,
-          "frequency_directional_pct": 3.37,
-          "mean_latest_speed": 7.07,
+          "count": 14030,
+          "frequency_pct": 2.88,
+          "frequency_directional_pct": 3.4,
+          "mean_latest_speed": 7.04,
           "max_gust": 48.0
         },
         {
           "sector": "NE",
           "bearing_deg": 45.0,
-          "count": 13941,
+          "count": 13982,
           "frequency_pct": 2.87,
           "frequency_directional_pct": 3.38,
-          "mean_latest_speed": 6.82,
+          "mean_latest_speed": 6.8,
           "max_gust": 50.0
         },
         {
           "sector": "ENE",
           "bearing_deg": 67.5,
-          "count": 23639,
-          "frequency_pct": 4.87,
+          "count": 23689,
+          "frequency_pct": 4.86,
           "frequency_directional_pct": 5.73,
-          "mean_latest_speed": 7.04,
+          "mean_latest_speed": 7.03,
           "max_gust": 52.0
         },
         {
           "sector": "E",
           "bearing_deg": 90.0,
-          "count": 26002,
-          "frequency_pct": 5.35,
+          "count": 26087,
+          "frequency_pct": 5.36,
           "frequency_directional_pct": 6.31,
-          "mean_latest_speed": 6.56,
+          "mean_latest_speed": 6.55,
           "max_gust": 48.0
         },
         {
           "sector": "ESE",
           "bearing_deg": 112.5,
-          "count": 22004,
+          "count": 22059,
           "frequency_pct": 4.53,
           "frequency_directional_pct": 5.34,
-          "mean_latest_speed": 7.05,
+          "mean_latest_speed": 7.04,
           "max_gust": 46.0
         },
         {
           "sector": "SE",
           "bearing_deg": 135.0,
-          "count": 19446,
+          "count": 19461,
           "frequency_pct": 4.0,
-          "frequency_directional_pct": 4.72,
+          "frequency_directional_pct": 4.71,
           "mean_latest_speed": 7.09,
           "max_gust": 50.0
         },
         {
           "sector": "SSE",
           "bearing_deg": 157.5,
-          "count": 21000,
-          "frequency_pct": 4.32,
-          "frequency_directional_pct": 5.09,
+          "count": 21007,
+          "frequency_pct": 4.31,
+          "frequency_directional_pct": 5.08,
           "mean_latest_speed": 6.55,
           "max_gust": 53.0
         },
         {
           "sector": "S",
           "bearing_deg": 180.0,
-          "count": 32417,
-          "frequency_pct": 6.67,
-          "frequency_directional_pct": 7.86,
+          "count": 32424,
+          "frequency_pct": 6.66,
+          "frequency_directional_pct": 7.85,
           "mean_latest_speed": 5.79,
           "max_gust": 60.0
         },
@@ -2062,86 +2062,86 @@
           "sector": "SSW",
           "bearing_deg": 202.5,
           "count": 34257,
-          "frequency_pct": 7.05,
-          "frequency_directional_pct": 8.31,
+          "frequency_pct": 7.03,
+          "frequency_directional_pct": 8.29,
           "mean_latest_speed": 5.74,
           "max_gust": 60.0
         },
         {
           "sector": "SW",
           "bearing_deg": 225.0,
-          "count": 35614,
-          "frequency_pct": 7.33,
-          "frequency_directional_pct": 8.64,
+          "count": 35615,
+          "frequency_pct": 7.31,
+          "frequency_directional_pct": 8.62,
           "mean_latest_speed": 6.21,
           "max_gust": 60.0
         },
         {
           "sector": "WSW",
           "bearing_deg": 247.5,
-          "count": 40709,
-          "frequency_pct": 8.38,
-          "frequency_directional_pct": 9.87,
+          "count": 40710,
+          "frequency_pct": 8.36,
+          "frequency_directional_pct": 9.85,
           "mean_latest_speed": 6.21,
           "max_gust": 60.0
         },
         {
           "sector": "W",
           "bearing_deg": 270.0,
-          "count": 45523,
+          "count": 45620,
           "frequency_pct": 9.37,
           "frequency_directional_pct": 11.04,
-          "mean_latest_speed": 6.52,
+          "mean_latest_speed": 6.51,
           "max_gust": 60.0
         },
         {
           "sector": "WNW",
           "bearing_deg": 292.5,
-          "count": 36174,
-          "frequency_pct": 7.45,
-          "frequency_directional_pct": 8.77,
-          "mean_latest_speed": 7.72,
+          "count": 36376,
+          "frequency_pct": 7.47,
+          "frequency_directional_pct": 8.8,
+          "mean_latest_speed": 7.69,
           "max_gust": 57.0
         },
         {
           "sector": "NW",
           "bearing_deg": 315.0,
-          "count": 24457,
+          "count": 24540,
           "frequency_pct": 5.04,
-          "frequency_directional_pct": 5.93,
-          "mean_latest_speed": 8.73,
+          "frequency_directional_pct": 5.94,
+          "mean_latest_speed": 8.71,
           "max_gust": 52.0
         },
         {
           "sector": "NNW",
           "bearing_deg": 337.5,
-          "count": 12822,
+          "count": 12879,
           "frequency_pct": 2.64,
-          "frequency_directional_pct": 3.11,
-          "mean_latest_speed": 8.93,
+          "frequency_directional_pct": 3.12,
+          "mean_latest_speed": 8.9,
           "max_gust": 52.0
         }
       ],
       "speed_bins": [
         {
           "label": "<1",
-          "count": 49476,
-          "frequency_pct": 10.19
+          "count": 49839,
+          "frequency_pct": 10.23
         },
         {
           "label": "1–5",
-          "count": 231813,
-          "frequency_pct": 47.73
+          "count": 232760,
+          "frequency_pct": 47.79
         },
         {
           "label": "5–10",
-          "count": 161242,
-          "frequency_pct": 33.2
+          "count": 161369,
+          "frequency_pct": 33.13
         },
         {
           "label": "10–20",
           "count": 42277,
-          "frequency_pct": 8.71
+          "frequency_pct": 8.68
         },
         {
           "label": "20–30",
@@ -2158,169 +2158,169 @@
         {
           "hour": 0,
           "label": "00h",
-          "samples": 20255,
+          "samples": 20315,
           "avg_speed": 3.68,
           "max_gust": 46.0
         },
         {
           "hour": 1,
           "label": "01h",
-          "samples": 20282,
-          "avg_speed": 3.64,
+          "samples": 20342,
+          "avg_speed": 3.63,
           "max_gust": 48.0
         },
         {
           "hour": 2,
           "label": "02h",
-          "samples": 20303,
-          "avg_speed": 3.55,
+          "samples": 20363,
+          "avg_speed": 3.54,
           "max_gust": 46.0
         },
         {
           "hour": 3,
           "label": "03h",
-          "samples": 20301,
-          "avg_speed": 3.55,
+          "samples": 20361,
+          "avg_speed": 3.54,
           "max_gust": 42.0
         },
         {
           "hour": 4,
           "label": "04h",
-          "samples": 20289,
+          "samples": 20349,
           "avg_speed": 3.49,
           "max_gust": 38.0
         },
         {
           "hour": 5,
           "label": "05h",
-          "samples": 20256,
-          "avg_speed": 3.2,
+          "samples": 20316,
+          "avg_speed": 3.19,
           "max_gust": 37.0
         },
         {
           "hour": 6,
           "label": "06h",
-          "samples": 20186,
-          "avg_speed": 3.0,
+          "samples": 20246,
+          "avg_speed": 2.99,
           "max_gust": 44.0
         },
         {
           "hour": 7,
           "label": "07h",
-          "samples": 20138,
-          "avg_speed": 3.32,
+          "samples": 20198,
+          "avg_speed": 3.31,
           "max_gust": 44.0
         },
         {
           "hour": 8,
           "label": "08h",
-          "samples": 20188,
-          "avg_speed": 3.91,
+          "samples": 20248,
+          "avg_speed": 3.9,
           "max_gust": 40.0
         },
         {
           "hour": 9,
           "label": "09h",
-          "samples": 20220,
-          "avg_speed": 4.81,
+          "samples": 20280,
+          "avg_speed": 4.8,
           "max_gust": 40.0
         },
         {
           "hour": 10,
           "label": "10h",
-          "samples": 20172,
+          "samples": 20232,
           "avg_speed": 5.35,
           "max_gust": 40.0
         },
         {
           "hour": 11,
           "label": "11h",
-          "samples": 20133,
-          "avg_speed": 5.68,
+          "samples": 20193,
+          "avg_speed": 5.67,
           "max_gust": 50.0
         },
         {
           "hour": 12,
           "label": "12h",
-          "samples": 20167,
-          "avg_speed": 6.06,
+          "samples": 20227,
+          "avg_speed": 6.05,
           "max_gust": 48.0
         },
         {
           "hour": 13,
           "label": "13h",
-          "samples": 20243,
-          "avg_speed": 6.16,
+          "samples": 20303,
+          "avg_speed": 6.15,
           "max_gust": 53.0
         },
         {
           "hour": 14,
           "label": "14h",
-          "samples": 20241,
+          "samples": 20301,
           "avg_speed": 6.17,
           "max_gust": 51.0
         },
         {
           "hour": 15,
           "label": "15h",
-          "samples": 20236,
-          "avg_speed": 6.0,
+          "samples": 20296,
+          "avg_speed": 5.99,
           "max_gust": 46.0
         },
         {
           "hour": 16,
           "label": "16h",
-          "samples": 20187,
-          "avg_speed": 5.72,
+          "samples": 20247,
+          "avg_speed": 5.7,
           "max_gust": 42.0
         },
         {
           "hour": 17,
           "label": "17h",
-          "samples": 20212,
-          "avg_speed": 5.48,
+          "samples": 20272,
+          "avg_speed": 5.46,
           "max_gust": 52.0
         },
         {
           "hour": 18,
           "label": "18h",
-          "samples": 20140,
-          "avg_speed": 4.91,
+          "samples": 20197,
+          "avg_speed": 4.9,
           "max_gust": 53.0
         },
         {
           "hour": 19,
           "label": "19h",
-          "samples": 20186,
+          "samples": 20246,
           "avg_speed": 4.41,
           "max_gust": 50.0
         },
         {
           "hour": 20,
           "label": "20h",
-          "samples": 20303,
-          "avg_speed": 4.05,
+          "samples": 20363,
+          "avg_speed": 4.04,
           "max_gust": 53.0
         },
         {
           "hour": 21,
           "label": "21h",
-          "samples": 20367,
+          "samples": 20427,
           "avg_speed": 4.09,
           "max_gust": 55.0
         },
         {
           "hour": 22,
           "label": "22h",
-          "samples": 20352,
-          "avg_speed": 3.99,
+          "samples": 20412,
+          "avg_speed": 3.98,
           "max_gust": 60.0
         },
         {
           "hour": 23,
           "label": "23h",
-          "samples": 20291,
-          "avg_speed": 3.8,
+          "samples": 20351,
+          "avg_speed": 3.79,
           "max_gust": 57.0
         }
       ],
@@ -16170,179 +16170,179 @@
       }
     },
     "2026-12": {
-      "sample_count": 8642,
-      "day_count": 7,
+      "sample_count": 10079,
+      "day_count": 8,
       "first": "2026-12-01T00:00",
-      "last": "2026-12-07T00:01",
-      "avg_speed": 2.74,
-      "avg_latest_speed": 2.73,
+      "last": "2026-12-08T00:01",
+      "avg_speed": 2.61,
+      "avg_latest_speed": 2.6,
       "max_gust": 18.0,
       "max_gust_datetime": "2026-12-06T19:11",
       "calm_threshold": 1.0,
-      "calm_frequency_pct": 15.88,
+      "calm_frequency_pct": 19.0,
       "dominant_sector": "E",
-      "dominant_sector_frequency_pct": 20.68,
+      "dominant_sector_frequency_pct": 18.57,
       "rose": [
         {
           "sector": "N",
           "bearing_deg": 0.0,
-          "count": 229,
-          "frequency_pct": 2.65,
-          "frequency_directional_pct": 3.15,
-          "mean_latest_speed": 3.66,
+          "count": 307,
+          "frequency_pct": 3.05,
+          "frequency_directional_pct": 3.76,
+          "mean_latest_speed": 3.67,
           "max_gust": 17.0
         },
         {
           "sector": "NNE",
           "bearing_deg": 22.5,
-          "count": 885,
-          "frequency_pct": 10.24,
-          "frequency_directional_pct": 12.17,
-          "mean_latest_speed": 3.77,
+          "count": 1000,
+          "frequency_pct": 9.92,
+          "frequency_directional_pct": 12.25,
+          "mean_latest_speed": 3.75,
           "max_gust": 17.0
         },
         {
           "sector": "NE",
           "bearing_deg": 45.0,
-          "count": 922,
-          "frequency_pct": 10.67,
-          "frequency_directional_pct": 12.68,
-          "mean_latest_speed": 3.01,
+          "count": 963,
+          "frequency_pct": 9.55,
+          "frequency_directional_pct": 11.8,
+          "mean_latest_speed": 3.02,
           "max_gust": 17.0
         },
         {
           "sector": "ENE",
           "bearing_deg": 67.5,
-          "count": 1754,
-          "frequency_pct": 20.3,
-          "frequency_directional_pct": 24.13,
-          "mean_latest_speed": 2.6,
+          "count": 1804,
+          "frequency_pct": 17.9,
+          "frequency_directional_pct": 22.1,
+          "mean_latest_speed": 2.62,
           "max_gust": 18.0
         },
         {
           "sector": "E",
           "bearing_deg": 90.0,
-          "count": 1787,
-          "frequency_pct": 20.68,
-          "frequency_directional_pct": 24.58,
-          "mean_latest_speed": 3.27,
+          "count": 1872,
+          "frequency_pct": 18.57,
+          "frequency_directional_pct": 22.93,
+          "mean_latest_speed": 3.31,
           "max_gust": 18.0
         },
         {
           "sector": "ESE",
           "bearing_deg": 112.5,
-          "count": 936,
-          "frequency_pct": 10.83,
-          "frequency_directional_pct": 12.87,
-          "mean_latest_speed": 4.23,
+          "count": 991,
+          "frequency_pct": 9.83,
+          "frequency_directional_pct": 12.14,
+          "mean_latest_speed": 4.21,
           "max_gust": 15.0
         },
         {
           "sector": "SE",
           "bearing_deg": 135.0,
-          "count": 244,
-          "frequency_pct": 2.82,
-          "frequency_directional_pct": 3.36,
+          "count": 259,
+          "frequency_pct": 2.57,
+          "frequency_directional_pct": 3.17,
           "mean_latest_speed": 4.16,
           "max_gust": 13.0
         },
         {
           "sector": "SSE",
           "bearing_deg": 157.5,
-          "count": 57,
-          "frequency_pct": 0.66,
+          "count": 64,
+          "frequency_pct": 0.63,
           "frequency_directional_pct": 0.78,
-          "mean_latest_speed": 3.79,
+          "mean_latest_speed": 3.73,
           "max_gust": 11.0
         },
         {
           "sector": "S",
           "bearing_deg": 180.0,
-          "count": 6,
-          "frequency_pct": 0.07,
-          "frequency_directional_pct": 0.08,
-          "mean_latest_speed": 5.0,
+          "count": 13,
+          "frequency_pct": 0.13,
+          "frequency_directional_pct": 0.16,
+          "mean_latest_speed": 4.31,
           "max_gust": 11.0
         },
         {
           "sector": "SSW",
           "bearing_deg": 202.5,
           "count": 5,
-          "frequency_pct": 0.06,
-          "frequency_directional_pct": 0.07,
+          "frequency_pct": 0.05,
+          "frequency_directional_pct": 0.06,
           "mean_latest_speed": 1.4,
           "max_gust": 9.0
         },
         {
           "sector": "SW",
           "bearing_deg": 225.0,
-          "count": 0,
-          "frequency_pct": 0.0,
-          "frequency_directional_pct": 0.0,
-          "mean_latest_speed": null,
-          "max_gust": null
+          "count": 1,
+          "frequency_pct": 0.01,
+          "frequency_directional_pct": 0.01,
+          "mean_latest_speed": 5.0,
+          "max_gust": 7.0
         },
         {
           "sector": "WSW",
           "bearing_deg": 247.5,
-          "count": 11,
-          "frequency_pct": 0.13,
+          "count": 12,
+          "frequency_pct": 0.12,
           "frequency_directional_pct": 0.15,
-          "mean_latest_speed": 1.18,
-          "max_gust": 5.0
+          "mean_latest_speed": 1.25,
+          "max_gust": 7.0
         },
         {
           "sector": "W",
           "bearing_deg": 270.0,
-          "count": 99,
-          "frequency_pct": 1.15,
-          "frequency_directional_pct": 1.36,
-          "mean_latest_speed": 1.84,
+          "count": 196,
+          "frequency_pct": 1.94,
+          "frequency_directional_pct": 2.4,
+          "mean_latest_speed": 1.99,
           "max_gust": 11.0
         },
         {
           "sector": "WNW",
           "bearing_deg": 292.5,
-          "count": 161,
-          "frequency_pct": 1.86,
-          "frequency_directional_pct": 2.21,
-          "mean_latest_speed": 1.89,
+          "count": 363,
+          "frequency_pct": 3.6,
+          "frequency_directional_pct": 4.45,
+          "mean_latest_speed": 2.02,
           "max_gust": 11.0
         },
         {
           "sector": "NW",
           "bearing_deg": 315.0,
-          "count": 91,
-          "frequency_pct": 1.05,
-          "frequency_directional_pct": 1.25,
-          "mean_latest_speed": 2.58,
+          "count": 174,
+          "frequency_pct": 1.73,
+          "frequency_directional_pct": 2.13,
+          "mean_latest_speed": 2.25,
           "max_gust": 13.0
         },
         {
           "sector": "NNW",
           "bearing_deg": 337.5,
-          "count": 83,
-          "frequency_pct": 0.96,
-          "frequency_directional_pct": 1.14,
-          "mean_latest_speed": 2.95,
+          "count": 140,
+          "frequency_pct": 1.39,
+          "frequency_directional_pct": 1.71,
+          "mean_latest_speed": 2.67,
           "max_gust": 13.0
         }
       ],
       "speed_bins": [
         {
           "label": "<1",
-          "count": 270,
-          "frequency_pct": 3.12
+          "count": 633,
+          "frequency_pct": 6.28
         },
         {
           "label": "1–5",
-          "count": 7265,
-          "frequency_pct": 84.07
+          "count": 8212,
+          "frequency_pct": 81.48
         },
         {
           "label": "5–10",
-          "count": 1107,
-          "frequency_pct": 12.81
+          "count": 1234,
+          "frequency_pct": 12.24
         },
         {
           "label": "10–20",
@@ -16364,169 +16364,169 @@
         {
           "hour": 0,
           "label": "00h",
-          "samples": 362,
-          "avg_speed": 2.58,
+          "samples": 422,
+          "avg_speed": 2.38,
           "max_gust": 11.0
         },
         {
           "hour": 1,
           "label": "01h",
-          "samples": 360,
-          "avg_speed": 3.26,
+          "samples": 420,
+          "avg_speed": 2.95,
           "max_gust": 13.0
         },
         {
           "hour": 2,
           "label": "02h",
-          "samples": 360,
-          "avg_speed": 3.16,
+          "samples": 420,
+          "avg_speed": 3.0,
           "max_gust": 13.0
         },
         {
           "hour": 3,
           "label": "03h",
-          "samples": 360,
-          "avg_speed": 2.68,
+          "samples": 420,
+          "avg_speed": 2.51,
           "max_gust": 13.0
         },
         {
           "hour": 4,
           "label": "04h",
-          "samples": 360,
-          "avg_speed": 2.57,
+          "samples": 420,
+          "avg_speed": 2.53,
           "max_gust": 11.0
         },
         {
           "hour": 5,
           "label": "05h",
-          "samples": 360,
-          "avg_speed": 2.23,
-          "max_gust": 11.0
+          "samples": 420,
+          "avg_speed": 2.07,
+          "max_gust": 13.0
         },
         {
           "hour": 6,
           "label": "06h",
-          "samples": 360,
-          "avg_speed": 2.44,
-          "max_gust": 9.0
+          "samples": 420,
+          "avg_speed": 2.33,
+          "max_gust": 13.0
         },
         {
           "hour": 7,
           "label": "07h",
-          "samples": 360,
-          "avg_speed": 3.08,
+          "samples": 420,
+          "avg_speed": 2.75,
           "max_gust": 15.0
         },
         {
           "hour": 8,
           "label": "08h",
-          "samples": 360,
-          "avg_speed": 3.0,
+          "samples": 420,
+          "avg_speed": 2.63,
           "max_gust": 15.0
         },
         {
           "hour": 9,
           "label": "09h",
-          "samples": 360,
-          "avg_speed": 3.73,
+          "samples": 420,
+          "avg_speed": 3.76,
           "max_gust": 17.0
         },
         {
           "hour": 10,
           "label": "10h",
-          "samples": 360,
-          "avg_speed": 3.42,
+          "samples": 420,
+          "avg_speed": 3.61,
           "max_gust": 15.0
         },
         {
           "hour": 11,
           "label": "11h",
-          "samples": 360,
-          "avg_speed": 2.94,
+          "samples": 420,
+          "avg_speed": 3.0,
           "max_gust": 13.0
         },
         {
           "hour": 12,
           "label": "12h",
-          "samples": 360,
-          "avg_speed": 3.11,
+          "samples": 420,
+          "avg_speed": 2.93,
           "max_gust": 13.0
         },
         {
           "hour": 13,
           "label": "13h",
-          "samples": 360,
-          "avg_speed": 3.06,
+          "samples": 420,
+          "avg_speed": 3.1,
           "max_gust": 17.0
         },
         {
           "hour": 14,
           "label": "14h",
-          "samples": 360,
-          "avg_speed": 2.73,
+          "samples": 420,
+          "avg_speed": 3.08,
           "max_gust": 15.0
         },
         {
           "hour": 15,
           "label": "15h",
-          "samples": 360,
-          "avg_speed": 2.57,
+          "samples": 420,
+          "avg_speed": 2.48,
           "max_gust": 13.0
         },
         {
           "hour": 16,
           "label": "16h",
-          "samples": 360,
-          "avg_speed": 1.94,
+          "samples": 420,
+          "avg_speed": 1.74,
           "max_gust": 11.0
         },
         {
           "hour": 17,
           "label": "17h",
-          "samples": 360,
-          "avg_speed": 2.01,
+          "samples": 420,
+          "avg_speed": 1.72,
           "max_gust": 11.0
         },
         {
           "hour": 18,
           "label": "18h",
-          "samples": 360,
-          "avg_speed": 3.41,
+          "samples": 417,
+          "avg_speed": 3.0,
           "max_gust": 17.0
         },
         {
           "hour": 19,
           "label": "19h",
-          "samples": 360,
-          "avg_speed": 2.94,
+          "samples": 420,
+          "avg_speed": 2.84,
           "max_gust": 18.0
         },
         {
           "hour": 20,
           "label": "20h",
-          "samples": 360,
-          "avg_speed": 2.25,
+          "samples": 420,
+          "avg_speed": 2.26,
           "max_gust": 13.0
         },
         {
           "hour": 21,
           "label": "21h",
-          "samples": 360,
-          "avg_speed": 2.07,
+          "samples": 420,
+          "avg_speed": 2.01,
           "max_gust": 11.0
         },
         {
           "hour": 22,
           "label": "22h",
-          "samples": 360,
-          "avg_speed": 2.26,
+          "samples": 420,
+          "avg_speed": 1.96,
           "max_gust": 11.0
         },
         {
           "hour": 23,
           "label": "23h",
-          "samples": 360,
-          "avg_speed": 2.4,
+          "samples": 420,
+          "avg_speed": 2.09,
           "max_gust": 11.0
         }
       ],
@@ -16534,10 +16534,10 @@
       "bearing_fallback_pct": 0.0,
       "unit": "km/h",
       "quality": {
-        "sample_density_pct": 100.0,
+        "sample_density_pct": 99.97,
         "status": "good",
         "invalid_rows": 0,
-        "largest_gap_minutes": 1.0,
+        "largest_gap_minutes": 4.0,
         "files": [
           "202612log.txt"
         ]
@@ -16912,184 +16912,184 @@
       "quality": {}
     },
     "12": {
-      "sample_count": 118574,
-      "day_count": 100,
+      "sample_count": 120011,
+      "day_count": 101,
       "first": "2023-12-01T00:00",
-      "last": "2026-12-07T00:01",
+      "last": "2026-12-08T00:01",
       "avg_speed": 2.17,
-      "avg_latest_speed": 3.7,
+      "avg_latest_speed": 3.68,
       "max_gust": 42.2,
       "max_gust_datetime": "2025-12-04T15:10",
       "calm_threshold": 1.0,
-      "calm_frequency_pct": 30.38,
+      "calm_frequency_pct": 30.47,
       "dominant_sector": "WNW",
-      "dominant_sector_frequency_pct": 10.26,
+      "dominant_sector_frequency_pct": 10.31,
       "rose": [
         {
           "sector": "N",
           "bearing_deg": 0.0,
-          "count": 2820,
-          "frequency_pct": 2.38,
-          "frequency_directional_pct": 3.42,
-          "mean_latest_speed": 4.94,
+          "count": 2898,
+          "frequency_pct": 2.41,
+          "frequency_directional_pct": 3.47,
+          "mean_latest_speed": 4.91,
           "max_gust": 27.7
         },
         {
           "sector": "NNE",
           "bearing_deg": 22.5,
-          "count": 3232,
-          "frequency_pct": 2.73,
-          "frequency_directional_pct": 3.92,
+          "count": 3347,
+          "frequency_pct": 2.79,
+          "frequency_directional_pct": 4.01,
           "mean_latest_speed": 3.74,
           "max_gust": 30.0
         },
         {
           "sector": "NE",
           "bearing_deg": 45.0,
-          "count": 4754,
-          "frequency_pct": 4.01,
-          "frequency_directional_pct": 5.76,
+          "count": 4795,
+          "frequency_pct": 4.0,
+          "frequency_directional_pct": 5.75,
           "mean_latest_speed": 3.42,
           "max_gust": 23.8
         },
         {
           "sector": "ENE",
           "bearing_deg": 67.5,
-          "count": 7318,
-          "frequency_pct": 6.17,
-          "frequency_directional_pct": 8.86,
+          "count": 7368,
+          "frequency_pct": 6.14,
+          "frequency_directional_pct": 8.83,
           "mean_latest_speed": 3.91,
           "max_gust": 27.7
         },
         {
           "sector": "E",
           "bearing_deg": 90.0,
-          "count": 7256,
+          "count": 7341,
           "frequency_pct": 6.12,
-          "frequency_directional_pct": 8.79,
-          "mean_latest_speed": 4.8,
+          "frequency_directional_pct": 8.8,
+          "mean_latest_speed": 4.79,
           "max_gust": 26.0
         },
         {
           "sector": "ESE",
           "bearing_deg": 112.5,
-          "count": 4588,
+          "count": 4643,
           "frequency_pct": 3.87,
           "frequency_directional_pct": 5.56,
-          "mean_latest_speed": 5.04,
+          "mean_latest_speed": 5.03,
           "max_gust": 26.0
         },
         {
           "sector": "SE",
           "bearing_deg": 135.0,
-          "count": 2958,
-          "frequency_pct": 2.49,
-          "frequency_directional_pct": 3.58,
-          "mean_latest_speed": 5.41,
+          "count": 2973,
+          "frequency_pct": 2.48,
+          "frequency_directional_pct": 3.56,
+          "mean_latest_speed": 5.4,
           "max_gust": 30.0
         },
         {
           "sector": "SSE",
           "bearing_deg": 157.5,
-          "count": 2081,
-          "frequency_pct": 1.76,
-          "frequency_directional_pct": 2.52,
-          "mean_latest_speed": 6.18,
+          "count": 2088,
+          "frequency_pct": 1.74,
+          "frequency_directional_pct": 2.5,
+          "mean_latest_speed": 6.17,
           "max_gust": 34.9
         },
         {
           "sector": "S",
           "bearing_deg": 180.0,
-          "count": 3554,
-          "frequency_pct": 3.0,
-          "frequency_directional_pct": 4.31,
-          "mean_latest_speed": 7.49,
+          "count": 3561,
+          "frequency_pct": 2.97,
+          "frequency_directional_pct": 4.27,
+          "mean_latest_speed": 7.48,
           "max_gust": 33.2
         },
         {
           "sector": "SSW",
           "bearing_deg": 202.5,
           "count": 4440,
-          "frequency_pct": 3.74,
-          "frequency_directional_pct": 5.38,
+          "frequency_pct": 3.7,
+          "frequency_directional_pct": 5.32,
           "mean_latest_speed": 7.82,
           "max_gust": 40.4
         },
         {
           "sector": "SW",
           "bearing_deg": 225.0,
-          "count": 4450,
-          "frequency_pct": 3.75,
-          "frequency_directional_pct": 5.39,
+          "count": 4451,
+          "frequency_pct": 3.71,
+          "frequency_directional_pct": 5.33,
           "mean_latest_speed": 7.36,
           "max_gust": 42.2
         },
         {
           "sector": "WSW",
           "bearing_deg": 247.5,
-          "count": 3641,
-          "frequency_pct": 3.07,
-          "frequency_directional_pct": 4.41,
+          "count": 3642,
+          "frequency_pct": 3.03,
+          "frequency_directional_pct": 4.36,
           "mean_latest_speed": 6.94,
           "max_gust": 34.9
         },
         {
           "sector": "W",
           "bearing_deg": 270.0,
-          "count": 5007,
-          "frequency_pct": 4.22,
-          "frequency_directional_pct": 6.07,
-          "mean_latest_speed": 5.85,
+          "count": 5104,
+          "frequency_pct": 4.25,
+          "frequency_directional_pct": 6.12,
+          "mean_latest_speed": 5.78,
           "max_gust": 36.7
         },
         {
           "sector": "WNW",
           "bearing_deg": 292.5,
-          "count": 12171,
-          "frequency_pct": 10.26,
-          "frequency_directional_pct": 14.74,
-          "mean_latest_speed": 4.25,
+          "count": 12373,
+          "frequency_pct": 10.31,
+          "frequency_directional_pct": 14.83,
+          "mean_latest_speed": 4.22,
           "max_gust": 34.9
         },
         {
           "sector": "NW",
           "bearing_deg": 315.0,
-          "count": 9389,
-          "frequency_pct": 7.92,
-          "frequency_directional_pct": 11.37,
-          "mean_latest_speed": 5.3,
+          "count": 9472,
+          "frequency_pct": 7.89,
+          "frequency_directional_pct": 11.35,
+          "mean_latest_speed": 5.27,
           "max_gust": 38.5
         },
         {
           "sector": "NNW",
           "bearing_deg": 337.5,
-          "count": 4893,
-          "frequency_pct": 4.13,
+          "count": 4950,
+          "frequency_pct": 4.12,
           "frequency_directional_pct": 5.93,
-          "mean_latest_speed": 6.32,
+          "mean_latest_speed": 6.28,
           "max_gust": 33.2
         }
       ],
       "speed_bins": [
         {
           "label": "<1",
-          "count": 52971,
-          "frequency_pct": 44.67
+          "count": 53334,
+          "frequency_pct": 44.44
         },
         {
           "label": "1–5",
-          "count": 48951,
-          "frequency_pct": 41.28
+          "count": 49898,
+          "frequency_pct": 41.58
         },
         {
           "label": "5–10",
-          "count": 13492,
-          "frequency_pct": 11.38
+          "count": 13619,
+          "frequency_pct": 11.35
         },
         {
           "label": "10–20",
           "count": 3128,
-          "frequency_pct": 2.64
+          "frequency_pct": 2.61
         },
         {
           "label": "20–30",
@@ -17106,169 +17106,169 @@
         {
           "hour": 0,
           "label": "00h",
-          "samples": 4946,
-          "avg_speed": 2.12,
+          "samples": 5006,
+          "avg_speed": 2.11,
           "max_gust": 34.9
         },
         {
           "hour": 1,
           "label": "01h",
-          "samples": 4894,
-          "avg_speed": 1.95,
+          "samples": 4954,
+          "avg_speed": 1.94,
           "max_gust": 31.4
         },
         {
           "hour": 2,
           "label": "02h",
-          "samples": 4877,
+          "samples": 4937,
           "avg_speed": 1.79,
           "max_gust": 31.4
         },
         {
           "hour": 3,
           "label": "03h",
-          "samples": 4837,
-          "avg_speed": 1.81,
+          "samples": 4897,
+          "avg_speed": 1.8,
           "max_gust": 31.4
         },
         {
           "hour": 4,
           "label": "04h",
-          "samples": 4787,
+          "samples": 4847,
           "avg_speed": 1.86,
           "max_gust": 33.2
         },
         {
           "hour": 5,
           "label": "05h",
-          "samples": 4734,
+          "samples": 4794,
           "avg_speed": 1.73,
           "max_gust": 31.4
         },
         {
           "hour": 6,
           "label": "06h",
-          "samples": 4720,
+          "samples": 4780,
           "avg_speed": 1.67,
           "max_gust": 34.9
         },
         {
           "hour": 7,
           "label": "07h",
-          "samples": 4675,
-          "avg_speed": 1.8,
+          "samples": 4735,
+          "avg_speed": 1.79,
           "max_gust": 33.2
         },
         {
           "hour": 8,
           "label": "08h",
-          "samples": 4692,
-          "avg_speed": 1.82,
+          "samples": 4752,
+          "avg_speed": 1.8,
           "max_gust": 34.9
         },
         {
           "hour": 9,
           "label": "09h",
-          "samples": 4900,
-          "avg_speed": 2.28,
+          "samples": 4960,
+          "avg_speed": 2.3,
           "max_gust": 31.4
         },
         {
           "hour": 10,
           "label": "10h",
-          "samples": 4952,
-          "avg_speed": 2.69,
+          "samples": 5012,
+          "avg_speed": 2.72,
           "max_gust": 34.9
         },
         {
           "hour": 11,
           "label": "11h",
-          "samples": 5006,
+          "samples": 5066,
           "avg_speed": 2.98,
           "max_gust": 33.2
         },
         {
           "hour": 12,
           "label": "12h",
-          "samples": 5076,
-          "avg_speed": 2.97,
+          "samples": 5136,
+          "avg_speed": 2.96,
           "max_gust": 34.9
         },
         {
           "hour": 13,
           "label": "13h",
-          "samples": 5098,
+          "samples": 5158,
           "avg_speed": 2.78,
           "max_gust": 40.4
         },
         {
           "hour": 14,
           "label": "14h",
-          "samples": 5058,
-          "avg_speed": 2.83,
+          "samples": 5118,
+          "avg_speed": 2.86,
           "max_gust": 33.2
         },
         {
           "hour": 15,
           "label": "15h",
-          "samples": 4986,
+          "samples": 5046,
           "avg_speed": 2.46,
           "max_gust": 42.2
         },
         {
           "hour": 16,
           "label": "16h",
-          "samples": 5042,
-          "avg_speed": 1.87,
+          "samples": 5102,
+          "avg_speed": 1.85,
           "max_gust": 25.6
         },
         {
           "hour": 17,
           "label": "17h",
-          "samples": 5152,
-          "avg_speed": 1.72,
+          "samples": 5212,
+          "avg_speed": 1.7,
           "max_gust": 27.7
         },
         {
           "hour": 18,
           "label": "18h",
-          "samples": 5114,
-          "avg_speed": 2.12,
+          "samples": 5171,
+          "avg_speed": 2.1,
           "max_gust": 31.4
         },
         {
           "hour": 19,
           "label": "19h",
-          "samples": 5124,
+          "samples": 5184,
           "avg_speed": 2.1,
           "max_gust": 36.7
         },
         {
           "hour": 20,
           "label": "20h",
-          "samples": 5034,
+          "samples": 5094,
           "avg_speed": 2.11,
           "max_gust": 34.9
         },
         {
           "hour": 21,
           "label": "21h",
-          "samples": 4980,
-          "avg_speed": 2.06,
+          "samples": 5040,
+          "avg_speed": 2.05,
           "max_gust": 33.2
         },
         {
           "hour": 22,
           "label": "22h",
-          "samples": 4959,
-          "avg_speed": 2.22,
+          "samples": 5019,
+          "avg_speed": 2.19,
           "max_gust": 36.7
         },
         {
           "hour": 23,
           "label": "23h",
-          "samples": 4931,
-          "avg_speed": 2.32,
+          "samples": 4991,
+          "avg_speed": 2.29,
           "max_gust": 38.5
         }
       ],
@@ -21684,16 +21684,16 @@
       "month": 12,
       "month_name": "Dezembro",
       "label": "Dez 2026",
-      "avg_speed": 2.74,
+      "avg_speed": 2.61,
       "max_gust": 18.0,
       "dominant_sector": "E",
-      "calm_frequency_pct": 15.88,
-      "sample_count": 8642,
+      "calm_frequency_pct": 19.0,
+      "sample_count": 10079,
       "quality": {
-        "sample_density_pct": 100.0,
+        "sample_density_pct": 99.97,
         "status": "good",
         "invalid_rows": 0,
-        "largest_gap_minutes": 1.0,
+        "largest_gap_minutes": 4.0,
         "files": [
           "202612log.txt"
         ]

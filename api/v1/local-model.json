@@ -4,7 +4,7 @@
   "promoted": false,
   "model_id": "MRL-20261205-415",
   "version": "3.3.1",
-  "generated_utc": "2026-12-07T23:55:02+00:00",
+  "generated_utc": "2026-12-08T00:03:23+00:00",
   "trained_through": "2026-12-05",
   "training_samples_by_lead": {
     "1": 415,
@@ -37244,10 +37244,10 @@
   "current": {
     "1": {
       "tmax": {
-        "value": 9.47,
+        "value": 7.77,
         "interval80": [
-          7.77,
-          11.17
+          6.07,
+          9.47
         ],
         "empirical_mae": 1.13,
         "model_spread": 0.0,
@@ -37256,9 +37256,9 @@
           {
             "model": "ecmwf",
             "label": "ECMWF IFS",
-            "raw": 9.6,
+            "raw": 7.9,
             "bias": 0.131,
-            "corrected": 9.47,
+            "corrected": 7.77,
             "mae_context": 1.13,
             "n": 36,
             "context_bucket": "season_rain:DJF|dry"
@@ -37266,10 +37266,10 @@
         ]
       },
       "tmin": {
-        "value": 2.55,
+        "value": 1.45,
         "interval80": [
-          0.15,
-          4.95
+          -0.95,
+          3.85
         ],
         "empirical_mae": 1.57,
         "model_spread": 0.0,
@@ -37278,9 +37278,9 @@
           {
             "model": "ecmwf",
             "label": "ECMWF IFS",
-            "raw": 1.1,
+            "raw": 0.0,
             "bias": -1.454,
-            "corrected": 2.55,
+            "corrected": 1.45,
             "mae_context": 1.572,
             "n": 36,
             "context_bucket": "season_rain:DJF|dry"
@@ -37288,10 +37288,10 @@
         ]
       },
       "tmean": {
-        "value": 5.39,
+        "value": 4.26,
         "interval80": [
-          3.95,
-          6.83
+          2.82,
+          5.7
         ],
         "empirical_mae": 1.05,
         "model_spread": 0.0,
@@ -37300,9 +37300,9 @@
           {
             "model": "ecmwf",
             "label": "ECMWF IFS",
-            "raw": 4.51,
+            "raw": 3.38,
             "bias": -0.878,
-            "corrected": 5.39,
+            "corrected": 4.26,
             "mae_context": 1.047,
             "n": 36,
             "context_bucket": "season_rain:DJF|dry"
@@ -37340,7 +37340,7 @@
           }
         ]
       },
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "lead_days": 1,
       "scenario": {
         "season": "DJF",
@@ -37348,7 +37348,7 @@
         "rain_signal": "dry",
         "cloud": "clear",
         "wind": "calm",
-        "humidity": "humid",
+        "humidity": "normal",
         "pressure": "high",
         "raw_precip_mean": 0.0,
         "rain_vote": 0.0
@@ -37391,7 +37391,7 @@
           {
             "model": "ecmwf",
             "label": "ECMWF IFS",
-            "raw": 0.0,
+            "raw": -0.0,
             "bias": -1.325,
             "corrected": 1.32,
             "mae_context": 1.43,
@@ -37401,10 +37401,10 @@
         ]
       },
       "tmean": {
-        "value": 4.04,
+        "value": 3.91,
         "interval80": [
-          2.34,
-          5.74
+          2.21,
+          5.61
         ],
         "empirical_mae": 1.03,
         "model_spread": 0.0,
@@ -37413,9 +37413,9 @@
           {
             "model": "ecmwf",
             "label": "ECMWF IFS",
-            "raw": 3.38,
+            "raw": 3.25,
             "bias": -0.661,
-            "corrected": 4.04,
+            "corrected": 3.91,
             "mae_context": 1.034,
             "n": 40,
             "context_bucket": "season_rain:DJF|dry"
@@ -37453,27 +37453,27 @@
           }
         ]
       },
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "lead_days": 2,
       "scenario": {
         "season": "DJF",
         "month": 12,
         "rain_signal": "dry",
-        "cloud": "clear",
+        "cloud": "mixed",
         "wind": "calm",
-        "humidity": "normal",
+        "humidity": "humid",
         "pressure": "high",
         "raw_precip_mean": 0.0,
         "rain_vote": 0.0
       },
-      "scenario_label": "sinal seco · céu pouco nublado · vento fraco"
+      "scenario_label": "sinal seco · nebulosidade variável · vento fraco"
     },
     "3": {
       "tmax": {
-        "value": 6.95,
+        "value": 8.65,
         "interval80": [
-          4.15,
-          9.75
+          5.85,
+          11.45
         ],
         "empirical_mae": 1.85,
         "model_spread": 0.0,
@@ -37482,9 +37482,9 @@
           {
             "model": "ecmwf",
             "label": "ECMWF IFS",
-            "raw": 7.9,
+            "raw": 9.6,
             "bias": 0.949,
-            "corrected": 6.95,
+            "corrected": 8.65,
             "mae_context": 1.852,
             "n": 38,
             "context_bucket": "season_rain:DJF|dry"
@@ -37492,10 +37492,10 @@
         ]
       },
       "tmin": {
-        "value": 0.99,
+        "value": 1.29,
         "interval80": [
-          -0.61,
-          2.59
+          -0.31,
+          2.89
         ],
         "empirical_mae": 1.1,
         "model_spread": 0.0,
@@ -37504,9 +37504,9 @@
           {
             "model": "ecmwf",
             "label": "ECMWF IFS",
-            "raw": -0.0,
+            "raw": 0.3,
             "bias": -0.992,
-            "corrected": 0.99,
+            "corrected": 1.29,
             "mae_context": 1.1,
             "n": 38,
             "context_bucket": "season_rain:DJF|dry"
@@ -37514,10 +37514,10 @@
         ]
       },
       "tmean": {
-        "value": 3.54,
+        "value": 4.54,
         "interval80": [
-          1.82,
-          5.26
+          2.82,
+          6.26
         ],
         "empirical_mae": 1.05,
         "model_spread": 0.0,
@@ -37526,9 +37526,9 @@
           {
             "model": "ecmwf",
             "label": "ECMWF IFS",
-            "raw": 3.25,
+            "raw": 4.25,
             "bias": -0.293,
-            "corrected": 3.54,
+            "corrected": 4.54,
             "mae_context": 1.046,
             "n": 38,
             "context_bucket": "season_rain:DJF|dry"
@@ -37566,7 +37566,7 @@
           }
         ]
       },
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "lead_days": 3,
       "scenario": {
         "season": "DJF",
@@ -37583,10 +37583,10 @@
     },
     "5": {
       "tmax": {
-        "value": 8.53,
+        "value": 5.73,
         "interval80": [
-          4.73,
-          12.33
+          1.93,
+          9.53
         ],
         "empirical_mae": 2.41,
         "model_spread": 0.0,
@@ -37595,9 +37595,9 @@
           {
             "model": "ecmwf",
             "label": "ECMWF IFS",
-            "raw": 9.9,
+            "raw": 7.1,
             "bias": 1.369,
-            "corrected": 8.53,
+            "corrected": 5.73,
             "mae_context": 2.407,
             "n": 33,
             "context_bucket": "season_rain:DJF|dry"
@@ -37605,10 +37605,10 @@
         ]
       },
       "tmin": {
-        "value": 3.43,
+        "value": 4.23,
         "interval80": [
-          1.23,
-          5.63
+          2.03,
+          6.43
         ],
         "empirical_mae": 1.65,
         "model_spread": 0.0,
@@ -37617,9 +37617,9 @@
           {
             "model": "ecmwf",
             "label": "ECMWF IFS",
-            "raw": 2.3,
+            "raw": 3.1,
             "bias": -1.13,
-            "corrected": 3.43,
+            "corrected": 4.23,
             "mae_context": 1.649,
             "n": 33,
             "context_bucket": "season_rain:DJF|dry"
@@ -37627,10 +37627,10 @@
         ]
       },
       "tmean": {
-        "value": 5.66,
+        "value": 5.03,
         "interval80": [
-          3.19,
-          8.13
+          2.56,
+          7.5
         ],
         "empirical_mae": 1.5,
         "model_spread": 0.0,
@@ -37639,9 +37639,9 @@
           {
             "model": "ecmwf",
             "label": "ECMWF IFS",
-            "raw": 5.47,
+            "raw": 4.84,
             "bias": -0.188,
-            "corrected": 5.66,
+            "corrected": 5.03,
             "mae_context": 1.501,
             "n": 33,
             "context_bucket": "season_rain:DJF|dry"
@@ -37679,27 +37679,27 @@
           }
         ]
       },
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "lead_days": 5,
       "scenario": {
         "season": "DJF",
         "month": 12,
         "rain_signal": "dry",
-        "cloud": "clear",
+        "cloud": "overcast",
         "wind": "calm",
         "humidity": "humid",
         "pressure": "high",
         "raw_precip_mean": 0.0,
         "rain_vote": 0.0
       },
-      "scenario_label": "sinal seco · céu pouco nublado · vento fraco"
+      "scenario_label": "sinal seco · céu muito nublado · vento fraco"
     },
     "7": {
       "tmax": {
-        "value": 4.81,
+        "value": 4.41,
         "interval80": [
-          1.01,
-          8.61
+          0.61,
+          8.21
         ],
         "empirical_mae": 2.33,
         "model_spread": 0.0,
@@ -37708,9 +37708,9 @@
           {
             "model": "ecmwf",
             "label": "ECMWF IFS",
-            "raw": 4.4,
+            "raw": 4.0,
             "bias": -0.414,
-            "corrected": 4.81,
+            "corrected": 4.41,
             "mae_context": 2.327,
             "n": 32,
             "context_bucket": "season_rain:DJF|dry"
@@ -37718,10 +37718,10 @@
         ]
       },
       "tmin": {
-        "value": 3.95,
+        "value": 3.55,
         "interval80": [
-          1.65,
-          6.25
+          1.25,
+          5.85
         ],
         "empirical_mae": 1.69,
         "model_spread": 0.0,
@@ -37730,9 +37730,9 @@
           {
             "model": "ecmwf",
             "label": "ECMWF IFS",
-            "raw": 2.9,
+            "raw": 2.5,
             "bias": -1.046,
-            "corrected": 3.95,
+            "corrected": 3.55,
             "mae_context": 1.691,
             "n": 32,
             "context_bucket": "season_rain:DJF|dry"
@@ -37740,10 +37740,10 @@
         ]
       },
       "tmean": {
-        "value": 4.43,
+        "value": 3.84,
         "interval80": [
-          2.13,
-          6.73
+          1.54,
+          6.14
         ],
         "empirical_mae": 1.62,
         "model_spread": 0.0,
@@ -37752,9 +37752,9 @@
           {
             "model": "ecmwf",
             "label": "ECMWF IFS",
-            "raw": 3.75,
+            "raw": 3.16,
             "bias": -0.682,
-            "corrected": 4.43,
+            "corrected": 3.84,
             "mae_context": 1.617,
             "n": 32,
             "context_bucket": "season_rain:DJF|dry"
@@ -37792,7 +37792,7 @@
           }
         ]
       },
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "lead_days": 7,
       "scenario": {
         "season": "DJF",
@@ -44990,6 +44990,5 @@
     "adaptation": "observações recentes recebem mais peso (meia-vida aproximada de 180 dias)",
     "validation": "holdout cronológico e comparação estritamente pareada: Meteo Ranhados e Best Match são avaliados nos mesmos dias",
     "safety": "permanece no Observatório como experimental; não substitui automaticamente a previsão pública"
-  },
-  "forecast_updated_utc": "2026-12-07T23:55:02+00:00"
+  }
 }
