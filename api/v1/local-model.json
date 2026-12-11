@@ -4,7 +4,7 @@
   "promoted": false,
   "model_id": "MRL-20261205-415",
   "version": "3.3.1",
-  "generated_utc": "2026-12-11T11:12:54+00:00",
+  "generated_utc": "2026-12-11T11:43:18+00:00",
   "trained_through": "2026-12-05",
   "training_samples_by_lead": {
     "1": 415,
@@ -37763,14 +37763,14 @@
       },
       "precip": {
         "probability_pct": 31.0,
-        "expected_mm": 0.37,
-        "conditional_mm": 1.2,
+        "expected_mm": 0.5,
+        "conditional_mm": 1.6,
         "conditional_range80_mm": [
-          0.28,
-          2.15
+          0.37,
+          2.86
         ],
         "confidence": "moderate",
-        "raw_model_mean_mm": 0.3,
+        "raw_model_mean_mm": 0.4,
         "raw_model_spread_mm": 0.9,
         "n_context": 95,
         "context_bucket": "season:DJF",
@@ -37788,7 +37788,7 @@
           {
             "model": "gfs",
             "label": "GFS",
-            "raw": 0.0
+            "raw": 0.3
           }
         ]
       },
@@ -37802,7 +37802,7 @@
         "wind": "breezy",
         "humidity": "humid",
         "pressure": "normal",
-        "raw_precip_mean": 0.3,
+        "raw_precip_mean": 0.4,
         "rain_vote": 0.0
       },
       "scenario_label": "chuva incerta · céu muito nublado · vento moderado"
@@ -44991,5 +44991,5 @@
     "validation": "holdout cronológico e comparação estritamente pareada: Meteo Ranhados e Best Match são avaliados nos mesmos dias",
     "safety": "permanece no Observatório como experimental; não substitui automaticamente a previsão pública"
   },
-  "forecast_updated_utc": "2026-12-11T11:12:54+00:00"
+  "forecast_updated_utc": "2026-12-11T11:43:18+00:00"
 }
