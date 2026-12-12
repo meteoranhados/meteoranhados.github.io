@@ -4,7 +4,7 @@
   "promoted": false,
   "model_id": "MRL-20261205-415",
   "version": "3.3.1",
-  "generated_utc": "2026-12-12T15:46:54+00:00",
+  "generated_utc": "2026-12-12T16:17:28+00:00",
   "trained_through": "2026-12-05",
   "training_samples_by_lead": {
     "1": 415,
@@ -37572,14 +37572,14 @@
         "season": "DJF",
         "month": 12,
         "rain_signal": "dry",
-        "cloud": "mixed",
+        "cloud": "overcast",
         "wind": "calm",
         "humidity": "humid",
         "pressure": "high",
         "raw_precip_mean": 0.0,
         "rain_vote": 0.0
       },
-      "scenario_label": "sinal seco · nebulosidade variável · vento fraco"
+      "scenario_label": "sinal seco · céu muito nublado · vento fraco"
     },
     "5": {
       "tmax": {
@@ -37650,22 +37650,22 @@
       },
       "precip": {
         "probability_pct": 90.8,
-        "expected_mm": 12.5,
-        "conditional_mm": 13.76,
+        "expected_mm": 7.08,
+        "conditional_mm": 7.79,
         "conditional_range80_mm": [
-          5.89,
-          20.94
+          3.33,
+          11.86
         ],
         "confidence": "low",
-        "raw_model_mean_mm": 4.12,
-        "raw_model_spread_mm": 4.16,
+        "raw_model_mean_mm": 2.33,
+        "raw_model_spread_mm": 2.2,
         "n_context": 35,
         "context_bucket": "season_rain:DJF|rain",
         "models": [
           {
             "model": "best_match",
             "label": "Best Match",
-            "raw": 6.56
+            "raw": 1.2
           },
           {
             "model": "ecmwf",
@@ -37689,7 +37689,7 @@
         "wind": "breezy",
         "humidity": "humid",
         "pressure": "normal",
-        "raw_precip_mean": 4.12,
+        "raw_precip_mean": 2.333,
         "rain_vote": 1.0
       },
       "scenario_label": "sinal de chuva · céu muito nublado · vento moderado"
@@ -44991,5 +44991,5 @@
     "validation": "holdout cronológico e comparação estritamente pareada: Meteo Ranhados e Best Match são avaliados nos mesmos dias",
     "safety": "permanece no Observatório como experimental; não substitui automaticamente a previsão pública"
   },
-  "forecast_updated_utc": "2026-12-12T15:46:54+00:00"
+  "forecast_updated_utc": "2026-12-12T16:17:28+00:00"
 }
