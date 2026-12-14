@@ -4,7 +4,7 @@
   "promoted": false,
   "model_id": "MRL-20261205-415",
   "version": "3.3.1",
-  "generated_utc": "2026-12-14T22:54:58+00:00",
+  "generated_utc": "2026-12-14T23:25:33+00:00",
   "trained_through": "2026-12-05",
   "training_samples_by_lead": {
     "1": 415,
@@ -37424,14 +37424,14 @@
       },
       "precip": {
         "probability_pct": 92.8,
-        "expected_mm": 19.35,
-        "conditional_mm": 20.84,
+        "expected_mm": 20.02,
+        "conditional_mm": 21.56,
         "conditional_range80_mm": [
-          11.69,
-          31.62
+          12.1,
+          32.72
         ],
         "confidence": "low",
-        "raw_model_mean_mm": 7.67,
+        "raw_model_mean_mm": 7.93,
         "raw_model_spread_mm": 2.6,
         "n_context": 36,
         "context_bucket": "season_rain:DJF|rain",
@@ -37439,7 +37439,7 @@
           {
             "model": "best_match",
             "label": "Best Match",
-            "raw": 7.2
+            "raw": 8.0
           },
           {
             "model": "ecmwf",
@@ -37463,7 +37463,7 @@
         "wind": "calm",
         "humidity": "humid",
         "pressure": "high",
-        "raw_precip_mean": 7.667,
+        "raw_precip_mean": 7.933,
         "rain_vote": 1.0
       },
       "scenario_label": "sinal de chuva · céu muito nublado · vento fraco"
@@ -37537,22 +37537,22 @@
       },
       "precip": {
         "probability_pct": 64.5,
-        "expected_mm": 2.77,
-        "conditional_mm": 4.29,
+        "expected_mm": 2.89,
+        "conditional_mm": 4.48,
         "conditional_range80_mm": [
-          1.12,
-          5.6
+          1.17,
+          5.85
         ],
         "confidence": "low",
-        "raw_model_mean_mm": 1.5,
-        "raw_model_spread_mm": 4.3,
+        "raw_model_mean_mm": 1.57,
+        "raw_model_spread_mm": 4.1,
         "n_context": 27,
         "context_bucket": "season_rain:DJF|rain",
         "models": [
           {
             "model": "best_match",
             "label": "Best Match",
-            "raw": 0.0
+            "raw": 0.2
           },
           {
             "model": "ecmwf",
@@ -37576,7 +37576,7 @@
         "wind": "breezy",
         "humidity": "humid",
         "pressure": "normal",
-        "raw_precip_mean": 1.5,
+        "raw_precip_mean": 1.567,
         "rain_vote": 0.333
       },
       "scenario_label": "sinal de chuva · céu muito nublado · vento moderado"
@@ -37649,23 +37649,23 @@
         ]
       },
       "precip": {
-        "probability_pct": 79.2,
-        "expected_mm": 11.37,
-        "conditional_mm": 14.36,
+        "probability_pct": 90.8,
+        "expected_mm": 14.12,
+        "conditional_mm": 15.54,
         "conditional_range80_mm": [
-          6.14,
-          21.85
+          6.65,
+          23.65
         ],
         "confidence": "low",
-        "raw_model_mean_mm": 4.3,
-        "raw_model_spread_mm": 5.3,
+        "raw_model_mean_mm": 4.65,
+        "raw_model_spread_mm": 4.24,
         "n_context": 35,
         "context_bucket": "season_rain:DJF|rain",
         "models": [
           {
             "model": "best_match",
             "label": "Best Match",
-            "raw": 0.8
+            "raw": 1.86
           },
           {
             "model": "ecmwf",
@@ -37688,9 +37688,9 @@
         "cloud": "overcast",
         "wind": "windy",
         "humidity": "humid",
-        "pressure": "normal",
-        "raw_precip_mean": 4.3,
-        "rain_vote": 0.667
+        "pressure": "low",
+        "raw_precip_mean": 4.653,
+        "rain_vote": 1.0
       },
       "scenario_label": "sinal de chuva · céu muito nublado · vento forte"
     },
@@ -44991,5 +44991,5 @@
     "validation": "holdout cronológico e comparação estritamente pareada: Meteo Ranhados e Best Match são avaliados nos mesmos dias",
     "safety": "permanece no Observatório como experimental; não substitui automaticamente a previsão pública"
   },
-  "forecast_updated_utc": "2026-12-14T22:54:58+00:00"
+  "forecast_updated_utc": "2026-12-14T23:25:33+00:00"
 }
