@@ -4,7 +4,7 @@
   "promoted": false,
   "model_id": "MRL-20261205-415",
   "version": "3.3.1",
-  "generated_utc": "2026-12-16T15:17:22+00:00",
+  "generated_utc": "2026-12-16T15:47:47+00:00",
   "trained_through": "2026-12-05",
   "training_samples_by_lead": {
     "1": 415,
@@ -37311,22 +37311,22 @@
       },
       "precip": {
         "probability_pct": 42.7,
-        "expected_mm": 0.86,
-        "conditional_mm": 2.02,
+        "expected_mm": 1.1,
+        "conditional_mm": 2.57,
         "conditional_range80_mm": [
-          0.81,
-          2.44
+          1.03,
+          3.11
         ],
         "confidence": "moderate",
-        "raw_model_mean_mm": 0.73,
-        "raw_model_spread_mm": 1.5,
+        "raw_model_mean_mm": 0.93,
+        "raw_model_spread_mm": 1.1,
         "n_context": 95,
         "context_bucket": "season:DJF",
         "models": [
           {
             "model": "best_match",
             "label": "Best Match",
-            "raw": 0.1
+            "raw": 0.7
           },
           {
             "model": "ecmwf",
@@ -37346,14 +37346,14 @@
         "season": "DJF",
         "month": 12,
         "rain_signal": "trace",
-        "cloud": "mixed",
+        "cloud": "overcast",
         "wind": "breezy",
         "humidity": "humid",
         "pressure": "normal",
-        "raw_precip_mean": 0.733,
+        "raw_precip_mean": 0.933,
         "rain_vote": 0.333
       },
-      "scenario_label": "chuva incerta · nebulosidade variável · vento moderado"
+      "scenario_label": "chuva incerta · céu muito nublado · vento moderado"
     },
     "2": {
       "tmax": {
@@ -37424,22 +37424,22 @@
       },
       "precip": {
         "probability_pct": 92.8,
-        "expected_mm": 14.05,
-        "conditional_mm": 15.13,
+        "expected_mm": 12.11,
+        "conditional_mm": 13.05,
         "conditional_range80_mm": [
-          8.49,
-          22.96
+          7.32,
+          19.8
         ],
         "confidence": "low",
-        "raw_model_mean_mm": 5.57,
-        "raw_model_spread_mm": 4.9,
+        "raw_model_mean_mm": 4.8,
+        "raw_model_spread_mm": 6.8,
         "n_context": 36,
         "context_bucket": "season_rain:DJF|rain",
         "models": [
           {
             "model": "best_match",
             "label": "Best Match",
-            "raw": 4.2
+            "raw": 1.9
           },
           {
             "model": "ecmwf",
@@ -37463,7 +37463,7 @@
         "wind": "windy",
         "humidity": "humid",
         "pressure": "normal",
-        "raw_precip_mean": 5.567,
+        "raw_precip_mean": 4.8,
         "rain_vote": 1.0
       },
       "scenario_label": "sinal de chuva · céu muito nublado · vento forte"
@@ -37537,22 +37537,22 @@
       },
       "precip": {
         "probability_pct": 87.9,
-        "expected_mm": 19.0,
-        "conditional_mm": 21.63,
+        "expected_mm": 17.58,
+        "conditional_mm": 20.01,
         "conditional_range80_mm": [
-          5.63,
-          28.25
+          5.21,
+          26.14
         ],
         "confidence": "low",
-        "raw_model_mean_mm": 7.57,
-        "raw_model_spread_mm": 6.9,
+        "raw_model_mean_mm": 7.0,
+        "raw_model_spread_mm": 8.6,
         "n_context": 27,
         "context_bucket": "season_rain:DJF|rain",
         "models": [
           {
             "model": "best_match",
             "label": "Best Match",
-            "raw": 3.9
+            "raw": 2.2
           },
           {
             "model": "ecmwf",
@@ -37576,7 +37576,7 @@
         "wind": "windy",
         "humidity": "humid",
         "pressure": "low",
-        "raw_precip_mean": 7.567,
+        "raw_precip_mean": 7.0,
         "rain_vote": 1.0
       },
       "scenario_label": "sinal de chuva · céu muito nublado · vento forte"
@@ -44991,5 +44991,5 @@
     "validation": "holdout cronológico e comparação estritamente pareada: Meteo Ranhados e Best Match são avaliados nos mesmos dias",
     "safety": "permanece no Observatório como experimental; não substitui automaticamente a previsão pública"
   },
-  "forecast_updated_utc": "2026-12-16T15:17:22+00:00"
+  "forecast_updated_utc": "2026-12-16T15:47:47+00:00"
 }
