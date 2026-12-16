@@ -4,7 +4,7 @@
   "promoted": false,
   "model_id": "MRL-20261205-415",
   "version": "3.3.1",
-  "generated_utc": "2026-12-16T06:07:59+00:00",
+  "generated_utc": "2026-12-16T06:38:37+00:00",
   "trained_through": "2026-12-05",
   "training_samples_by_lead": {
     "1": 415,
@@ -37244,84 +37244,84 @@
   "current": {
     "1": {
       "tmax": {
-        "value": 7.8,
+        "value": 7.91,
         "interval80": [
-          6.7,
-          8.9
+          6.51,
+          9.31
         ],
-        "empirical_mae": 0.67,
+        "empirical_mae": 0.91,
         "model_spread": 0.0,
-        "confidence": "moderate",
+        "confidence": "high",
         "models": [
           {
             "model": "ecmwf",
             "label": "ECMWF IFS",
-            "raw": 7.8,
-            "bias": 0.001,
-            "corrected": 7.8,
-            "mae_context": 0.673,
-            "n": 37,
-            "context_bucket": "season_rain:DJF|rain"
+            "raw": 8.0,
+            "bias": 0.086,
+            "corrected": 7.91,
+            "mae_context": 0.908,
+            "n": 95,
+            "context_bucket": "season:DJF"
           }
         ]
       },
       "tmin": {
-        "value": 0.73,
+        "value": 2.75,
         "interval80": [
-          -0.67,
-          2.13
+          0.95,
+          4.54
         ],
-        "empirical_mae": 0.91,
+        "empirical_mae": 1.16,
         "model_spread": 0.0,
-        "confidence": "moderate",
+        "confidence": "high",
         "models": [
           {
             "model": "ecmwf",
             "label": "ECMWF IFS",
-            "raw": 0.4,
-            "bias": -0.334,
-            "corrected": 0.73,
-            "mae_context": 0.914,
-            "n": 37,
-            "context_bucket": "season_rain:DJF|rain"
+            "raw": 1.9,
+            "bias": -0.845,
+            "corrected": 2.75,
+            "mae_context": 1.161,
+            "n": 95,
+            "context_bucket": "season:DJF"
           }
         ]
       },
       "tmean": {
-        "value": 4.8,
+        "value": 5.61,
         "interval80": [
-          4.08,
-          5.52
+          4.49,
+          6.73
         ],
-        "empirical_mae": 0.46,
+        "empirical_mae": 0.73,
         "model_spread": 0.0,
-        "confidence": "moderate",
+        "confidence": "high",
         "models": [
           {
             "model": "ecmwf",
             "label": "ECMWF IFS",
-            "raw": 4.73,
-            "bias": -0.066,
-            "corrected": 4.8,
-            "mae_context": 0.455,
-            "n": 37,
-            "context_bucket": "season_rain:DJF|rain"
+            "raw": 5.2,
+            "bias": -0.41,
+            "corrected": 5.61,
+            "mae_context": 0.728,
+            "n": 95,
+            "context_bucket": "season:DJF"
           }
         ]
       },
       "precip": {
-        "probability_pct": 71.8,
-        "expected_mm": 1.62,
-        "conditional_mm": 2.25,
+        "probability_pct": 31.0,
+        "expected_mm": 0.48,
+        "conditional_mm": 1.56,
         "conditional_range80_mm": [
-          1.09,
-          3.22
+          0.62,
+          1.89
         ],
-        "confidence": "low",
-        "raw_model_mean_mm": 1.0,
-        "raw_model_spread_mm": 1.6,
-        "n_context": 37,
-        "context_bucket": "season_rain:DJF|rain",
+        "confidence": "moderate",
+        "raw_model_mean_mm": 0.57,
+        "raw_model_spread_mm": 0.3,
+        "n_context": 95,
+        "context_bucket": "season:DJF",
         "models": [
           {
             "model": "best_match",
@@ -37331,7 +37331,7 @@
           {
             "model": "ecmwf",
             "label": "ECMWF IFS",
-            "raw": 2.0
+            "raw": 0.7
           },
           {
             "model": "gfs",
@@ -37345,22 +37345,22 @@
       "scenario": {
         "season": "DJF",
         "month": 12,
-        "rain_signal": "rain",
+        "rain_signal": "trace",
         "cloud": "mixed",
         "wind": "breezy",
         "humidity": "humid",
         "pressure": "normal",
-        "raw_precip_mean": 1.0,
-        "rain_vote": 0.333
+        "raw_precip_mean": 0.567,
+        "rain_vote": 0.0
       },
-      "scenario_label": "sinal de chuva · nebulosidade variável · vento moderado"
+      "scenario_label": "chuva incerta · nebulosidade variável · vento moderado"
     },
     "2": {
       "tmax": {
-        "value": 9.96,
+        "value": 10.66,
         "interval80": [
-          9.06,
-          10.87
+          9.76,
+          11.56
         ],
         "empirical_mae": 0.62,
         "model_spread": 0.0,
@@ -37369,9 +37369,9 @@
           {
             "model": "ecmwf",
             "label": "ECMWF IFS",
-            "raw": 9.9,
+            "raw": 10.6,
             "bias": -0.065,
-            "corrected": 9.96,
+            "corrected": 10.66,
             "mae_context": 0.616,
             "n": 36,
             "context_bucket": "season_rain:DJF|rain"
@@ -37379,10 +37379,10 @@
         ]
       },
       "tmin": {
-        "value": 6.77,
+        "value": 7.27,
         "interval80": [
-          5.47,
-          8.07
+          5.97,
+          8.57
         ],
         "empirical_mae": 0.89,
         "model_spread": 0.0,
@@ -37391,9 +37391,9 @@
           {
             "model": "ecmwf",
             "label": "ECMWF IFS",
-            "raw": 6.3,
+            "raw": 6.8,
             "bias": -0.466,
-            "corrected": 6.77,
+            "corrected": 7.27,
             "mae_context": 0.893,
             "n": 36,
             "context_bucket": "season_rain:DJF|rain"
@@ -37401,10 +37401,10 @@
         ]
       },
       "tmean": {
-        "value": 8.1,
+        "value": 8.41,
         "interval80": [
-          7.22,
-          8.98
+          7.53,
+          9.29
         ],
         "empirical_mae": 0.55,
         "model_spread": 0.0,
@@ -37413,9 +37413,9 @@
           {
             "model": "ecmwf",
             "label": "ECMWF IFS",
-            "raw": 8.04,
+            "raw": 8.35,
             "bias": -0.063,
-            "corrected": 8.1,
+            "corrected": 8.41,
             "mae_context": 0.553,
             "n": 36,
             "context_bucket": "season_rain:DJF|rain"
@@ -37424,15 +37424,15 @@
       },
       "precip": {
         "probability_pct": 92.8,
-        "expected_mm": 9.17,
-        "conditional_mm": 9.88,
+        "expected_mm": 6.56,
+        "conditional_mm": 7.07,
         "conditional_range80_mm": [
-          5.54,
-          14.99
+          3.96,
+          10.72
         ],
         "confidence": "low",
-        "raw_model_mean_mm": 3.63,
-        "raw_model_spread_mm": 2.9,
+        "raw_model_mean_mm": 2.6,
+        "raw_model_spread_mm": 0.4,
         "n_context": 36,
         "context_bucket": "season_rain:DJF|rain",
         "models": [
@@ -37444,7 +37444,7 @@
           {
             "model": "ecmwf",
             "label": "ECMWF IFS",
-            "raw": 5.5
+            "raw": 2.4
           },
           {
             "model": "gfs",
@@ -37463,17 +37463,17 @@
         "wind": "windy",
         "humidity": "humid",
         "pressure": "normal",
-        "raw_precip_mean": 3.633,
+        "raw_precip_mean": 2.6,
         "rain_vote": 1.0
       },
       "scenario_label": "sinal de chuva · céu muito nublado · vento forte"
     },
     "3": {
       "tmax": {
-        "value": 9.99,
+        "value": 10.09,
         "interval80": [
-          8.69,
-          11.29
+          8.79,
+          11.39
         ],
         "empirical_mae": 1.01,
         "model_spread": 0.0,
@@ -37482,9 +37482,9 @@
           {
             "model": "ecmwf",
             "label": "ECMWF IFS",
-            "raw": 10.0,
+            "raw": 10.1,
             "bias": 0.008,
-            "corrected": 9.99,
+            "corrected": 10.09,
             "mae_context": 1.011,
             "n": 27,
             "context_bucket": "season_rain:DJF|rain"
@@ -37492,10 +37492,10 @@
         ]
       },
       "tmin": {
-        "value": 4.74,
+        "value": 5.04,
         "interval80": [
-          3.54,
-          5.94
+          3.84,
+          6.24
         ],
         "empirical_mae": 0.95,
         "model_spread": 0.0,
@@ -37504,9 +37504,9 @@
           {
             "model": "ecmwf",
             "label": "ECMWF IFS",
-            "raw": 4.7,
+            "raw": 5.0,
             "bias": -0.038,
-            "corrected": 4.74,
+            "corrected": 5.04,
             "mae_context": 0.95,
             "n": 27,
             "context_bucket": "season_rain:DJF|rain"
@@ -37514,10 +37514,10 @@
         ]
       },
       "tmean": {
-        "value": 7.7,
+        "value": 7.77,
         "interval80": [
-          6.52,
-          8.88
+          6.59,
+          8.95
         ],
         "empirical_mae": 0.76,
         "model_spread": 0.0,
@@ -37526,9 +37526,9 @@
           {
             "model": "ecmwf",
             "label": "ECMWF IFS",
-            "raw": 7.75,
+            "raw": 7.82,
             "bias": 0.051,
-            "corrected": 7.7,
+            "corrected": 7.77,
             "mae_context": 0.764,
             "n": 27,
             "context_bucket": "season_rain:DJF|rain"
@@ -37537,14 +37537,14 @@
       },
       "precip": {
         "probability_pct": 87.9,
-        "expected_mm": 19.26,
-        "conditional_mm": 21.91,
+        "expected_mm": 20.43,
+        "conditional_mm": 23.25,
         "conditional_range80_mm": [
-          5.7,
-          28.63
+          6.05,
+          30.37
         ],
         "confidence": "low",
-        "raw_model_mean_mm": 7.67,
+        "raw_model_mean_mm": 8.13,
         "raw_model_spread_mm": 8.8,
         "n_context": 27,
         "context_bucket": "season_rain:DJF|rain",
@@ -37557,7 +37557,7 @@
           {
             "model": "ecmwf",
             "label": "ECMWF IFS",
-            "raw": 9.0
+            "raw": 10.4
           },
           {
             "model": "gfs",
@@ -37576,7 +37576,7 @@
         "wind": "windy",
         "humidity": "humid",
         "pressure": "low",
-        "raw_precip_mean": 7.667,
+        "raw_precip_mean": 8.133,
         "rain_vote": 1.0
       },
       "scenario_label": "sinal de chuva · céu muito nublado · vento forte"
@@ -37605,10 +37605,10 @@
         ]
       },
       "tmin": {
-        "value": 5.43,
+        "value": 5.93,
         "interval80": [
-          3.23,
-          7.63
+          3.73,
+          8.13
         ],
         "empirical_mae": 1.65,
         "model_spread": 0.0,
@@ -37617,9 +37617,9 @@
           {
             "model": "ecmwf",
             "label": "ECMWF IFS",
-            "raw": 4.3,
+            "raw": 4.8,
             "bias": -1.13,
-            "corrected": 5.43,
+            "corrected": 5.93,
             "mae_context": 1.649,
             "n": 33,
             "context_bucket": "season_rain:DJF|dry"
@@ -37627,10 +37627,10 @@
         ]
       },
       "tmean": {
-        "value": 7.8,
+        "value": 8.36,
         "interval80": [
-          5.33,
-          10.27
+          5.89,
+          10.83
         ],
         "empirical_mae": 1.5,
         "model_spread": 0.0,
@@ -37639,9 +37639,9 @@
           {
             "model": "ecmwf",
             "label": "ECMWF IFS",
-            "raw": 7.61,
+            "raw": 8.17,
             "bias": -0.188,
-            "corrected": 7.8,
+            "corrected": 8.36,
             "mae_context": 1.501,
             "n": 33,
             "context_bucket": "season_rain:DJF|dry"
@@ -37696,10 +37696,10 @@
     },
     "7": {
       "tmax": {
-        "value": 11.81,
+        "value": 12.61,
         "interval80": [
-          8.01,
-          15.61
+          8.81,
+          16.41
         ],
         "empirical_mae": 2.33,
         "model_spread": 0.0,
@@ -37708,9 +37708,9 @@
           {
             "model": "ecmwf",
             "label": "ECMWF IFS",
-            "raw": 11.4,
+            "raw": 12.2,
             "bias": -0.414,
-            "corrected": 11.81,
+            "corrected": 12.61,
             "mae_context": 2.327,
             "n": 32,
             "context_bucket": "season_rain:DJF|dry"
@@ -37718,10 +37718,10 @@
         ]
       },
       "tmin": {
-        "value": 8.55,
+        "value": 8.25,
         "interval80": [
-          6.25,
-          10.85
+          5.95,
+          10.55
         ],
         "empirical_mae": 1.69,
         "model_spread": 0.0,
@@ -37730,9 +37730,9 @@
           {
             "model": "ecmwf",
             "label": "ECMWF IFS",
-            "raw": 7.5,
+            "raw": 7.2,
             "bias": -1.046,
-            "corrected": 8.55,
+            "corrected": 8.25,
             "mae_context": 1.691,
             "n": 32,
             "context_bucket": "season_rain:DJF|dry"
@@ -37740,10 +37740,10 @@
         ]
       },
       "tmean": {
-        "value": 9.8,
+        "value": 10.11,
         "interval80": [
-          7.5,
-          12.1
+          7.81,
+          12.41
         ],
         "empirical_mae": 1.62,
         "model_spread": 0.0,
@@ -37752,9 +37752,9 @@
           {
             "model": "ecmwf",
             "label": "ECMWF IFS",
-            "raw": 9.12,
+            "raw": 9.43,
             "bias": -0.682,
-            "corrected": 9.8,
+            "corrected": 10.11,
             "mae_context": 1.617,
             "n": 32,
             "context_bucket": "season_rain:DJF|dry"
@@ -37798,14 +37798,14 @@
         "season": "DJF",
         "month": 12,
         "rain_signal": "dry",
-        "cloud": "clear",
+        "cloud": "mixed",
         "wind": "calm",
         "humidity": "humid",
         "pressure": "high",
         "raw_precip_mean": 0.0,
         "rain_vote": 0.0
       },
-      "scenario_label": "sinal seco · céu pouco nublado · vento fraco"
+      "scenario_label": "sinal seco · nebulosidade variável · vento fraco"
     }
   },
   "state": {
@@ -44991,5 +44991,5 @@
     "validation": "holdout cronológico e comparação estritamente pareada: Meteo Ranhados e Best Match são avaliados nos mesmos dias",
     "safety": "permanece no Observatório como experimental; não substitui automaticamente a previsão pública"
   },
-  "forecast_updated_utc": "2026-12-16T06:07:59+00:00"
+  "forecast_updated_utc": "2026-12-16T06:38:37+00:00"
 }
