@@ -4942,5 +4942,15 @@
   "period": "24h",
   "label": "24 horas",
   "source": "Cumulus MX Graph Data API",
-  "partial_endpoint_errors": []
+  "partial_endpoint_errors": [],
+  "stale": true,
+  "last_refresh_error": [
+    "tempdata.json: URLError: <urlopen error [Errno 111] Connection refused>",
+    "humdata.json: URLError: <urlopen error [Errno 111] Connection refused>",
+    "pressdata.json: URLError: <urlopen error [Errno 111] Connection refused>",
+    "winddata.json: URLError: <urlopen error [Errno 111] Connection refused>",
+    "wdirdata.json: URLError: <urlopen error [Errno 111] Connection refused>",
+    "raindata.json: URLError: <urlopen error [Errno 111] Connection refused>",
+    "solardata.json: URLError: <urlopen error [Errno 111] Connection refused>"
+  ]
 }
