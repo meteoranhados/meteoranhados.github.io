@@ -1,0 +1,100 @@
+/* Meteo Beira Douro 3.4 · ponto único de entrada do tema */
+@import url("./cores.css?v=340");
+@import url("./agora.css?v=340");
+@font-face{font-family:"DM Sans";src:url(tipos/DM-Sans/DMSans_400Regular.ttf) format("truetype");font-display:swap;font-weight:400}
+@font-face{font-family:"DM Sans";src:url(tipos/DM-Sans/DMSans_700Bold.ttf) format("truetype");font-display:swap;font-weight:700}
+@font-face{font-family:"DM Mono";src:url(tipos/DM-Mono/DMMono_400Regular.ttf) format("truetype");font-display:swap}
+html:root {
+ --rh-paper:var(--mbd-papel);--rh-ink:var(--mbd-azul);--rh-muted:var(--mbd-sec);--rh-copy:#254650;
+ --rh-shell-accent:var(--mbd-oliva);--rh-teal:var(--mbd-oliva);--rh-border:var(--mbd-linha);
+ --rh-shell-ink:var(--mbd-azul);--rh-shadow:none;--rh-shell-shadow:none;
+ --ink:var(--mbd-azul);--mr-ink:var(--mbd-azul);--paper:var(--mbd-papel);
+ --accent:var(--mbd-oliva);--accent2:var(--mbd-folha);--mr-accent:var(--mbd-oliva);
+}
+body .ranhados-shell,body .ranhados-mobile-nav,body .ranhados-more-sheet,body .ranhados-external-footer,
+body .ranhados-mobile-nav__item,body .ranhados-shell :is(a,summary,button){font-family:var(--mbd-tipo)}
+body .ranhados-shell{background:#fff;box-shadow:none;border-bottom:1px solid var(--mbd-linha)}
+body .ranhados-shell__inner{max-width:1452px;min-height:96px;padding:12px 30px;gap:clamp(10px,1.3vw,24px)}
+body .ranhados-shell__brand{flex:none;min-width:0;margin:0;padding:0;text-transform:none}
+body .ranhados-shell__brand .mbd-logotipo{display:block;width:clamp(248px,23vw,333px);height:auto;max-height:none;max-width:100%;border-radius:0;box-shadow:none}
+body .rh-nav{gap:clamp(2px,.45vw,12px)}
+body .rh-nav :is(.rh-nav__link,.rh-nav__trigger){font-size:clamp(13px,1.18vw,17px);font-weight:700;color:var(--mbd-azul);padding:11px clamp(7px,.8vw,15px);letter-spacing:-.02em}
+body .rh-nav :is(.rh-nav__link,.rh-nav__trigger).is-active{color:var(--mbd-acao);background:transparent url(elementos/indicador-de-menu.svg) center bottom / 72% 8px no-repeat}
+body .rh-nav .rh-nav__submenu-link.is-active,body .rh-nav :is(.rh-nav__link,.rh-nav__trigger,.rh-nav__submenu-link):hover,
+body .ranhados-mobile-nav__item.is-active,body .ranhados-more-sheet__grid a:hover{color:var(--mbd-acao);background-color:var(--mbd-claro)}
+body .ranhados-shell__status{background:transparent;box-shadow:none;color:var(--mbd-azul);border-color:transparent;font-size:14px!important}
+body .ranhados-shell__status.is-ok span{background-color:var(--mbd-oliva)}
+body .ranhados-mobile-nav__item img{width:24px;height:24px;flex-shrink:0}
+body .ranhados-more-sheet__head span{color:var(--mbd-acao)}
+body .ranhados-more-sheet__head h2{color:var(--mbd-azul)}
+.ranhados-shell,.ranhados-mobile-nav,.ranhados-external-footer{line-height:1.35}
+body .ranhados-external-footer{background:var(--mbd-azul) url(elementos/linhas-rodape.svg) no-repeat right bottom / auto 98%;margin-top:42px;border:0;box-shadow:none;text-align:left}
+body .ranhados-external-footer .ranhados-external-footer__inner{max-width:1452px;padding:38px 30px;display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:36px;align-items:center;margin:auto}
+body .ranhados-external-footer .mbd-rodape{display:block;width:min(310px,100%);background:transparent!important;padding:0;border:0}
+body .mbd-rodape img{display:block;width:100%;height:auto;border-radius:0;box-shadow:none}
+body .ranhados-external-footer__inner :is(a,span){color:white!important;font:400 14px/1.5 var(--mbd-tipo)!important;letter-spacing:0;border:0;text-transform:none;white-space:normal}
+body .ranhados-external-footer .ranhados-external-footer__links{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:9px}
+body .ranhados-external-footer__inner .ranhados-external-footer__links a{background:#064961;border:1px solid #78A2A9;border-radius:7px;padding:5px 9px}
+body .ranhados-external-footer__inner .ranhados-external-footer__contact{padding-left:0}
+body .ranhados-external-footer__meta{display:flex;gap:8px;align-items:flex-start;flex-direction:column}
+body .ranhados-external-footer a:hover{text-decoration:underline}
+@media screen{
+  html:has(.ranhados-shell) body{background:var(--mbd-papel)!important;font-family:var(--mbd-tipo)!important}
+  body :is(.fx-page,.gx-page,.cx-page,.ox-page,.rx-page,.sx-page,.dx-page,.rr-page,.st-page,.pv-page,.ct-page,.now-page,.ev-shell,.bulletin,.ranhados-camera,.site-hero,main:not([class])){font-family:var(--mbd-tipo);color:var(--mbd-azul)}
+  body main :is(button,input,select,textarea):not(.leaflet-container *){font-family:var(--mbd-tipo)}
+  body :is(.site-hero,.cx-hero,.fx-hero,.gx-hero,.ox-hero,.rx-hero,.rr-hero,.sx-hero,.dx-hero,.ct-hero,.pv-hero,.st-hero,.ev-head,.bulletin-head,.mbd-hero){
+    color:white!important;background:var(--mbd-azul) url(elementos/linhas-rodape.svg) no-repeat right bottom / min(45%,580px) auto!important;
+    box-shadow:none!important;border:0!important;border-radius:18px!important;position:relative;overflow:hidden;padding:clamp(22px,3vw,42px)!important;
+  }
+  body :is(.site-hero,.cx-hero,.fx-hero,.gx-hero,.ox-hero,.rx-hero,.rr-hero,.sx-hero,.dx-hero,.ct-hero,.pv-hero,.st-hero,.ev-head,.bulletin-head,.mbd-hero)::after{display:none!important}
+  body main :is(.site-hero,.cx-hero,.fx-hero,.gx-hero,.ox-hero,.rx-hero,.rr-hero,.sx-hero,.dx-hero,.ct-hero,.pv-hero,.st-hero,.ev-head,.bulletin-head,.mbd-hero) :is(h1,h2,.lead,p.eyebrow,p,.ev-kicker,.update-pill){color:white!important}
+  body .ranhados-camera .ranhados-camera__title,body main :is(.section-head,.section-heading,.fx-panel-head,.ox-header,.gx-panel-head) h2{color:var(--mbd-azul);letter-spacing:-.025em}
+  body :is(.now-page,.fx-page,.gx-page,.ox-page,.cx-page,.rx-page,.rr-page,.sx-page,.dx-page) :is(.panel,.card,.fx-panel,.gx-panel,.ox-panel,.rx-panel,.today-card,.recent-panel,.bridge-panel,.models-panel,.month-panel,.rh-place-ribbon){box-shadow:none!important;border-color:var(--mbd-linha)!important}
+  body .rh-place-intro img{border-radius:0!important;box-shadow:none!important;object-fit:contain}
+  body .tabs .tab.active,body .recent-tabs .recent-tab.is-active,body .ev-link,body .mbd-botao,body main :is(.gx-tabs,.ox-tabs,.fx-tabs,.rx-tabs,.cx-tabs) :is([aria-selected="true"],.active,.is-active){
+    background:var(--mbd-oliva)!important;color:white!important;border-color:var(--mbd-oliva)!important;box-shadow:none!important;
+  }
+  body .mbd-botao{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;font-weight:700;border-radius:8px;text-decoration:none}
+  body .recent-tab.is-active img{filter:brightness(0) invert(1)}
+  body .tabs{top:96px}body .fx-days :is(.is-selected,.selected,[aria-pressed=true]),body .today-history-card.live{background-color:var(--mbd-claro);border-color:var(--mbd-oliva)}
+  body .mbd-icon{width:1.35em;height:1.35em;vertical-align:middle;object-fit:contain;display:inline-block}
+  body .context-links .mbd-icon{width:30px;height:30px}
+  body .today-card .mbd-icon{width:23px;height:23px}
+  body .mbd-glyph{display:inline-flex;align-items:center;justify-content:center;flex:none}
+  body .mbd-glyph svg{width:100%;height:100%;display:block}
+  body .ev-skip{display:none}
+  body .ev-head a{color:white;text-decoration:underline}
+  body .ev-shell{max-width:1392px}
+  body .ranhados-camera h1{color:var(--mbd-azul)}
+  body .ranhados-camera__links a,.month-more{color:var(--mbd-acao)}
+  body .mbd-seletor button:focus-visible,body .mbd-prev a:focus-visible,body .mbd-titulo a:focus-visible{outline:3px solid var(--mbd-azul);outline-offset:3px}
+}
+@media(max-width:1130px){
+  body .ranhados-shell__inner{padding-inline:16px;gap:9px}
+  body .rh-nav :is(.rh-nav__link,.rh-nav__trigger){padding-inline:6px;font-size:13px}
+  body .rh-nav{gap:1px}
+  body .ranhados-shell__status{padding-inline:5px;font-size:12px!important}
+  body .ranhados-shell__brand .mbd-logotipo{width:230px}
+}
+@media(max-width:950px){
+  body .ranhados-shell__inner{min-height:74px;padding:9px 16px}
+  body .ranhados-shell__brand .mbd-logotipo{width:min(65vw,275px)}
+  body .ranhados-shell__status{margin-left:auto}
+  body .ranhados-external-footer .ranhados-external-footer__inner{grid-template-columns:1fr;gap:23px;padding:32px 20px}
+  body .ranhados-external-footer .mbd-rodape{max-width:259px}
+  body .ranhados-external-footer{background-size:230px auto}
+  body .tabs{top:74px}
+  #meteo-ranhados-assistant-host{bottom:calc(87px + env(safe-area-inset-bottom))!important}
+}
+@media(max-width:390px){body .ranhados-mobile-nav__item span{font-size:10px;letter-spacing:-.3px}body .ranhados-shell__inner{padding-inline:10px}}
+@media print{body .ranhados-external-footer{display:none!important}body .bulletin-head:before{content:"";display:block;width:215px;height:48px;background:url(marca/marca-horizontal.svg) left center / contain no-repeat;print-color-adjust:exact}}
+
+body .tabs{top:var(--mbd-topo,90px)}html:root{scroll-padding-top:calc(var(--mbd-topo,90px) + 10px)}
+
+@media (min-width:951px){
+ body .rh-nav__dropdown{max-height:calc(100dvh - var(--mbd-topo,96px) - 25px);overflow-y:auto}
+}
+@media (max-width:350px){
+ body .ranhados-shell__brand .mbd-logotipo{width:62vw}
+ body .ranhados-shell__status{font-size:11px!important;padding-inline:1px}
+}

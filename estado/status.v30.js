@@ -25,6 +25,6 @@ async function init(){
   if(d.overall==='critical'){explanation.textContent=!d.station?.available?'A API local do Cumulus não respondeu nesta atualização.':active.length?`Alarme(s) ativo(s): ${active.join(', ')}.`:'O estado técnico assinalou uma condição crítica.';explanation.hidden=false}
   else if(d.overall==='attention'){explanation.textContent=active.length?`Atenção: ${active.join(', ')}.`:'Existe uma condição de manutenção a verificar.';explanation.hidden=false}
   else explanation.hidden=true;
- }catch(e){console.error('[Meteo Ranhados] Estado',e);setOverall(overall,'critical','Estado indisponível');let explanation=$('#sx-explanation');if(!explanation){explanation=document.createElement('div');explanation.id='sx-explanation';explanation.className='sx-explanation';overall.insertAdjacentElement('afterend',explanation)}explanation.textContent='Não foi possível ler o ficheiro de estado. Isto não significa, por si só, que a estação ou o publisher estejam parados.';explanation.hidden=false}
+ }catch(e){console.error('[Meteo Beira Douro] Estado',e);setOverall(overall,'critical','Estado indisponível');let explanation=$('#sx-explanation');if(!explanation){explanation=document.createElement('div');explanation.id='sx-explanation';explanation.className='sx-explanation';overall.insertAdjacentElement('afterend',explanation)}explanation.textContent='Não foi possível ler o ficheiro de estado. Isto não significa, por si só, que a estação ou o publisher estejam parados.';explanation.hidden=false}
 }
 init();setInterval(init,60000);

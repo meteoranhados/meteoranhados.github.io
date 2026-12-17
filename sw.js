@@ -1,7 +1,13 @@
-const VERSION='3.3.1';
+const VERSION='3.4.0';
 const STATIC_CACHE=`meteo-ranhados-static-${VERSION}`;
 const DATA_CACHE=`meteo-ranhados-data-${VERSION}`;
 const STATIC_SHELL=[
+  '/integration/mbd/tema.css','/integration/mbd/cores.css','/integration/mbd/agora.css','/integration/mbd/interface.js','/integration/mbd/elementos/socalcos-verdes.svg',
+  '/integration/mbd/elementos/linhas-rodape.svg','/integration/mbd/elementos/linhas-boletim.svg',
+  '/integration/mbd/marca/marca-horizontal.svg','/integration/mbd/marca/marca-horizontal-branco.svg',
+  '/integration/mbd/marca/favicon.ico','/integration/mbd/marca/favicon-32.svg',
+  '/integration/mbd/tipos/DM-Sans/DMSans_400Regular.ttf','/integration/mbd/tipos/DM-Sans/DMSans_700Bold.ttf',
+  '/integration/mbd/icones/agora.svg','/integration/mbd/icones/radar.svg','/integration/mbd/icones/climatologia.svg','/integration/mbd/icones/previsao.svg',
   '/agora/','/previsao/','/radar/','/graficos/','/climate/','/observatorio/','/camera/','/estacao/','/contacto/','/offline.html',
   '/manifest.webmanifest','/icons/icon-192.png','/icons/icon-512.png','/icons/maskable-512.png',
   '/integration/site-core.v27.css','/integration/ranhados-shell.v27.css','/integration/ranhados-shell.v27.js','/integration/ranhados-ux.v310.css','/integration/ranhados-ux.v310.js','/identity/ranhados-mark.svg','/identity/ranhados-signature.svg','/identity/barragem-ranhados.svg',
@@ -26,6 +32,6 @@ self.addEventListener('fetch',event=>{
   if(u.pathname==='/camera/latest.jpg'){event.respondWith(networkFirst(req));return}
   if(req.mode==='navigate'){event.respondWith((async()=>{try{const r=await fetch(req);if(r.ok){const c=await caches.open(STATIC_CACHE);await c.put(normalized(req),r.clone())}return r}catch(e){const c=await caches.open(STATIC_CACHE);return await c.match(normalized(req))||await c.match('/agora/')||await c.match('/offline.html')}})());return}
   if(/\.(?:css|js)$/.test(u.pathname)){event.respondWith(networkFirst(req,STATIC_CACHE));return}
-  if(/\.(?:png|jpe?g|svg|ico|webmanifest)$/.test(u.pathname)){event.respondWith(staleWhileRevalidate(req));return}
+  if(/\.(?:png|jpe?g|svg|ico|webmanifest|ttf|woff2)$/.test(u.pathname)){event.respondWith(staleWhileRevalidate(req));return}
 });
 self.addEventListener('message',event=>{if(event.data==='SKIP_WAITING')self.skipWaiting()});

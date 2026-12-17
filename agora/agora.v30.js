@@ -8,6 +8,8 @@ const timeShort=d=>new Intl.DateTimeFormat('pt-PT',{hour:'2-digit',minute:'2-dig
 const toMs=t=>typeof t==='number'?t:(t&&typeof t==='object'&&t.time_ms?Number(t.time_ms):new Date(t).getTime());
 
 function icon(name,cls=''){
+  const media={temp:'temperatura',drop:'humidade',rain:'precipitacao',wind:'vento',pressure:'pressao',sun:'sol',uv:'indice-uv',calendar:'previsao',chart:'climatologia',report:'boletim',radar:'radar',camera:'camara',observatory:'estacao'};
+  if(media[name])return smallIcon(media[name]);
   const common=`class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"`;
   const p={
     temp:`<svg ${common}><path d="M14 14.8V5a4 4 0 0 0-8 0v9.8a6 6 0 1 0 8 0Z"/><path d="M10 11v5"/></svg>`,
@@ -36,9 +38,9 @@ function weatherIcon(code,isDay=1){return window.MeteoWeather?.icon?window.Meteo
 function weatherText(code){return window.MeteoWeather?.text?window.MeteoWeather.text(code):'Condições variáveis'}
 function nearestForecastIndex(times){const now=Date.now();let best=0,delta=Infinity;(times||[]).forEach((t,i)=>{const d=Math.abs(new Date(t).getTime()-now);if(Number.isFinite(d)&&d<delta){delta=d;best=i}});return best}
 function windDir(deg){
-  if(deg===null||deg===undefined||Number.isNaN(Number(deg)))return'—';
-  const dirs=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
-  return dirs[Math.round(Number(deg)/22.5)%16];
+  if(!hasValue(deg))return'—';
+  const dirs=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','ONO','NO','NNO'];
+  return dirs[(Math.round(Number(deg)/22.5)%16+16)%16];
 }
 async function getJson(url){
   const r=await fetch(url+'?t='+Date.now(),{cache:'no-store'});
@@ -49,29 +51,62 @@ function val(d,k){return d?.data?.[k]}
 
 let current=null,forecast=null,history=null,climate=null,calendarData=null;
 
+/* Os cartões usam os campos originais da estação. Ausência de leitura não equivale a zero. */
+const hasValue=v=>v!=null && String(v).trim()!=='' && Number.isFinite(Number(v));
+const unit=(v,u,d=1)=>hasValue(v)?fmt(v,d)+' '+u:'—';
+const safeWeather=(code,isDay)=>hasValue(code)?weatherIcon(code,isDay):'';
+const smallIcon=name=>'<img alt="" aria-hidden="true" class="mbd-icon" src="/integration/mbd/icones/'+name+'.svg">';
+function instrument(name,d){
+ const chart=body=>'<svg class="mbd-mini" viewBox="0 0 64 64" aria-hidden="true">'+body+'</svg>';
+ if(name==='vento'&&hasValue(d.bearing)){
+    const a=Number(d.bearing);
+    return chart('<circle cx="32" cy="32" r="29" fill="#F6F7F1" stroke="#C9D0BD"/>'+Array.from({length:24},(_,i)=>'<path d="M32 3v'+(i%6?3:6)+'" transform="rotate('+i*15+' 32 32)" stroke="#859171"/>').join('')+'<g transform="rotate('+a+' 32 32)"><path fill="#67713C" d="M32 9L38 34L32 32L26 34Z"/><path fill="#033F56" d="M32 55L26 34L32 32L38 34Z"/><circle fill="white" cx="32" cy="32" r="2.5"/></g>');
+ }
+ if(name==='humidade'&&hasValue(d.hum)&&d.hum>=0&&d.hum<=100){
+    return chart('<circle cx="32" cy="32" r="24" fill="none" stroke="#E9ECDE" stroke-width="6"/><circle cx="32" cy="32" r="24" fill="none" stroke="#67713C" stroke-width="6" transform="rotate(-90 32 32)" stroke-dasharray="'+(1.50796*Number(d.hum))+' 151"/><path d="M32 20Q16 41 32 42Q48 41 32 20Z" fill="none" stroke="#033F56" stroke-width="2.8"/>');
+ }
+ if(name==='indice-uv'&&hasValue(d.UV)){
+    const u=Math.max(0,Math.min(11,Number(d.UV)));
+    return chart(Array.from({length:11},(_,i)=>'<rect x="'+(i*5.7+1)+'" y="30" width="4" height="14" rx="1.5" fill="'+(i<Math.round(u)?'#67713C':'#DFE4D2')+'"/>').join('')+'<path d="M-4 21H4L0 27Z" fill="#033F56" transform="translate('+(4+u*5)+',0)"/>');
+ }
+ let values=[];
+ if(name==='precipitacao'&&obs24().length)values=(history?.hourly_rain||[]).filter(p=>Math.abs(Date.now()-Number(p.time_ms||toMs(p.time)))<=86400000).map(p=>p.precip_mm);
+ if(name==='rajada'||name==='pressao')values=obs24().map(p=>p[name==='rajada'?'wind_gust':'pressure']);
+ const v=values.slice(-12);
+ if(v.length<2||!v.every(hasValue))return '';
+ const max=Math.max(...v),min=name==='pressao'?Math.min(...v):0;
+ const x=i=>(4+56*i/(v.length-1)).toFixed(1),y=t=>max===min?33:51-(t-min)/(max-min)*36;
+ if(name==='pressao')return chart('<polyline fill="none" stroke="#67713C" stroke-width="2.4" points="'+v.map((t,i)=>x(i)+','+y(t)).join(' ')+'"/><circle cx="60" cy="'+y(v.at(-1))+'" r="3" fill="#67713C"/>');
+ return chart(v.map((t,i)=>'<path stroke="'+(name==='rajada'?'#67713C':'#23768E')+'" stroke-linecap="round" stroke-width="3.3" d="M'+x(i)+' 51V'+(max>0?y(t):51)+'"/>').join(''));
+}
 function renderCurrent(){
-  const d=current?.data||{}, primary=forecast?.primary?.hourly||{};
-  $('#now-temp').textContent=d.temp===null||d.temp===undefined?'—':`${fmt(d.temp,1)}°`;
-  const wxIndex=nearestForecastIndex(primary.time||[]),code=primary.weather_code?.[wxIndex]??0,isDay=primary.is_day?.[wxIndex]??1;
-  $('#now-symbol').innerHTML=weatherIcon(code,isDay);
-  let status=forecast?.available?weatherText(code):'Observação da estação';
-  if(d.rrate>0)status=`A chover · ${fmt(d.rrate,1)} mm/h`;
+  const d=current?.data||{},primary=forecast?.primary?.hourly||{};
+  const wx=nearestForecastIndex(primary.time||[]),code=forecast?.available?primary.weather_code?.[wx]:null;
+  const temp=hasValue(d.temp);
+  $('#now-temp').innerHTML=temp?fmt(d.temp,1)+'<span>°C</span>':'—';
+  $('#now-temp').classList.toggle('mbd-long',String(fmt(d.temp,1)).length>4);
+  $('#now-symbol').innerHTML=safeWeather(code,primary.is_day?.[wx]??1);
+  let status=hasValue(code)?weatherText(code):'Observação da estação';
+  if(d.rrate>0)status='A chover · '+unit(d.rrate,'mm/h');
   else if(Number(d.IsSunny)===1)status='Sol na estação';
-  $('#now-status').textContent=status;
-  $('#now-core').innerHTML=[
-    ['drop','Humidade',`${fmt(d.hum,0)}%`,`Ponto de orvalho ${fmt(d.dew,1)}°C`],
-    ['wind','Vento',`${esc(d.currentwdir||d.wdir||windDir(d.bearing))} ${fmt(d.wspeed,1)} km/h`,`rajada 10 min ${fmt(d.wgust,1)} km/h`],
-    ['pressure','Pressão',`${fmt(d.press,1)} hPa`,`${Number(d.presstrendval)>0?'+':''}${fmt(d.presstrendval,1)} hPa/3h`],
-    ['rain','Chuva hoje',`${fmt(d.rfall,1)} mm`,`última hora ${fmt(d.rhour,1)} mm`],
-    ['temp','Sensação',`${fmt(d.feelslike,1)}°C`,`aparente ${fmt(d.apptemp,1)}°C`],
-    ['sun','Solar',`${fmt(d.SolarRad,0)} W/m²`,`UV ${fmt(d.UV,1)}${d.CurrentSolarMax>0?` · ${fmt(100*d.SolarRad/d.CurrentSolarMax,0)}% potencial`:''}`]
-  ].map(x=>`<div class="core-item">${icon(x[0])}<span>${x[1]}</span><b>${x[2]}</b><small>${x[3]}</small></div>`).join('');
-  $('#now-updated').textContent=`Cumulus MX · ${d.date||''} ${d.timehhmmss||''}${current?.stale?' · última leitura válida em cache':''}`;
-  const astro=[];
-  if(d.sunrise)astro.push(`<span>${icon('sun')} Nascer ${esc(d.sunrise)}</span>`);
-  if(d.sunset)astro.push(`<span>${icon('sun')} Pôr ${esc(d.sunset)}</span>`);
-  if(d.daylength)astro.push(`<span>${icon('chart')} ${esc(d.daylength)} de luz</span>`);
-  $('#astro-line').innerHTML=astro.join('');
+  $('#now-status').textContent=temp?status:'Temperatura indisponível';
+  $('#mbd-sensacao').textContent=temp&&hasValue(d.feelslike)?'Sensação térmica de '+unit(d.feelslike,'°C'):(temp?'':status);
+  $('#mbd-hora').textContent=(current?.stale?'Em cache':'Agora')+(d.timehhmmss?'   ·   '+String(d.timehhmmss).slice(0,5):'');
+  const direction=hasValue(d.bearing)?windDir(d.bearing):d.currentwdir||d.wdir||'';
+  const details=[
+    ['vento','Vento',d.wspeed,'km/h',1,direction+' · 10 min '+unit(d.wgust,'km/h')],
+    ['humidade','Humidade',d.hum,'%',0,'Orvalho '+unit(d.dew,'°C')],
+    ['precipitacao','Chuva hoje',d.rfall,'mm',1,'Última hora '+unit(d.rhour,'mm')],
+    ['pressao','Pressão',d.press,'hPa',1,(Number(d.presstrendval)>0?'+':'')+unit(d.presstrendval,'hPa / 3 h')],
+    ['rajada','Rajada máxima',d.wgustTM,'km/h',1,'Hoje '+(d.TwgustTM||'')],
+    ['indice-uv','Índice UV',d.UV,'',1,'Solar '+unit(d.SolarRad,'W/m²',0)]
+  ];
+  $('#now-core').innerHTML=details.map(([key,label,val,u,digits,sub])=>{
+    const available=hasValue(val);
+    return '<div class="mbd-medida"><div class="mbd-caption">'+smallIcon(key)+label+'</div><div class="mbd-valor"><b>'+(available?fmt(val,digits):'—')+'</b> '+(available?u:'')+'</div><small>'+esc(available?sub:'Sem leitura')+'</small>'+(available?instrument(key,d):'')+'</div>'
+  }).join('');
+  $('#now-updated').textContent='Cumulus MX · '+(d.date||'')+' '+(d.timehhmmss||'')+(current?.stale?' · última leitura em cache':'');
+  $('#astro-line').innerHTML=[['nascer-do-sol','Nascer',d.sunrise],['por-do-sol','Pôr',d.sunset],['radiacao','Luz',d.daylength]].filter(a=>a[2]).map(([k,t,val])=>'<span>'+smallIcon(k)+t+' '+esc(val)+'</span>').join('');
 
   const cards=[
     ['temp','T máxima',`${fmt(d.tempTH,1)} °C`,d.TtempTH||''],
@@ -136,26 +171,46 @@ function dailyRows(model){
   const d=model?.daily||{},t=d.time||[];
   return t.map((time,i)=>Object.fromEntries(Object.keys(d).map(k=>[k,d[k]?.[i]])));
 }
-function renderForecast(){
-  if(!forecast?.available){$('#daily-forecast').innerHTML='<div class="chart-empty">Previsão temporariamente indisponível.</div>';$('#forecast-source').textContent='Sem previsão';return}
-  const rows=dailyRows(forecast.primary).slice(0,7);
-  $('#forecast-source').textContent=`Best Match · ${forecast.stale?'cache':'atualizada'}`;
-  $('#daily-forecast').innerHTML=rows.map((r,i)=>{
-    const dd=new Date(r.time+'T12:00');
-    return `<article class="forecast-day ${i===0?'today':''}">
-      <div class="day">${i===0?'Hoje':dayName(dd)}</div><div class="date">${dateShort(dd)}</div>
-      <div class="wx">${weatherIcon(r.weather_code,1)}<small>${weatherText(r.weather_code)}</small></div>
-      <div class="temps"><b>${fmt(r.temperature_2m_max,0)}°</b><span>${fmt(r.temperature_2m_min,0)}°</span></div>
-      <div class="forecast-meta">
-        <span>${icon('rain')} ${fmt(r.precipitation_probability_max,0)}% · ${fmt(r.precipitation_sum,1)} mm</span>
-        <span>${icon('wind')} ${windDir(r.wind_direction_10m_dominant)} · ${fmt(r.wind_gusts_10m_max,0)} km/h</span>
-        <span>${icon('uv')} UV ${fmt(r.uv_index_max,0)}</span>
-      </div>
-    </article>`;
+function showWeek(n=7){
+ const all=dailyRows(forecast?.primary||{}).slice(0,14),rows=all.slice(0,n);
+ const box=$('#daily-forecast');
+ const buttons=document.querySelectorAll('[data-mbd-dias]');
+ buttons.forEach(btn=>{btn.disabled=Number(btn.dataset.mbdDias)>7&&all.length<=7;btn.setAttribute('aria-pressed',String(Number(btn.dataset.mbdDias)===n));});
+ if(!forecast?.available||!rows.length){
+   box.innerHTML='<div class="chart-empty">Previsão temporariamente indisponível.</div>';
+   $('#forecast-source').textContent='Sem previsão';return
+ }
+ $('#forecast-source').textContent='Best Match · '+(forecast.stale?'em cache':'atualizada')+' · '+rows.length+' dias';
+ const data=rows.flatMap(d=>[d.temperature_2m_max,d.temperature_2m_min]).filter(hasValue).map(Number);
+ const low=Math.min(...data),high=Math.max(...data);
+ const y=t=>high===low?57:29+(high-Number(t))*55/(high-low);
+ const tags=['temperature_2m_max','temperature_2m_min'];
+ const iday=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Lisbon'}).format(new Date());
+ function week(r){
+  const n=r.length,w=160*n;
+  const series=tags.map((key,j)=>{
+   const color=j?'#306FA2':'#A54D35';
+   return r.map((v,i)=>{
+    const t=v[key];if(!hasValue(t))return '';
+    const x=i*160+80,cy=y(t),next=r[i+1]?.[key];
+    return (hasValue(next)?'<path stroke="'+color+'" stroke-width="2" fill="none" d="M'+x+' '+cy+' C'+(x+68)+' '+cy+' '+(x+92)+' '+y(next)+' '+(x+160)+' '+y(next)+'"/>':'')+'<circle cx="'+x+'" cy="'+cy+'" r="4" fill="'+color+'" stroke="white"/>';
+   }).join('')
   }).join('');
-  renderModelCompare();
-  renderTimeline();
+  return '<div class="mbd-semana" style="--dias:'+n+'"><svg class="mbd-curva" viewBox="0 0 '+w+' 114" preserveAspectRatio="none" aria-hidden="true">'+series+'</svg>'+r.map((v,i)=>{
+   const date=new Date(v.time+'T12:00:00'),today=v.time===iday,day=today?'Hoje':dayName(date);
+   const term=tags.map((k,j)=>'<span class="'+(j?'mbd-min':'mbd-max')+'" style="top:'+(hasValue(v[k])?y(v[k]):(j?84:29))+'px"><span class="sr-only">'+(j?'Mínima ':'Máxima ')+'</span>'+unit(v[k],'°',0).replace(' °','°')+'</span>').join('');
+   return '<article class="mbd-dia"'+(today?' aria-current="date"':'')+'><strong>'+esc(day)+'</strong><time>'+esc(dateShort(date))+'</time><div class="mbd-tempo">'+safeWeather(v.weather_code,1)+'<small>'+(hasValue(v.weather_code)?weatherText(v.weather_code):'Sem previsão')+'</small></div><div class="mbd-intervalo">'+term+'</div><div class="mbd-chuva">'+smallIcon('precipitacao')+unit(v.precipitation_probability_max,'%',0)+' · '+unit(v.precipitation_sum,'mm')+'</div><div class="mbd-vento">'+smallIcon('vento')+windDir(v.wind_direction_10m_dominant)+' '+unit(v.wind_gusts_10m_max,'km/h',0)+' · UV '+fmt(v.uv_index_max,0)+'</div></article>'
+  }).join('')+'</div>';
+ }
+ box.innerHTML=week(rows.slice(0,7))+(rows.length>7?week(rows.slice(7)):'');
 }
+function renderForecast(){
+ showWeek();
+ if(!forecast?.available)return;
+ renderModelCompare();
+ renderTimeline();
+}
+
 function modelDayMap(model){
   const rows=dailyRows(model);return new Map(rows.map(r=>[r.time,r]));
 }
@@ -381,7 +436,7 @@ function renderRecent(variable='temperature'){
   if(!rows.length){sum.innerHTML='';host.innerHTML='<div class="chart-empty">O histórico recente ainda não está disponível. A leitura atual da estação continua válida.</div>';return}
   const ms=r=>Number(r.time_ms||toMs(r.time));
   if(variable==='temperature'){
-    const pts=rows.filter(r=>r.temp!=null).map(r=>({ms:ms(r),v:Number(r.temp)})),st=seriesStats(pts.map(x=>x.v)),cur=current?.data?.temp!=null?Number(current.data.temp):pts.at(-1)?.v,ago=valueAtHoursAgo(rows,'temp',3),delta=cur!=null&&ago!=null?cur-ago:null;
+    const pts=rows.filter(r=>r.temp!=null).map(r=>({ms:ms(r),v:Number(r.temp)})),st=seriesStats(pts.map(x=>x.v)),cur=hasValue(current?.data?.temp)?Number(current.data.temp):null,ago=valueAtHoursAgo(rows,'temp',3),delta=cur!=null&&ago!=null?cur-ago:null;
     sum.innerHTML=recentStat('Atual',`${fmt(cur,1)} °C`)+recentStat('Máxima 24 h',`${fmt(st.max,1)} °C`)+recentStat('Mínima 24 h',`${fmt(st.min,1)} °C`)+recentStat('Variação 3 h',`${delta!=null&&delta>0?'+':''}${fmt(delta,1)} °C`);
     drawRecentLine(host,pts,{unit:'°C',dec:1});
   }else if(variable==='humidity'){
@@ -428,17 +483,20 @@ function renderTodayHistory(){
 }
 
 async function init(){
+  document.querySelectorAll('[data-mbd-dias]').forEach(btn=>btn.addEventListener('click',()=>showWeek(Number(btn.dataset.mbdDias))));
   $('#ico-climate').innerHTML=icon('chart');$('#ico-report').innerHTML=icon('report');$('#ico-record').innerHTML=icon('trophy');$('#ico-observatory').innerHTML=icon('observatory');$('#ico-calendar').innerHTML=icon('calendar');$('#ico-radar').innerHTML=icon('radar');$('#ico-camera').innerHTML=icon('camera');
   const recentLabels={temperature:['temp','Temperatura'],precipitation:['rain','Chuva'],wind:['wind','Vento'],pressure:['pressure','Pressão'],humidity:['drop','Humidade'],solar:['sun','Solar / UV']};
   document.querySelectorAll('.recent-tab').forEach(b=>{const x=recentLabels[b.dataset.recentVar];b.innerHTML=icon(x[0])+`<span>${x[1]}</span>`;b.addEventListener('click',()=>renderRecent(b.dataset.recentVar))});
   try{
-    [current,forecast,history,climate,calendarData]=await Promise.all([getJson('/api/v1/current.json'),getJson('/api/v1/forecast.json'),getJson('/api/v1/history24h.json'),getJson('/api/v1/climate-summary.json'),getJson('/api/v1/calendar.json')]);
-    renderCurrent();renderRecent('temperature');renderForecast();renderMonthContext();renderTodayHistory();
+    [current,forecast,history,climate,calendarData]=await Promise.all(['current','forecast','history24h','climate-summary','calendar'].map(k=>getJson('/api/v1/'+k+'.json').catch(err=>{console.warn(k,err);return null})));
+    for(const fn of [renderCurrent,renderForecast,()=>renderRecent('temperature'),renderMonthContext,renderTodayHistory]){
+      try{fn()}catch(err){console.error(fn.name,err);if(fn===renderCurrent)$('#now-status').textContent='Observação indisponível'}
+    }
   }catch(e){
     console.error(e);$('#now-status').textContent='Alguns dados estão temporariamente indisponíveis.';
   }
   $('#timeline-variable').addEventListener('change',renderTimeline);$('#local-bridge-toggle').addEventListener('change',renderTimeline);
-  setInterval(async()=>{try{current=await getJson('/api/v1/current.json');renderCurrent();renderMonthContext();renderTodayHistory()}catch(e){}},60000);
+  setInterval(async()=>{try{current=await getJson('/api/v1/current.json');renderCurrent();renderMonthContext();renderTodayHistory()}catch(e){if(current){current.stale=true;renderCurrent()}}},60000);
   setInterval(()=>{const img=$('#camera-img');if(!img)return;const base=window.RANHADOS_PUBLIC_CONFIG?.camera_tracking_url||'';if(base){try{const u=new URL(base,location.href);u.searchParams.set('source','agora');u.searchParams.set('event','refresh');u.searchParams.set('t',Date.now());img.src=u.toString()}catch(e){img.src=base}}else img.src='/camera/latest.jpg?t='+Date.now()},300000);
 }
 init();
