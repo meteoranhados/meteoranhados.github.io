@@ -4,7 +4,7 @@
   "promoted": false,
   "model_id": "MRL-20261216-727",
   "version": "3.4.0",
-  "generated_utc": "2026-12-17T17:24:40+00:00",
+  "generated_utc": "2026-12-17T17:55:17+00:00",
   "trained_through": "2026-12-16",
   "training_samples_by_lead": {
     "1": 727,
@@ -64220,14 +64220,14 @@
       },
       "precip": {
         "probability_pct": 91.5,
-        "expected_mm": 12.66,
-        "conditional_mm": 13.83,
+        "expected_mm": 15.54,
+        "conditional_mm": 16.98,
         "conditional_range80_mm": [
-          7.82,
-          20.38
+          9.6,
+          25.01
         ],
         "confidence": "low",
-        "raw_model_mean_mm": 5.87,
+        "raw_model_mean_mm": 7.2,
         "raw_model_spread_mm": 7.0,
         "n_context": 37,
         "context_bucket": "season_rain:DJF|rain",
@@ -64235,7 +64235,7 @@
           {
             "model": "best_match",
             "label": "Best Match",
-            "raw": 3.6
+            "raw": 7.6
           },
           {
             "model": "ecmwf",
@@ -64259,7 +64259,7 @@
         "wind": "windy",
         "humidity": "humid",
         "pressure": "normal",
-        "raw_precip_mean": 5.867,
+        "raw_precip_mean": 7.2,
         "rain_vote": 1.0
       },
       "scenario_label": "sinal de chuva · céu muito nublado · vento forte"
@@ -64594,14 +64594,14 @@
         "season": "DJF",
         "month": 12,
         "rain_signal": "trace",
-        "cloud": "overcast",
+        "cloud": "mixed",
         "wind": "breezy",
         "humidity": "humid",
         "pressure": "high",
         "raw_precip_mean": 0.733,
         "rain_vote": 0.667
       },
-      "scenario_label": "chuva incerta · céu muito nublado · vento moderado"
+      "scenario_label": "chuva incerta · nebulosidade variável · vento moderado"
     },
     "7": {
       "tmax": {
@@ -71842,5 +71842,5 @@
     "validation": "holdout cronológico e comparação estritamente pareada: Meteo Beira Douro e Best Match são avaliados nos mesmos dias",
     "safety": "permanece no Observatório como experimental; não substitui automaticamente a previsão pública"
   },
-  "forecast_updated_utc": "2026-12-17T17:24:40+00:00"
+  "forecast_updated_utc": "2026-12-17T17:55:17+00:00"
 }
