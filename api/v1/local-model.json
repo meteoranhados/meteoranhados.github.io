@@ -4,7 +4,7 @@
   "promoted": false,
   "model_id": "MRL-20261216-727",
   "version": "4.2.0",
-  "generated_utc": "2026-12-18T15:52:16+00:00",
+  "generated_utc": "2026-12-18T16:22:58+00:00",
   "trained_through": "2026-12-16",
   "training_samples_by_lead": {
     "1": 727,
@@ -64219,23 +64219,23 @@
         ]
       },
       "precip": {
-        "probability_pct": 91.5,
-        "expected_mm": 12.16,
-        "conditional_mm": 13.28,
+        "probability_pct": 79.9,
+        "expected_mm": 9.98,
+        "conditional_mm": 12.5,
         "conditional_range80_mm": [
-          7.51,
-          19.57
+          7.06,
+          18.41
         ],
         "confidence": "low",
-        "raw_model_mean_mm": 5.63,
-        "raw_model_spread_mm": 7.3,
+        "raw_model_mean_mm": 5.3,
+        "raw_model_spread_mm": 8.3,
         "n_context": 37,
         "context_bucket": "season_rain:DJF|rain",
         "models": [
           {
             "model": "best_match",
             "label": "Best Match",
-            "raw": 1.6
+            "raw": 0.6
           },
           {
             "model": "ecmwf",
@@ -64259,8 +64259,8 @@
         "wind": "windy",
         "humidity": "humid",
         "pressure": "normal",
-        "raw_precip_mean": 5.633,
-        "rain_vote": 1.0
+        "raw_precip_mean": 5.3,
+        "rain_vote": 0.667
       },
       "scenario_label": "sinal de chuva · céu muito nublado · vento forte"
     },
@@ -64594,14 +64594,14 @@
         "season": "DJF",
         "month": 12,
         "rain_signal": "dry",
-        "cloud": "overcast",
+        "cloud": "mixed",
         "wind": "breezy",
         "humidity": "humid",
         "pressure": "high",
         "raw_precip_mean": 0.0,
         "rain_vote": 0.0
       },
-      "scenario_label": "sinal seco · céu muito nublado · vento moderado"
+      "scenario_label": "sinal seco · nebulosidade variável · vento moderado"
     },
     "7": {
       "tmax": {
@@ -71842,5 +71842,5 @@
     "validation": "holdout cronológico e comparação estritamente pareada: Meteo Beira Douro e Best Match são avaliados nos mesmos dias",
     "safety": "permanece no Observatório como experimental; não substitui automaticamente a previsão pública"
   },
-  "forecast_updated_utc": "2026-12-18T15:52:16+00:00"
+  "forecast_updated_utc": "2026-12-18T16:22:58+00:00"
 }
