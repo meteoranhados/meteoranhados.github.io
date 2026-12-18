@@ -4,7 +4,7 @@
   "promoted": false,
   "model_id": "MRL-20261216-727",
   "version": "4.2.0",
-  "generated_utc": "2026-12-18T11:16:02+00:00",
+  "generated_utc": "2026-12-18T11:46:44+00:00",
   "trained_through": "2026-12-16",
   "training_samples_by_lead": {
     "1": 727,
@@ -64153,10 +64153,10 @@
   "current": {
     "1": {
       "tmax": {
-        "value": 11.91,
+        "value": 12.11,
         "interval80": [
-          10.01,
-          13.81
+          10.21,
+          14.01
         ],
         "empirical_mae": 1.27,
         "model_spread": 0.0,
@@ -64165,9 +64165,9 @@
           {
             "model": "gfs",
             "label": "GFS",
-            "raw": 10.9,
+            "raw": 11.1,
             "bias": -1.012,
-            "corrected": 11.91,
+            "corrected": 12.11,
             "mae_context": 1.267,
             "n": 37,
             "context_bucket": "season_rain:DJF|rain"
@@ -64175,10 +64175,10 @@
         ]
       },
       "tmin": {
-        "value": 3.61,
+        "value": 4.81,
         "interval80": [
-          2.11,
-          5.11
+          3.31,
+          6.31
         ],
         "empirical_mae": 1.01,
         "model_spread": 0.0,
@@ -64187,9 +64187,9 @@
           {
             "model": "gfs",
             "label": "GFS",
-            "raw": 3.1,
+            "raw": 4.3,
             "bias": -0.508,
-            "corrected": 3.61,
+            "corrected": 4.81,
             "mae_context": 1.013,
             "n": 37,
             "context_bucket": "season_rain:DJF|rain"
@@ -64197,10 +64197,10 @@
         ]
       },
       "tmean": {
-        "value": 7.4,
+        "value": 7.61,
         "interval80": [
-          5.94,
-          8.86
+          6.15,
+          9.07
         ],
         "empirical_mae": 0.88,
         "model_spread": 0.0,
@@ -64209,9 +64209,9 @@
           {
             "model": "gfs",
             "label": "GFS",
-            "raw": 6.78,
+            "raw": 6.99,
             "bias": -0.622,
-            "corrected": 7.4,
+            "corrected": 7.61,
             "mae_context": 0.884,
             "n": 37,
             "context_bucket": "season_rain:DJF|rain"
@@ -64220,15 +64220,15 @@
       },
       "precip": {
         "probability_pct": 91.5,
-        "expected_mm": 15.9,
-        "conditional_mm": 17.37,
+        "expected_mm": 13.16,
+        "conditional_mm": 14.38,
         "conditional_range80_mm": [
-          9.82,
-          25.59
+          8.13,
+          21.19
         ],
         "confidence": "low",
-        "raw_model_mean_mm": 7.37,
-        "raw_model_spread_mm": 11.2,
+        "raw_model_mean_mm": 6.1,
+        "raw_model_spread_mm": 7.4,
         "n_context": 37,
         "context_bucket": "season_rain:DJF|rain",
         "models": [
@@ -64245,7 +64245,7 @@
           {
             "model": "gfs",
             "label": "GFS",
-            "raw": 12.7
+            "raw": 8.9
           }
         ]
       },
@@ -64259,91 +64259,91 @@
         "wind": "windy",
         "humidity": "humid",
         "pressure": "normal",
-        "raw_precip_mean": 7.367,
+        "raw_precip_mean": 6.1,
         "rain_vote": 1.0
       },
       "scenario_label": "sinal de chuva · céu muito nublado · vento forte"
     },
     "2": {
       "tmax": {
-        "value": 3.75,
+        "value": 5.81,
         "interval80": [
-          -3.05,
-          10.55
+          -0.09,
+          11.71
         ],
-        "empirical_mae": 3.76,
+        "empirical_mae": 2.79,
         "model_spread": 0.0,
-        "confidence": "low",
+        "confidence": "moderate",
         "models": [
           {
             "model": "gfs",
             "label": "GFS",
-            "raw": 6.6,
-            "bias": 2.85,
-            "corrected": 3.75,
-            "mae_context": 3.757,
-            "n": 95,
-            "context_bucket": "season_rain:DJF|dry"
+            "raw": 7.0,
+            "bias": 1.19,
+            "corrected": 5.81,
+            "mae_context": 2.79,
+            "n": 181,
+            "context_bucket": "season:DJF"
           }
         ]
       },
       "tmin": {
-        "value": 3.2,
+        "value": 4.06,
         "interval80": [
-          0.3,
-          6.1
+          1.56,
+          6.56
         ],
-        "empirical_mae": 1.6,
+        "empirical_mae": 1.52,
         "model_spread": 0.0,
         "confidence": "high",
         "models": [
           {
             "model": "gfs",
             "label": "GFS",
-            "raw": 3.8,
-            "bias": 0.596,
-            "corrected": 3.2,
-            "mae_context": 1.603,
-            "n": 95,
-            "context_bucket": "season_rain:DJF|dry"
+            "raw": 4.2,
+            "bias": 0.144,
+            "corrected": 4.06,
+            "mae_context": 1.517,
+            "n": 181,
+            "context_bucket": "season:DJF"
           }
         ]
       },
       "tmean": {
-        "value": 3.8,
+        "value": 4.71,
         "interval80": [
-          0.1,
-          7.5
+          2.05,
+          7.37
         ],
-        "empirical_mae": 2.28,
+        "empirical_mae": 1.76,
         "model_spread": 0.0,
         "confidence": "moderate",
         "models": [
           {
             "model": "gfs",
             "label": "GFS",
-            "raw": 4.94,
-            "bias": 1.14,
-            "corrected": 3.8,
-            "mae_context": 2.284,
-            "n": 95,
-            "context_bucket": "season_rain:DJF|dry"
+            "raw": 5.08,
+            "bias": 0.37,
+            "corrected": 4.71,
+            "mae_context": 1.761,
+            "n": 181,
+            "context_bucket": "season:DJF"
           }
         ]
       },
       "precip": {
-        "probability_pct": 3.3,
-        "expected_mm": 0.03,
-        "conditional_mm": 0.8,
+        "probability_pct": 35.3,
+        "expected_mm": 0.35,
+        "conditional_mm": 0.98,
         "conditional_range80_mm": [
-          2.6,
-          4.0
+          0.39,
+          1.36
         ],
-        "confidence": "moderate",
-        "raw_model_mean_mm": 0.2,
-        "raw_model_spread_mm": 0.5,
-        "n_context": 95,
-        "context_bucket": "season_rain:DJF|dry",
+        "confidence": "high",
+        "raw_model_mean_mm": 0.43,
+        "raw_model_spread_mm": 1.2,
+        "n_context": 181,
+        "context_bucket": "season:DJF",
         "models": [
           {
             "model": "best_match",
@@ -64358,7 +64358,7 @@
           {
             "model": "gfs",
             "label": "GFS",
-            "raw": 0.5
+            "raw": 1.2
           }
         ]
       },
@@ -64367,96 +64367,96 @@
       "scenario": {
         "season": "DJF",
         "month": 12,
-        "rain_signal": "dry",
+        "rain_signal": "trace",
         "cloud": "mixed",
         "wind": "breezy",
         "humidity": "humid",
         "pressure": "high",
-        "raw_precip_mean": 0.2,
-        "rain_vote": 0.0
+        "raw_precip_mean": 0.433,
+        "rain_vote": 0.333
       },
-      "scenario_label": "sinal seco · nebulosidade variável · vento moderado"
+      "scenario_label": "chuva incerta · nebulosidade variável · vento moderado"
     },
     "3": {
       "tmax": {
-        "value": 6.69,
+        "value": 9.57,
         "interval80": [
-          -0.11,
-          13.49
+          7.57,
+          11.57
         ],
-        "empirical_mae": 3.59,
+        "empirical_mae": 1.05,
         "model_spread": 0.0,
         "confidence": "low",
         "models": [
           {
             "model": "gfs",
             "label": "GFS",
-            "raw": 9.3,
-            "bias": 2.609,
-            "corrected": 6.69,
-            "mae_context": 3.594,
-            "n": 96,
-            "context_bucket": "season_rain:DJF|dry"
+            "raw": 8.8,
+            "bias": -0.771,
+            "corrected": 9.57,
+            "mae_context": 1.054,
+            "n": 19,
+            "context_bucket": "season_rain:DJF|trace"
           }
         ]
       },
       "tmin": {
-        "value": 4.32,
+        "value": 6.25,
         "interval80": [
-          1.52,
-          7.12
+          3.95,
+          8.55
         ],
-        "empirical_mae": 1.77,
+        "empirical_mae": 1.46,
         "model_spread": 0.0,
-        "confidence": "moderate",
+        "confidence": "low",
         "models": [
           {
             "model": "gfs",
             "label": "GFS",
             "raw": 4.8,
-            "bias": 0.478,
-            "corrected": 4.32,
-            "mae_context": 1.772,
-            "n": 96,
-            "context_bucket": "season_rain:DJF|dry"
+            "bias": -1.452,
+            "corrected": 6.25,
+            "mae_context": 1.463,
+            "n": 19,
+            "context_bucket": "season_rain:DJF|trace"
           }
         ]
       },
       "tmean": {
-        "value": 6.06,
+        "value": 7.43,
         "interval80": [
-          2.26,
-          9.86
+          6.18,
+          8.68
         ],
-        "empirical_mae": 2.32,
+        "empirical_mae": 1.01,
         "model_spread": 0.0,
-        "confidence": "moderate",
+        "confidence": "low",
         "models": [
           {
             "model": "gfs",
             "label": "GFS",
-            "raw": 7.06,
-            "bias": 0.996,
-            "corrected": 6.06,
-            "mae_context": 2.324,
-            "n": 96,
-            "context_bucket": "season_rain:DJF|dry"
+            "raw": 6.46,
+            "bias": -0.968,
+            "corrected": 7.43,
+            "mae_context": 1.006,
+            "n": 19,
+            "context_bucket": "season_rain:DJF|trace"
           }
         ]
       },
       "precip": {
-        "probability_pct": 3.0,
-        "expected_mm": 0.02,
-        "conditional_mm": 0.8,
+        "probability_pct": 18.6,
+        "expected_mm": 0.2,
+        "conditional_mm": 1.07,
         "conditional_range80_mm": [
-          2.6,
-          2.6
+          1.48,
+          3.64
         ],
-        "confidence": "moderate",
-        "raw_model_mean_mm": 0.2,
-        "raw_model_spread_mm": 0.6,
-        "n_context": 96,
-        "context_bucket": "season_rain:DJF|dry",
+        "confidence": "low",
+        "raw_model_mean_mm": 0.27,
+        "raw_model_spread_mm": 0.8,
+        "n_context": 19,
+        "context_bucket": "season_rain:DJF|trace",
         "models": [
           {
             "model": "best_match",
@@ -64471,7 +64471,7 @@
           {
             "model": "gfs",
             "label": "GFS",
-            "raw": 0.6
+            "raw": 0.8
           }
         ]
       },
@@ -64480,22 +64480,22 @@
       "scenario": {
         "season": "DJF",
         "month": 12,
-        "rain_signal": "dry",
+        "rain_signal": "trace",
         "cloud": "overcast",
         "wind": "breezy",
         "humidity": "humid",
         "pressure": "high",
-        "raw_precip_mean": 0.2,
+        "raw_precip_mean": 0.267,
         "rain_vote": 0.0
       },
-      "scenario_label": "sinal seco · céu muito nublado · vento moderado"
+      "scenario_label": "chuva incerta · céu muito nublado · vento moderado"
     },
     "5": {
       "tmax": {
-        "value": 7.71,
+        "value": 5.81,
         "interval80": [
-          0.71,
-          14.71
+          -1.19,
+          12.81
         ],
         "empirical_mae": 4.07,
         "model_spread": 0.0,
@@ -64504,9 +64504,9 @@
           {
             "model": "gfs",
             "label": "GFS",
-            "raw": 10.4,
+            "raw": 8.5,
             "bias": 2.687,
-            "corrected": 7.71,
+            "corrected": 5.81,
             "mae_context": 4.071,
             "n": 91,
             "context_bucket": "season_rain:DJF|dry"
@@ -64514,10 +64514,10 @@
         ]
       },
       "tmin": {
-        "value": 3.98,
+        "value": 2.48,
         "interval80": [
-          0.88,
-          7.08
+          -0.62,
+          5.58
         ],
         "empirical_mae": 1.96,
         "model_spread": 0.0,
@@ -64526,9 +64526,9 @@
           {
             "model": "gfs",
             "label": "GFS",
-            "raw": 4.4,
+            "raw": 2.9,
             "bias": 0.425,
-            "corrected": 3.98,
+            "corrected": 2.48,
             "mae_context": 1.964,
             "n": 91,
             "context_bucket": "season_rain:DJF|dry"
@@ -64536,10 +64536,10 @@
         ]
       },
       "tmean": {
-        "value": 5.64,
+        "value": 3.75,
         "interval80": [
-          1.78,
-          9.5
+          -0.11,
+          7.61
         ],
         "empirical_mae": 2.6,
         "model_spread": 0.0,
@@ -64548,9 +64548,9 @@
           {
             "model": "gfs",
             "label": "GFS",
-            "raw": 6.66,
+            "raw": 4.77,
             "bias": 1.024,
-            "corrected": 5.64,
+            "corrected": 3.75,
             "mae_context": 2.603,
             "n": 91,
             "context_bucket": "season_rain:DJF|dry"
@@ -64605,10 +64605,10 @@
     },
     "7": {
       "tmax": {
-        "value": 8.45,
+        "value": 7.54,
         "interval80": [
-          3.54,
-          13.35
+          2.64,
+          12.45
         ],
         "empirical_mae": 3.35,
         "model_spread": 0.0,
@@ -64617,9 +64617,9 @@
           {
             "model": "gfs",
             "label": "GFS",
-            "raw": 10.1,
+            "raw": 9.2,
             "bias": 1.655,
-            "corrected": 8.45,
+            "corrected": 7.54,
             "mae_context": 3.352,
             "n": 95,
             "context_bucket": "season_rain:DJF|dry"
@@ -64627,10 +64627,10 @@
         ]
       },
       "tmin": {
-        "value": 2.6,
+        "value": 1.5,
         "interval80": [
-          -0.9,
-          6.1
+          -2.0,
+          5.0
         ],
         "empirical_mae": 2.33,
         "model_spread": 0.0,
@@ -64639,9 +64639,9 @@
           {
             "model": "gfs",
             "label": "GFS",
-            "raw": 2.3,
+            "raw": 1.2,
             "bias": -0.301,
-            "corrected": 2.6,
+            "corrected": 1.5,
             "mae_context": 2.327,
             "n": 95,
             "context_bucket": "season_rain:DJF|dry"
@@ -64649,10 +64649,10 @@
         ]
       },
       "tmean": {
-        "value": 4.83,
+        "value": 3.95,
         "interval80": [
-          1.6,
-          8.06
+          0.72,
+          7.18
         ],
         "empirical_mae": 2.39,
         "model_spread": 0.0,
@@ -64661,9 +64661,9 @@
           {
             "model": "gfs",
             "label": "GFS",
-            "raw": 5.13,
+            "raw": 4.25,
             "bias": 0.295,
-            "corrected": 4.83,
+            "corrected": 3.96,
             "mae_context": 2.387,
             "n": 95,
             "context_bucket": "season_rain:DJF|dry"
@@ -71842,5 +71842,5 @@
     "validation": "holdout cronológico e comparação estritamente pareada: Meteo Beira Douro e Best Match são avaliados nos mesmos dias",
     "safety": "permanece no Observatório como experimental; não substitui automaticamente a previsão pública"
   },
-  "forecast_updated_utc": "2026-12-18T11:16:02+00:00"
+  "forecast_updated_utc": "2026-12-18T11:46:44+00:00"
 }
