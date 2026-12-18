@@ -4,7 +4,7 @@
   "promoted": false,
   "model_id": "MRL-20261216-727",
   "version": "4.2.0",
-  "generated_utc": "2026-12-18T09:13:16+00:00",
+  "generated_utc": "2026-12-18T09:43:57+00:00",
   "trained_through": "2026-12-16",
   "training_samples_by_lead": {
     "1": 727,
@@ -64220,22 +64220,22 @@
       },
       "precip": {
         "probability_pct": 91.5,
-        "expected_mm": 16.18,
-        "conditional_mm": 17.69,
+        "expected_mm": 15.9,
+        "conditional_mm": 17.37,
         "conditional_range80_mm": [
-          10.0,
-          26.05
+          9.82,
+          25.59
         ],
         "confidence": "low",
-        "raw_model_mean_mm": 7.5,
-        "raw_model_spread_mm": 10.8,
+        "raw_model_mean_mm": 7.37,
+        "raw_model_spread_mm": 11.2,
         "n_context": 37,
         "context_bucket": "season_rain:DJF|rain",
         "models": [
           {
             "model": "best_match",
             "label": "Best Match",
-            "raw": 1.9
+            "raw": 1.5
           },
           {
             "model": "ecmwf",
@@ -64259,7 +64259,7 @@
         "wind": "windy",
         "humidity": "humid",
         "pressure": "normal",
-        "raw_precip_mean": 7.5,
+        "raw_precip_mean": 7.367,
         "rain_vote": 1.0
       },
       "scenario_label": "sinal de chuva · céu muito nublado · vento forte"
@@ -64369,13 +64369,13 @@
         "month": 12,
         "rain_signal": "dry",
         "cloud": "mixed",
-        "wind": "windy",
+        "wind": "breezy",
         "humidity": "humid",
-        "pressure": "normal",
+        "pressure": "high",
         "raw_precip_mean": 0.2,
         "rain_vote": 0.0
       },
-      "scenario_label": "sinal seco · nebulosidade variável · vento forte"
+      "scenario_label": "sinal seco · nebulosidade variável · vento moderado"
     },
     "3": {
       "tmax": {
@@ -71842,5 +71842,5 @@
     "validation": "holdout cronológico e comparação estritamente pareada: Meteo Beira Douro e Best Match são avaliados nos mesmos dias",
     "safety": "permanece no Observatório como experimental; não substitui automaticamente a previsão pública"
   },
-  "forecast_updated_utc": "2026-12-18T09:13:16+00:00"
+  "forecast_updated_utc": "2026-12-18T09:43:57+00:00"
 }
