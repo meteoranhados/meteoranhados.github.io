@@ -1,7 +1,8 @@
-const VERSION='3.4.0';
+const VERSION='4.2.0';
 const STATIC_CACHE=`meteo-ranhados-static-${VERSION}`;
 const DATA_CACHE=`meteo-ranhados-data-${VERSION}`;
 const STATIC_SHELL=[
+  '/integration/mbd/v4/dados.js','/integration/mbd/v4/estacao.css','/integration/mbd/v4/estacao.js','/acerto/','/en/','/calendario/','/recordes/','/estado/','/climate/boletins/','/climate/eventos/',
   '/integration/mbd/tema.css','/integration/mbd/cores.css','/integration/mbd/agora.css','/integration/mbd/interface.js','/integration/mbd/elementos/socalcos-verdes.svg',
   '/integration/mbd/elementos/linhas-rodape.svg','/integration/mbd/elementos/linhas-boletim.svg',
   '/integration/mbd/marca/marca-horizontal.svg','/integration/mbd/marca/marca-horizontal-branco.svg',
@@ -21,13 +22,13 @@ self.addEventListener('activate',event=>{
   event.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('meteo-ranhados-')&&!([STATIC_CACHE,DATA_CACHE].includes(k)))await caches.delete(k);await self.clients.claim()})());
 });
 const normalized=req=>{const u=new URL(req.url);return new Request(u.origin+u.pathname,{method:'GET',headers:{'Accept':req.headers.get('Accept')||'*/*'}})};
-async function networkFirst(req,cacheName=DATA_CACHE){const key=normalized(req),c=await caches.open(cacheName);try{const r=await fetch(req);if(r.ok)await c.put(key,r.clone());return r}catch(e){const hit=await c.match(key);if(hit)return hit;throw e}}
+async function networkFirst(req,cacheName=DATA_CACHE){const key=normalized(req),c=await caches.open(cacheName);try{const r=await fetch(req);if(r.ok)await c.put(key,r.clone());return r}catch(e){const hit=await c.match(key);if(hit){const headers=new Headers(hit.headers);headers.set('X-MBD-Cache','offline');return new Response(hit.body,{status:hit.status,headers})}throw e}}
 async function staleWhileRevalidate(req){const c=await caches.open(STATIC_CACHE),key=normalized(req),hit=await c.match(key);const net=fetch(req).then(r=>{if(r.ok)c.put(key,r.clone());return r}).catch(()=>null);return hit||await net||new Response('',{status:504})}
 self.addEventListener('fetch',event=>{
   const req=event.request;if(req.method!=='GET')return;const u=new URL(req.url);
   if(u.origin!==location.origin)return;
   if(u.pathname==='/api/v1/warnings.json'){event.respondWith(fetch(req).catch(()=>new Response(JSON.stringify({warnings:[],stale:true,offline:true}),{status:503,headers:{'Content-Type':'application/json'}})));return}
-  if(u.pathname.startsWith('/api/v1/')){event.respondWith(networkFirst(req));return}
+  if((u.pathname.startsWith('/api/v1/')||u.pathname.startsWith('/graficos/')||u.pathname.startsWith('/climate/'))&&u.pathname.endsWith('.json')){event.respondWith(networkFirst(req));return}
   if(u.pathname.endsWith('.mp4'))return;
   if(u.pathname==='/camera/latest.jpg'){event.respondWith(networkFirst(req));return}
   if(req.mode==='navigate'){event.respondWith((async()=>{try{const r=await fetch(req);if(r.ok){const c=await caches.open(STATIC_CACHE);await c.put(normalized(req),r.clone())}return r}catch(e){const c=await caches.open(STATIC_CACHE);return await c.match(normalized(req))||await c.match('/agora/')||await c.match('/offline.html')}})());return}

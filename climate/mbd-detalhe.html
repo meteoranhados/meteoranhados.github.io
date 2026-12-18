@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Climatologia — Meteo Beira Douro</title>
+  <link rel="stylesheet" href="climate.v306.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="color-scheme" content="light">
+<!-- RANHADOS_GLOBAL_SHELL_CSS -->
+<link rel="stylesheet" href="/integration/site-core.v27.css">
+<link rel="stylesheet" href="/integration/ranhados-shell.v27.css">
+<link rel="stylesheet" href="/integration/ranhados-ux.v310.css">
+<!-- RANHADOS_GLOBAL_SHELL_JS -->
+<script src="/integration/ranhados-shell.v27.js" defer></script>
+<script src="/integration/ranhados-ux.v310.js" defer></script>
+
+<!-- MBD_HEAD_START -->
+<meta name="application-name" content="Meteo Beira Douro">
+<meta name="apple-mobile-web-app-title" content="Meteo Beira Douro">
+<meta name="theme-color" content="#67713C">
+<link rel="icon" href="/integration/mbd/marca/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/svg+xml" href="/integration/mbd/marca/favicon-32.svg" sizes="any">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/integration/mbd/tema.css?v=340">
+<script src="/integration/mbd/interface.js?v=340" defer></script>
+<!-- MBD_HEAD_END -->
+<!-- RANHADOS_PUBLIC_CONFIG -->
+<script>window.RANHADOS_PUBLIC_CONFIG={"camera_tracking_url":"https://meteo-ranhados-camera.rodrigues-mb.workers.dev/camera/live.jpg","analytics_enabled":true,"camera_tracking_enabled":true};</script>
+<!-- CLOUDFLARE_WEB_ANALYTICS -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;1002874013464f368b95f2fe60a5875d&quot;}"></script>
+<!-- MBD_TECHNICAL -->
+<meta name="robots" content="noindex,follow">
+</head>
+<body>
+<!-- RANHADOS_GLOBAL_SHELL_START -->
+<a class="ranhados-skip" href="#main-content">Saltar para o conteúdo principal</a>
+<header class="ranhados-shell" role="banner" data-mbd="4.2.0"><div class="ranhados-shell__inner"><a class="ranhados-shell__brand" href="/agora/" aria-label="Meteo Beira Douro — Estação Meteorológica de Ranhados, página inicial"><img class="mbd-logotipo" src="/integration/mbd/marca/marca-horizontal.svg" alt="Meteo Beira Douro — Estação Meteorológica de Ranhados" width="579" height="116"></a><nav class="rh-nav" aria-label="Navegação principal"><a class="rh-nav__link" href="/agora/">Agora</a><a class="rh-nav__link" href="/previsao/">Previsão</a><a class="rh-nav__link" href="/radar/">Radar</a><a class="rh-nav__link" href="/graficos/">Gráficos</a><a class="rh-nav__link is-active" href="/climate/" aria-current="page">Clima</a><a class="rh-nav__link" href="/recordes/">Recordes</a><a class="rh-nav__link" href="/climate/boletins/">Boletins</a><details class="rh-nav__group" data-rh-dropdown><summary class="rh-nav__trigger">Mais <span aria-hidden="true">⌄</span></summary><div class="rh-nav__dropdown" role="group" aria-label="Outras áreas" style="grid-template-columns:repeat(3,minmax(0,1fr));width:640px;max-width:70vw;padding:16px"><a href="/agora/?menu=search&amp;lang=pt" class="rh-nav__submenu-link" style="background:#e9ecde;color:#465329;grid-column:1/-1">Procurar no site ↗</a><div><strong style="display:block;padding:10px 12px;color:#465329;font-size:13px">Tempo local</strong><a class="rh-nav__submenu-link" href="/camera/">Câmara</a><a class="rh-nav__submenu-link" href="/acerto/">Acerto da previsão</a><a class="rh-nav__submenu-link" href="/observatorio/">Rosa dos ventos</a></div><div><strong style="display:block;padding:10px 12px;color:#465329;font-size:13px">Arquivo</strong><a class="rh-nav__submenu-link" href="/calendario/">Ano em socalcos</a><a class="rh-nav__submenu-link" href="/climate/eventos/">Tempestades</a><a class="rh-nav__submenu-link" href="/dados/">Dados abertos</a></div><div><strong style="display:block;padding:10px 12px;color:#465329;font-size:13px">A estação</strong><a class="rh-nav__submenu-link" href="/estacao/">A estação</a><a class="rh-nav__submenu-link" href="/contacto/">Contacto</a><a class="rh-nav__submenu-link" href="/privacidade/">Privacidade</a></div></div></details></nav><a id="ranhados-station-status" class="ranhados-shell__status" href="/estado/" aria-label="Estado técnico da estação"><span></span>Estado</a></div><div id="ranhados-ipma-warning" class="ranhados-ipma-warning" aria-live="polite"></div></header><div id="ranhados-offline-banner" class="ranhados-offline-banner" role="status" hidden>Sem ligação · os dados podem não estar atualizados.</div><nav class="ranhados-mobile-nav" aria-label="Navegação rápida"><a class="ranhados-mobile-nav__item" href="/agora/"><img src="/integration/mbd/icones/agora.svg" width="24" height="24" alt="" aria-hidden="true"><span>Agora</span></a><a class="ranhados-mobile-nav__item" href="/previsao/"><img src="/integration/mbd/icones/previsao.svg" width="24" height="24" alt="" aria-hidden="true"><span>Previsão</span></a><a class="ranhados-mobile-nav__item" href="/graficos/"><img src="/integration/mbd/icones/climatologia.svg" width="24" height="24" alt="" aria-hidden="true"><span>Gráficos</span></a><a class="ranhados-mobile-nav__item is-active" href="/climate/" aria-current="page"><img src="/integration/mbd/icones/boletim.svg" width="24" height="24" alt="" aria-hidden="true"><span>Clima</span></a><button id="ranhados-more-toggle" class="ranhados-mobile-nav__item" type="button" aria-expanded="false" aria-haspopup="dialog" aria-controls="ranhados-more-sheet"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button></nav><div id="ranhados-more-sheet" class="ranhados-more-sheet" hidden><div class="ranhados-more-sheet__backdrop" data-rh-more-close aria-hidden="true"></div><section class="ranhados-more-sheet__panel" role="dialog" aria-modal="true" aria-labelledby="rh-mobile-menu-title" tabindex="-1"><div class="ranhados-more-sheet__head"><div><span>Meteo Beira Douro</span><h2 id="rh-mobile-menu-title">Explorar o site</h2></div><button type="button" data-rh-more-close aria-label="Fechar menu">×</button></div><div class="rh-mobile-groups"><a href="/agora/?menu=search&amp;lang=pt" class="rh-nav__submenu-link" style="background:#e9ecde;color:#465329;grid-column:1/-1">Procurar no site ↗</a><div class="ranhados-more-sheet__grid"><a href="/radar/">Radar <span aria-hidden="true">↗</span></a><a href="/recordes/">Recordes <span aria-hidden="true">↗</span></a><a href="/climate/boletins/">Boletins <span aria-hidden="true">↗</span></a></div><div><h3>Tempo local</h3><div class="ranhados-more-sheet__grid"><a href="/camera/">Câmara <span aria-hidden="true">↗</span></a><a href="/acerto/">Acerto da previsão <span aria-hidden="true">↗</span></a><a href="/observatorio/">Rosa dos ventos <span aria-hidden="true">↗</span></a></div></div><div><h3>Arquivo</h3><div class="ranhados-more-sheet__grid"><a href="/calendario/">Ano em socalcos <span aria-hidden="true">↗</span></a><a href="/climate/eventos/">Tempestades <span aria-hidden="true">↗</span></a><a href="/dados/">Dados abertos <span aria-hidden="true">↗</span></a></div></div><div><h3>A estação</h3><div class="ranhados-more-sheet__grid"><a href="/estacao/">A estação <span aria-hidden="true">↗</span></a><a href="/contacto/">Contacto <span aria-hidden="true">↗</span></a><a href="/privacidade/">Privacidade <span aria-hidden="true">↗</span></a></div></div></div></section></div><div id="ranhados-update-toast" class="ranhados-update-toast" role="status" hidden>Nova versão disponível <button type="button">Atualizar</button></div>
+<!-- RANHADOS_GLOBAL_SHELL_END -->
+<main id="main-content">
+  <header class="site-hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Estação Meteorológica de Ranhados</p>
+      <h1>Climatologia</h1>
+      <p class="lead">Leitura do clima local: situação atual, comparação com 1991–2020 e contexto da série observada desde 2022.</p>
+      <div class="hero-tags"><span>Normal 1991–2020</span><span>Estação 2022–presente</span><span>Atualização automática</span></div>
+    </div>
+    <div id="generated" class="updated update-pill"></div>
+  </header>
+
+  <nav class="tabs" aria-label="Capítulos da climatologia">
+    <button class="tab active" data-target="resumo">Visão geral</button>
+    <button class="tab" data-target="temperatura">Temperatura</button>
+    <button class="tab" data-target="precipitacao">Precipitação</button>
+    <button class="tab" data-target="vento">Vento</button>
+    <button class="tab" data-target="extremos">Extremos e ondas</button>
+    <button class="tab" data-target="historico">Histórico</button>
+    <a class="tab-link" href="eventos/">Tempestades</a>
+    <a class="tab-link" href="boletins/">Boletins</a>
+    <button class="tab" data-target="metodologia">Metodologia</button>
+  </nav>
+
+  <section id="resumo" class="section active" data-section-theme="overview">
+    <div class="overview-stage">
+      <div class="overview-stage-copy"><span class="section-kicker">Leitura rápida</span><div id="overview-insight" class="overview-insight" aria-live="polite"></div></div>
+      <div id="hero" class="hero-grid"></div>
+    </div>
+    <div class="panel"><div class="section-title-row"><div><h2 id="year-context-title">Ano em contexto</h2><p class="method">Quatro indicadores-chave, sempre com a referência correspondente ao mesmo período.</p></div><span class="badge">Normal 1991–2020 · estação</span></div><div id="year-context" class="context-grid"></div></div>
+    <div id="hydro-summary"></div>
+    <a class="bulletin-promo" href="boletins/">
+      <div><span class="section-kicker">Arquivo automático</span><h2>Boletins climatológicos</h2><p>Consulte os meses e anos já concluídos, com comparação à normal 1991–2020 e à referência da própria estação.</p></div>
+      <strong>Ver boletins →</strong>
+    </a>
+    <div class="grid2">
+      <div class="panel"><h2>Anomalia térmica mensal</h2><div id="temp-anom-chart" class="chart"></div></div>
+      <div class="panel"><h2>Precipitação acumulada no ano</h2><div id="summary-rain-cumulative" class="chart interactive-chart"></div></div>
+    </div>
+    <details class="panel disclosure"><summary>Comparação detalhada do mês atual</summary><p class="method">Observado, normal 1991–2020 e os mesmos dias dos anos anteriores da estação.</p><div id="current-month-references" class="table-wrap"></div></details>
+  </section>
+
+  <section id="temperatura" class="section" data-section-theme="temperature">
+    <div class="section-heading temperature-heading"><p class="section-kicker">Temperatura</p><h2>Do dia ao histórico térmico</h2><p>Explore a evolução diária, as médias mensais, os índices térmicos e a referência própria da estação.</p></div>
+    <div class="panel">
+      <div class="chart-title"><div><h2>Temperatura diária</h2><p class="method">Observado, normal 1991–2020 e referência diária da estação. Passe o cursor para os valores exatos.</p></div>
+      <div class="controls"><label>Ano<select id="temp-year"></select></label><label>Mês<select id="temp-month"></select></label><label>Variável<select id="temp-variable"><option value="tmax">Tmax</option><option value="tmean" selected>T média</option><option value="tmin">Tmin</option></select></label></div></div>
+      <div id="temperature-interactive-chart" class="chart large-chart interactive-chart"></div>
+    </div>
+    <div class="panel"><h2>Evolução mensal do ano selecionado</h2><div id="temperature-monthly-chart" class="chart interactive-chart"></div></div>
+    <div class="panel">
+      <div class="chart-title"><div><h2>Índices térmicos entre anos</h2><p id="thermal-index-note" class="method">Selecione até três limiares de temperatura para comparar simultaneamente.</p></div>
+      <div class="controls"><label>Comparação<select id="thermal-period"><option value="same">Até à mesma data</option><option value="full">Anos completos</option></select></label></div></div>
+      <div id="thermal-index-picker" class="index-picker" aria-label="Selecionar índices térmicos"></div>
+      <div id="thermal-index-chart" class="chart interactive-chart"></div>
+    </div>
+    <div id="temperature-key-cards" class="cards"></div>
+    <details class="panel disclosure"><summary>Ver climatologia mensal de temperatura da estação</summary><div id="station-temperature-table" class="table-wrap"></div></details>
+  </section>
+
+  <section id="precipitacao" class="section" data-section-theme="rain">
+    <div class="section-heading rain-heading"><p class="section-kicker">Precipitação</p><h2>Quantidade, persistência e frequência</h2><p>Totais mensais, acumulados, ano hidrológico e frequência de dias de precipitação intensa.</p></div>
+    <div class="panel"><div class="chart-title"><div><h2>Precipitação mensal</h2><p class="method">Observado, normal 1991–2020 e referência mensal da estação.</p></div><div class="controls"><label>Ano<select id="rain-year"></select></label></div></div><div id="rain-interactive-chart" class="chart large-chart interactive-chart"></div></div>
+    <div class="panel"><h2>Precipitação acumulada — ano selecionado</h2><div id="rain-cumulative-chart" class="chart interactive-chart"></div></div>
+    <div class="grid2"><div class="panel"><h2>Ano hidrológico atual</h2><div id="hydro-chart" class="chart interactive-chart"></div></div><div class="panel"><h2>Máximos persistentes</h2><div id="rolling" class="roll-grid"></div></div></div>
+    <div class="panel hydro-history-panel"><div class="chart-title"><div><p class="section-kicker">Ano hidrológico</p><h2>Comparação entre anos hidrológicos</h2><p id="hydro-history-note" class="method">Todos os anos são comparados na mesma fase do ciclo iniciado a 1 de outubro.</p></div><div class="controls"><label>Período<select id="hydro-period"><option value="same">Até à mesma data</option><option value="full">Anos hidrológicos completos</option></select></label><label>Indicador<select id="hydro-metric"><option value="departure">Desvio da normal (%)</option><option value="total">Precipitação acumulada (mm)</option></select></label></div></div><div id="hydro-history-chart" class="chart interactive-chart"></div></div>
+    <div class="panel"><div class="chart-title"><div><h2>Curvas acumuladas dos anos hidrológicos</h2><p id="hydro-curves-note" class="method">Trajetórias acumuladas até à mesma data; tons de azul distinguem os anos e a normal surge a verde tracejado.</p></div></div><div id="hydro-curves-chart" class="chart large-chart interactive-chart"></div></div>
+    <div class="panel"><div class="chart-title"><div><h2>Dias de precipitação entre anos</h2><p id="rain-index-note" class="method"></p></div><div class="controls"><label>Comparação<select id="rain-period"><option value="same">Até à mesma data</option><option value="full">Anos completos</option></select></label><label>Indicador<select id="rain-index"></select></label></div></div><div id="rain-index-chart" class="chart interactive-chart"></div></div>
+    <details class="panel disclosure"><summary>Ver dados mensais de precipitação</summary><div id="rain-month-table" class="table-wrap"></div></details>
+    <details class="panel disclosure"><summary>Ver climatologia de precipitação da estação</summary><div id="station-rain-table" class="table-wrap"></div></details>
+  </section>
+
+  <section id="vento" class="section" data-section-theme="wind">
+    <div class="section-heading wind-heading"><p class="section-kicker">Vento</p><h2>De onde sopra e com que intensidade</h2><p>Análise dos registos de intervalo do Cumulus. A série detalhada de vento pode começar mais tarde do que o dayfile; a cobertura é mostrada explicitamente.</p></div>
+    <div id="wind-unavailable" class="panel wind-unavailable hidden"></div>
+    <div id="wind-content">
+      <div class="panel wind-control-panel"><div class="chart-title"><div><p class="section-kicker">Período</p><h2 id="wind-period-title">Série de vento</h2><p id="wind-period-note" class="method"></p></div><div class="controls"><label>Ano<select id="wind-year"><option value="all">Todos</option></select></label><label>Mês<select id="wind-month"><option value="all">Todos</option></select></label></div></div></div>
+      <div id="wind-period-empty" class="panel wind-period-empty hidden"><p class="section-kicker">Sem registos para a seleção</p><h2 id="wind-empty-title">Este período não tem logs de vento.</h2><p id="wind-empty-note"></p><button id="wind-latest-button" class="more-btn" type="button">Ir para o último período disponível</button></div>
+      <div id="wind-analysis-panels">
+        <div id="wind-kpis" class="wind-kpis"></div>
+        <div class="grid2 wind-primary-grid">
+          <div class="panel wind-rose-panel"><div class="chart-title"><div><h2>Rosa dos ventos</h2><p id="wind-rose-note" class="method">Frequência por direção. Calmarias ficam fora dos setores e são indicadas à parte.</p></div><div class="controls"><label>Mostrar<select id="wind-rose-mode"><option value="frequency">Frequência</option><option value="mean">Velocidade média</option><option value="gust">Rajada máxima</option></select></label></div></div><div id="wind-rose" class="wind-rose"></div></div>
+          <div class="panel"><h2>Distribuição da velocidade</h2><p class="method">Classes da velocidade média registada no log.</p><div id="wind-speed-distribution" class="chart interactive-chart"></div></div>
+        </div>
+        <div class="grid2">
+          <div class="panel"><h2>Vento ao longo do dia</h2><p class="method">Velocidade média por hora local; a linha secundária mostra a maior rajada registada em cada hora.</p><div id="wind-hourly" class="chart interactive-chart"></div></div>
+          <div class="panel"><h2 id="wind-series-title">Evolução mensal</h2><p id="wind-series-note" class="method">Velocidade média e rajada máxima dos meses disponíveis.</p><div id="wind-monthly-series" class="chart interactive-chart"></div></div>
+        </div>
+        <details class="panel disclosure"><summary>Ver auditoria e cobertura dos logs de vento</summary><div id="wind-audit-summary" class="quality-grid wind-audit-summary"></div><div id="wind-audit-table" class="table-wrap"></div><div id="wind-duplicate-note" class="method"></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="extremos" class="section" data-section-theme="extremes">
+    <div class="section-heading extremes-heading"><p class="section-kicker">Extremos e ondas</p><h2>Eventos que se destacam na série</h2><p>Recordes climatológicos selecionados, ondas confirmadas, episódios subcríticos e rankings.</p></div>
+    <div id="record-cards" class="cards"></div>
+    <div id="wave-summary" class="cards compact wave-summary"></div>
+    <div class="grid2">
+      <div class="panel"><div class="chart-title"><div><h2>Ondas de calor confirmadas</h2><p class="method">Mostram-se 6 por defeito.</p></div><div class="controls"><label>Ordenar<select id="heatwave-sort"><option value="recent">Mais recentes</option><option value="long">Mais longas</option><option value="intense">Mais intensas</option></select></label></div></div><div id="heatwaves"></div><button id="heatwave-toggle" class="more-btn" type="button">Ver todas</button></div>
+      <div class="panel"><div class="chart-title"><div><h2>Ondas de frio confirmadas</h2><p class="method">Mostram-se 6 por defeito.</p></div><div class="controls"><label>Ordenar<select id="coldwave-sort"><option value="recent">Mais recentes</option><option value="long">Mais longas</option><option value="intense">Mais intensas</option></select></label></div></div><div id="coldwaves"></div><button id="coldwave-toggle" class="more-btn" type="button">Ver todas</button></div>
+    </div>
+    <div class="grid2">
+      <div class="panel"><div class="chart-title"><div><h2>Períodos quentes subcríticos</h2><p class="method">3–5 dias consecutivos acima do limiar.</p></div><div class="controls"><label>Ordenar<select id="near-heat-sort"><option value="recent">Mais recentes</option><option value="long">Mais longos</option><option value="intense">Mais intensos</option></select></label></div></div><div id="near-heat"></div><button id="near-heat-toggle" class="more-btn" type="button">Ver todos</button></div>
+      <div class="panel"><div class="chart-title"><div><h2>Períodos frios subcríticos</h2><p class="method">3–5 dias consecutivos abaixo do limiar.</p></div><div class="controls"><label>Ordenar<select id="near-cold-sort"><option value="recent">Mais recentes</option><option value="long">Mais longos</option><option value="intense">Mais intensos</option></select></label></div></div><div id="near-cold"></div><button id="near-cold-toggle" class="more-btn" type="button">Ver todos</button></div>
+    </div>
+    <div class="climate-record-shortcut"><div><p class="section-kicker">Arquivo de extremos</p><h2>Recordes e rankings têm uma área própria</h2><p>Ondas e contexto climatológico ficam aqui; a exploração completa de recordes, rankings e sequências está centralizada em Recordes.</p></div><a href="/recordes/">Abrir Recordes →</a></div>
+<details class="climate-secondary-records"><summary>Mostrar também recordes mensais e Top 5 nesta página</summary><div class="climate-secondary-records__body">
+<div class="panel record-panel"><div class="chart-title"><div><h2>Recordes climatológicos por mês</h2><p class="method">Seleção orientada para leitura pública. <a class="inline-link" href="../records.htm">Ver todos os recordes técnicos do Cumulus →</a></p></div><div class="controls"><label>Mês<select id="record-month"></select></label></div></div><div id="record-month-detail"></div></div>
+    <div class="panel rank-filter-panel"><div class="chart-title"><div><p class="section-kicker">Rankings</p><h2>Comparar meses equivalentes</h2><p class="method">Veja o ranking global ou compare apenas janeiros, fevereiros, agostos, etc.</p></div><div class="controls"><label>Período<select id="rank-month-filter"><option value="all">Todos os meses</option></select></label></div></div></div>
+    <div class="rank-grid">
+      <div class="panel rank-panel warm-rank"><div class="rank-title"><span>Calor</span><h2 id="rank-warm-title">Top 5 — meses mais quentes</h2></div><div id="rank-warm"></div></div>
+      <div class="panel rank-panel cold-rank"><div class="rank-title"><span>Frio</span><h2 id="rank-cold-title">Top 5 — meses mais frios</h2></div><div id="rank-cold"></div></div>
+      <div class="panel rank-panel wet-rank"><div class="rank-title"><span>Chuva</span><h2 id="rank-wet-title">Top 5 — meses mais chuvosos</h2></div><div id="rank-wet"></div></div>
+      <div class="panel rank-panel dry-rank"><div class="rank-title"><span>Secura</span><h2 id="rank-dry-title">Top 5 — meses mais secos</h2></div><div id="rank-dry"></div></div>
+
+</div></details>
+    </div>
+  </section>
+
+  <section id="historico" class="section" data-section-theme="history">
+    <div class="section-heading history-heading"><p class="section-kicker">Histórico</p><h2>Como os anos e os meses se comparam</h2><p>Comparações anuais, quadrantes térmico-hídricos, matrizes mensais, rankings equivalentes e referência recente da estação.</p></div>
+    <div class="grid2 annual-synthesis">
+      <div class="panel thermal-anomaly-panel"><h2>Anomalia térmica anual</h2><p id="annual-anomaly-note" class="method">Comparação na mesma janela temporal.</p><div id="annual-anomaly-chart" class="chart interactive-chart"></div></div>
+      <div class="panel annual-rain-panel"><h2>Precipitação anual · % da normal</h2><p id="annual-rain-note" class="method">Comparação na mesma janela temporal.</p><div id="annual-rain-pct-chart" class="chart interactive-chart"></div></div>
+    </div>
+    <div class="panel"><div class="chart-title"><div><h2>Comparação entre anos</h2><p id="annual-comparison-note" class="method">Escolha uma métrica e compare todos os anos na mesma janela temporal. Uma única métrica usa uma cor coerente; períodos com ressalva recebem contorno dourado.</p></div><div class="controls"><label>Período<select id="annual-period"><option value="same">Até à mesma data</option><option value="full">Anos completos</option></select></label><label>Indicador<select id="annual-metric"></select></label></div></div><div id="annual-comparison-chart" class="chart large-chart interactive-chart"></div></div>
+    <div class="panel"><div class="chart-title"><div><h2>Quente / frio × seco / chuvoso</h2><p class="method">Anomalia da T média × precipitação em % da normal. Pontos com contorno dourado assinalam qualidade incompleta.</p></div><div class="controls"><label>Período<select id="q-type"><option value="annual">Anos</option><option value="seasonal">Estações</option><option value="monthly">Meses</option></select></label><label id="q-detail-label" class="hidden">Detalhe<select id="q-detail"></select></label></div></div><div id="quadrant-chart" class="chart large-chart"></div></div>
+    <div class="grid2"><div class="panel"><h2>Matriz de anomalias térmicas</h2><div id="temperature-heatmap" class="heatmap-wrap"></div></div><div class="panel"><h2>Matriz de precipitação</h2><div id="rain-heatmap" class="heatmap-wrap"></div></div></div>
+    <div class="panel"><h2>Referência própria da estação</h2><p class="method">Série iniciada em 2022. É uma referência dinâmica, não uma normal climatológica de 30 anos.</p><div id="station-context-cards" class="cards compact"></div></div>
+    <details class="panel disclosure"><summary>Ver tabela completa da referência mensal da estação</summary><div id="station-climate-table" class="table-wrap"></div></details>
+  </section>
+
+  <section id="metodologia" class="section" data-section-theme="method">
+    <div class="section-heading method-heading"><p class="section-kicker">Metodologia</p><h2>Como são calculados e validados os indicadores</h2><p>Critérios de completude, definições e limitações da série.</p></div>
+    <div class="panel"><h2>Qualidade dos dados</h2><div id="quality" class="quality-grid"></div><p id="live-note" class="method"></p></div>
+    <div class="panel"><h2>Regras de completude</h2><p class="method"><strong>Temperatura mensal:</strong> mantém a regra estrita: máximo de 5 falhas no total e 3 consecutivas. <strong>Temperatura anual:</strong> usa uma regra própria de cobertura ≥95%; com falhas, o ano continua visível com contorno de ressalva e a normal térmica usa apenas as mesmas datas observadas. <strong>Precipitação:</strong> continua conservadora — não se estima chuva em dias em falta.</p></div>
+    <div class="panel"><h2>Definições dos índices</h2><p class="method"><strong>Ondas de calor/frio:</strong> o estado oficial da sequência usa apenas dias já fechados no dayfile. O dia atual é mostrado apenas como informação provisória e nunca interrompe nem zera uma sequência já fechada. Uma onda só é confirmada ao atingir os 6 dias consecutivos definidos.</p><p class="method"><strong>Limiar de 35 °C e chuva forte:</strong> o site apresenta apenas Tmax &gt;35 °C e P &gt;10/&gt;20/&gt;30 mm, para coincidir exatamente com a normal 1991–2020 fornecida para Ranhados.</p><div id="definitions-table" class="table-wrap"></div><p class="method">O IPMA apresenta atualmente duas convenções diferentes para o limiar de 0 °C: as fichas climatológicas 1991–2020 usam TN &lt; 0 °C, enquanto a legenda do mapa dinâmico apresenta MNDTN0 como TN ≤ 0 °C. O motor calcula as duas e só compara com a normal quando a definição coincide.</p></div>
+    <div class="panel"><h2>Leitura da série</h2><p class="method">A média/referência da estação é curta (desde 2022). Serve para contexto local e comparação operacional com o mesmo período, não para inferir por si só uma tendência climática de longo prazo.</p><p class="method"><strong>Ano hidrológico:</strong> 1 de outubro–30 de setembro. Nas comparações com o ano em curso, todos os anos anteriores são cortados no mesmo dia do ciclo. Qualquer falha diária de precipitação é assinalada como ressalva.</p><p class="method"><strong>Vento:</strong> a análise detalhada reconhece tanto <code>YYYYMMlog.txt</code> como nomes mensais antigos e deduplica ficheiros do mesmo mês. A rosa usa a velocidade mais recente e a direção atual; quando esta não existe, usa a direção média. Não existe normal 1991–2020 de vento. <strong>Avisos:</strong> a navegação global consulta a API oficial do IPMA e apresenta apenas avisos amarelos, laranja ou vermelhos da área GDA (distrito da Guarda).</p></div>
+  </section>
+  <footer class="climate-footer">
+    <span>Estação Meteorológica de Ranhados</span>
+    <span>Climatologia calculada automaticamente a partir da série da estação · referência 1991–2020</span>
+  </footer>
+</main>
+<script src="climate.v306.js"></script>
+<script data-meteo-ranhados-assistant="1" src="/integration/meteo-assistant.js?v=13" defer></script>
+</body>
+</html>

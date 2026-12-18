@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Observatório meteorológico e climatológico da Estação Meteorológica de Ranhados.">
+<title>Observatório — Meteo Beira Douro</title><link rel="stylesheet" href="observatory.v301.css"><link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="color-scheme" content="light">
+<!-- RANHADOS_GLOBAL_SHELL_CSS -->
+<link rel="stylesheet" href="/integration/site-core.v27.css">
+<link rel="stylesheet" href="/integration/ranhados-shell.v27.css">
+<link rel="stylesheet" href="/integration/ranhados-ux.v310.css">
+<!-- RANHADOS_GLOBAL_SHELL_JS -->
+<script src="/integration/ranhados-shell.v27.js" defer></script>
+<script src="/integration/ranhados-ux.v310.js" defer></script>
+
+<!-- MBD_HEAD_START -->
+<meta name="application-name" content="Meteo Beira Douro">
+<meta name="apple-mobile-web-app-title" content="Meteo Beira Douro">
+<meta name="theme-color" content="#67713C">
+<link rel="icon" href="/integration/mbd/marca/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/svg+xml" href="/integration/mbd/marca/favicon-32.svg" sizes="any">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/integration/mbd/tema.css?v=340">
+<script src="/integration/mbd/interface.js?v=340" defer></script>
+<!-- MBD_HEAD_END -->
+<!-- RANHADOS_PUBLIC_CONFIG -->
+<script>window.RANHADOS_PUBLIC_CONFIG={"camera_tracking_url":"https://meteo-ranhados-camera.rodrigues-mb.workers.dev/camera/live.jpg","analytics_enabled":true,"camera_tracking_enabled":true};</script>
+<!-- CLOUDFLARE_WEB_ANALYTICS -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;1002874013464f368b95f2fe60a5875d&quot;}"></script>
+<!-- MBD_TECHNICAL -->
+<meta name="robots" content="noindex,follow">
+</head>
+<body>
+<!-- RANHADOS_GLOBAL_SHELL_START -->
+<a class="ranhados-skip" href="#main-content">Saltar para o conteúdo principal</a>
+<header class="ranhados-shell" role="banner" data-mbd="4.2.0"><div class="ranhados-shell__inner"><a class="ranhados-shell__brand" href="/agora/" aria-label="Meteo Beira Douro — Estação Meteorológica de Ranhados, página inicial"><img class="mbd-logotipo" src="/integration/mbd/marca/marca-horizontal.svg" alt="Meteo Beira Douro — Estação Meteorológica de Ranhados" width="579" height="116"></a><nav class="rh-nav" aria-label="Navegação principal"><a class="rh-nav__link" href="/agora/">Agora</a><a class="rh-nav__link" href="/previsao/">Previsão</a><a class="rh-nav__link" href="/radar/">Radar</a><a class="rh-nav__link" href="/graficos/">Gráficos</a><a class="rh-nav__link" href="/climate/">Clima</a><a class="rh-nav__link" href="/recordes/">Recordes</a><a class="rh-nav__link" href="/climate/boletins/">Boletins</a><details class="rh-nav__group" data-rh-dropdown><summary class="rh-nav__trigger is-active">Mais <span aria-hidden="true">⌄</span></summary><div class="rh-nav__dropdown" role="group" aria-label="Outras áreas" style="grid-template-columns:repeat(3,minmax(0,1fr));width:640px;max-width:70vw;padding:16px"><a href="/agora/?menu=search&amp;lang=pt" class="rh-nav__submenu-link" style="background:#e9ecde;color:#465329;grid-column:1/-1">Procurar no site ↗</a><div><strong style="display:block;padding:10px 12px;color:#465329;font-size:13px">Tempo local</strong><a class="rh-nav__submenu-link" href="/camera/">Câmara</a><a class="rh-nav__submenu-link" href="/acerto/">Acerto da previsão</a><a class="rh-nav__submenu-link is-active" href="/observatorio/" aria-current="page">Rosa dos ventos</a></div><div><strong style="display:block;padding:10px 12px;color:#465329;font-size:13px">Arquivo</strong><a class="rh-nav__submenu-link" href="/calendario/">Ano em socalcos</a><a class="rh-nav__submenu-link" href="/climate/eventos/">Tempestades</a><a class="rh-nav__submenu-link" href="/dados/">Dados abertos</a></div><div><strong style="display:block;padding:10px 12px;color:#465329;font-size:13px">A estação</strong><a class="rh-nav__submenu-link" href="/estacao/">A estação</a><a class="rh-nav__submenu-link" href="/contacto/">Contacto</a><a class="rh-nav__submenu-link" href="/privacidade/">Privacidade</a></div></div></details></nav><a id="ranhados-station-status" class="ranhados-shell__status" href="/estado/" aria-label="Estado técnico da estação"><span></span>Estado</a></div><div id="ranhados-ipma-warning" class="ranhados-ipma-warning" aria-live="polite"></div></header><div id="ranhados-offline-banner" class="ranhados-offline-banner" role="status" hidden>Sem ligação · os dados podem não estar atualizados.</div><nav class="ranhados-mobile-nav" aria-label="Navegação rápida"><a class="ranhados-mobile-nav__item" href="/agora/"><img src="/integration/mbd/icones/agora.svg" width="24" height="24" alt="" aria-hidden="true"><span>Agora</span></a><a class="ranhados-mobile-nav__item" href="/previsao/"><img src="/integration/mbd/icones/previsao.svg" width="24" height="24" alt="" aria-hidden="true"><span>Previsão</span></a><a class="ranhados-mobile-nav__item" href="/graficos/"><img src="/integration/mbd/icones/climatologia.svg" width="24" height="24" alt="" aria-hidden="true"><span>Gráficos</span></a><a class="ranhados-mobile-nav__item" href="/climate/"><img src="/integration/mbd/icones/boletim.svg" width="24" height="24" alt="" aria-hidden="true"><span>Clima</span></a><button id="ranhados-more-toggle" class="ranhados-mobile-nav__item is-active" type="button" aria-expanded="false" aria-haspopup="dialog" aria-controls="ranhados-more-sheet"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button></nav><div id="ranhados-more-sheet" class="ranhados-more-sheet" hidden><div class="ranhados-more-sheet__backdrop" data-rh-more-close aria-hidden="true"></div><section class="ranhados-more-sheet__panel" role="dialog" aria-modal="true" aria-labelledby="rh-mobile-menu-title" tabindex="-1"><div class="ranhados-more-sheet__head"><div><span>Meteo Beira Douro</span><h2 id="rh-mobile-menu-title">Explorar o site</h2></div><button type="button" data-rh-more-close aria-label="Fechar menu">×</button></div><div class="rh-mobile-groups"><a href="/agora/?menu=search&amp;lang=pt" class="rh-nav__submenu-link" style="background:#e9ecde;color:#465329;grid-column:1/-1">Procurar no site ↗</a><div class="ranhados-more-sheet__grid"><a href="/radar/">Radar <span aria-hidden="true">↗</span></a><a href="/recordes/">Recordes <span aria-hidden="true">↗</span></a><a href="/climate/boletins/">Boletins <span aria-hidden="true">↗</span></a></div><div><h3>Tempo local</h3><div class="ranhados-more-sheet__grid"><a href="/camera/">Câmara <span aria-hidden="true">↗</span></a><a href="/acerto/">Acerto da previsão <span aria-hidden="true">↗</span></a><a href="/observatorio/">Rosa dos ventos <span aria-hidden="true">↗</span></a></div></div><div><h3>Arquivo</h3><div class="ranhados-more-sheet__grid"><a href="/calendario/">Ano em socalcos <span aria-hidden="true">↗</span></a><a href="/climate/eventos/">Tempestades <span aria-hidden="true">↗</span></a><a href="/dados/">Dados abertos <span aria-hidden="true">↗</span></a></div></div><div><h3>A estação</h3><div class="ranhados-more-sheet__grid"><a href="/estacao/">A estação <span aria-hidden="true">↗</span></a><a href="/contacto/">Contacto <span aria-hidden="true">↗</span></a><a href="/privacidade/">Privacidade <span aria-hidden="true">↗</span></a></div></div></div></section></div><div id="ranhados-update-toast" class="ranhados-update-toast" role="status" hidden>Nova versão disponível <button type="button">Atualizar</button></div>
+<!-- RANHADOS_GLOBAL_SHELL_END --><main id="main-content" class="ox-page">
+<header class="ox-hero"><div><p class="eyebrow">Análise da série local</p><h1>Observatório</h1><p>Relações entre variáveis, anomalias mensais, persistência de extremos, vento e qualidade dos dados. A série da estação é curta; a página distingue descrição local de tendência climática.</p></div><div id="ox-series" class="ox-series">A carregar…</div></header>
+
+<section class="ox-nav" id="ox-nav">
+<button data-view="anomalies" class="is-active">Anomalias</button><button data-view="relations">Relações</button><button data-view="extremes">Extremos</button><button data-view="forecast">Previsão</button><button data-view="wind">Vento</button><button data-view="quality">Qualidade</button>
+</section>
+
+<section id="ox-anomalies" class="ox-view">
+<div class="ox-panel"><div class="ox-head"><div><p class="eyebrow">Mês × ano</p><h2>Matriz de anomalias</h2><p>Meses válidos face à normal 1991–2020.</p></div><select id="ox-matrix-mode"><option value="temp">Temperatura</option><option value="rain">Precipitação</option></select></div><div id="ox-matrix" class="ox-matrix"></div></div>
+<div class="ox-split"><div class="ox-panel"><div class="ox-head"><div><p class="eyebrow">Série da estação</p><h2>Evolução anual</h2></div><select id="ox-annual-mode"><option value="temp">Temperatura média</option><option value="rain">Precipitação</option></select></div><div id="ox-annual-chart" class="ox-chart"></div><p class="ox-note" id="ox-trend-note"></p></div><div class="ox-panel"><div class="ox-head"><div><p class="eyebrow">Perfil mensal</p><h2>Estação × normal</h2></div><select id="ox-profile-mode"><option value="temp">Temperatura</option><option value="rain">Precipitação</option></select></div><div id="ox-month-profile" class="ox-chart"></div><p class="ox-note" id="ox-profile-note"></p></div></div>
+</section>
+
+<section id="ox-relations" class="ox-view" hidden>
+<div class="ox-panel"><div class="ox-head"><div><p class="eyebrow">Relações diárias</p><h2>Explorador de correlações</h2><p>Correlação não significa causalidade; serve para explorar a estrutura da série.</p></div><select id="ox-relation"></select></div><div id="ox-relation-stats" class="ox-stats"></div><div id="ox-scatter" class="ox-chart large"></div></div>
+</section>
+
+<section id="ox-extremes" class="ox-view" hidden>
+<div class="ox-panel"><div class="ox-head"><div><p class="eyebrow">Persistência</p><h2>Índices por ano</h2></div><select id="ox-index"><option value="hot30">Dias ≥30 °C</option><option value="hot35">Dias >35 °C</option><option value="tropical">Noites tropicais</option><option value="frost">Dias de geada</option><option value="rain_days">Dias de chuva</option><option value="dry_spell_max">Maior sequência seca</option></select></div><div id="ox-index-chart" class="ox-chart"></div></div>
+<div class="ox-links"><a href="/recordes/">Recordes e rankings →</a><a href="/calendario/">Calendário meteorológico →</a><a href="/climate/">Climatologia completa →</a><a href="/dados/">Dados abertos →</a><a href="/estado/">Estado da estação →</a></div>
+</section>
+
+<section id="ox-forecast" class="ox-view" hidden>
+<div class="ox-panel ox-lab-intro"><div><p class="eyebrow">Laboratório da previsão</p><h2>O que os modelos sabem sobre Ranhados?</h2><p>Esta área concentra toda a validação previsão × observado: desempenho histórico, evolução de uma previsão concreta e arquivo exato do que este site publicou.</p></div><div id="ox-lab-summary" class="ox-lab-summary"></div></div>
+<div id="ox-forecast-overview" class="ox-forecast-overview"></div>
+<div class="ox-panel ox-local-model" style="margin-top:12px">
+<div class="ox-head"><div><p class="eyebrow">Meteo Beira Douro Lab · experimental</p><h2>Calibração local adaptativa</h2><p>Aprende com a diferença entre modelos e estação, separa cenários meteorológicos e valida-se em dados posteriores aos usados no ajuste. Não substitui a previsão pública.</p></div><div id="ox-local-status" class="ox-local-status">A carregar…</div></div>
+<div id="ox-local-meta" class="ox-stats"></div>
+<div class="ox-head ox-local-controls"><div><h3>Previsão experimental atual</h3><p>D+1, D+2, D+3, D+5 e D+7.</p></div><select id="ox-local-variable"><option value="tmax">T máxima</option><option value="tmin">T mínima</option><option value="tmean">T média</option><option value="precip">Precipitação</option></select></div>
+<div id="ox-local-current" class="ox-local-current"></div>
+<p class="ox-note">Temperatura: combinação corrigida de Best Match/ECMWF/GFS. Chuva: probabilidade local + quantidade condicionada. “Confiança” é operacional e baseada em amostra, erro local e divergência; não é uma garantia.</p>
+</div>
+<details class="ox-forecast-advanced"><summary><div><span>Análise histórica detalhada</span><small>Validação, skill por horizonte, casos individuais, erro mensal e metodologia</small></div><b>Explorar</b></summary><div class="ox-forecast-advanced-body">
+<div class="ox-split" style="margin-top:12px">
+ <div class="ox-panel"><div class="ox-head"><div><p class="eyebrow">Prova fora da amostra</p><h2>Melhora mesmo?</h2><p>Comparação cronológica com Best Match em dados que não participaram no ajuste.</p></div><select id="ox-local-validation-var"><option value="tmax">T máxima</option><option value="tmin">T mínima</option><option value="tmean">T média</option><option value="precip">Precipitação</option></select></div><div id="ox-local-validation" class="ox-local-validation"></div></div>
+ <div class="ox-panel"><p class="eyebrow">Cenários reconhecidos</p><h2>Com que situações aprende?</h2><div id="ox-local-scenarios" class="ox-local-scenarios"></div><p class="ox-note">Os cenários são definidos a partir da própria previsão, para evitar usar informação futura na calibração.</p></div>
+</div>
+
+<div class="ox-panel" style="margin-top:12px"><div class="ox-head"><div><p class="eyebrow">Skill operacional</p><h2>Como o erro cresce com a antecedência</h2><p>Previsões históricas emitidas 1, 2, 3, 5 e 7 dias antes, comparadas com a estação.</p></div><div class="ox-skill-controls"><select id="ox-skill-variable"><option value="tmax">T máxima</option><option value="tmin">T mínima</option><option value="tmean">T média</option><option value="precip">Precipitação</option></select><select id="ox-skill-metric"><option value="mae">Erro absoluto médio</option><option value="bias">Viés</option><option value="rmse">RMSE</option></select></div></div><div id="ox-skill-stats" class="ox-stats"></div><div id="ox-skill-chart" class="ox-chart large"></div><p id="ox-skill-note" class="ox-note"></p></div>
+<div class="ox-panel" style="margin-top:12px"><div class="ox-head"><div><p class="eyebrow">Leitura imediata</p><h2>Qual modelo ganha por horizonte?</h2><p>Modelo com menor MAE histórico em cada horizonte.</p></div><select id="ox-winner-variable"><option value="tmax">T máxima</option><option value="tmin">T mínima</option><option value="tmean">T média</option><option value="precip">Precipitação</option></select></div><div id="ox-winner-grid" class="ox-winner-grid"></div></div>
+<div class="ox-panel ox-case-panel" style="margin-top:12px"><div class="ox-head"><div><p class="eyebrow">Previsão × realidade</p><h2>Como convergiu o MRL e o modelo original?</h2><p>O mesmo gráfico compara Meteo Beira Douro, um modelo de referência e o valor observado. Pode usar backtest fora da amostra ou o arquivo exato do que o MRL publicou.</p></div><div class="ox-case-controls"><select id="ox-case-source"><option value="backtest">Backtest MRL</option><option value="published">MRL publicado</option></select><select id="ox-case-model"><option value="best_match">Best Match</option><option value="ecmwf">ECMWF</option><option value="gfs">GFS</option></select><select id="ox-case-variable"><option value="tmax">T máxima</option><option value="tmin">T mínima</option><option value="tmean">T média</option><option value="precip">Precipitação</option></select><select id="ox-case-date"></select></div></div><div id="ox-case-legend" class="ox-case-legend"><span class="mrl">Meteo Beira Douro</span><span class="base">Modelo selecionado</span><span class="obs">Observado</span></div><div id="ox-case-stats" class="ox-stats"></div><div id="ox-case-chart" class="ox-chart large"></div><p id="ox-case-note" class="ox-note"></p></div>
+<div class="ox-split" style="margin-top:12px"><div class="ox-panel"><div class="ox-head"><div><p class="eyebrow">Evolução no tempo</p><h2>Erro mês a mês</h2></div><div class="ox-skill-controls"><select id="ox-skill-model"><option value="best_match">Best Match</option><option value="ecmwf">ECMWF</option><option value="gfs">GFS</option></select><select id="ox-skill-lead"><option value="1">D+1</option><option value="2">D+2</option><option value="3">D+3</option><option value="5">D+5</option><option value="7">D+7</option></select></div></div><div id="ox-skill-monthly" class="ox-chart"></div></div><div class="ox-panel"><p class="eyebrow">Arquivo próprio</p><h2>O que este site publicou</h2><div id="ox-own-archive" class="ox-copy"></div><p class="ox-note">Aqui são os valores realmente guardados pela Meteo Beira Douro, não uma reconstrução posterior.</p></div></div>
+<div class="ox-panel" style="margin-top:12px"><p class="eyebrow">Metodologia</p><h2>Como interpretar</h2><div id="ox-skill-method" class="ox-copy"></div></div>
+</div></details>
+</section>
+
+<section id="ox-wind" class="ox-view" hidden>
+<div class="ox-split"><div class="ox-panel"><p class="eyebrow">Direção dominante diária</p><h2>Distribuição por setor</h2><div id="ox-wind-chart" class="ox-chart"></div></div><div class="ox-panel"><p class="eyebrow">Nota metodológica</p><h2>O que esta rosa representa</h2><div id="ox-wind-note" class="ox-copy"></div><a class="ox-more" href="/climate/#vento">Abrir análise detalhada de vento →</a></div></div>
+</section>
+
+<section id="ox-quality" class="ox-view" hidden>
+<div class="ox-panel"><p class="eyebrow">Integridade da série</p><h2>Cobertura por ano</h2><div id="ox-quality-stats" class="ox-stats"></div><div id="ox-quality-chart" class="ox-chart"></div></div>
+<div class="ox-panel" style="margin-top:12px"><p class="eyebrow">Metodologia</p><h2>Limites de interpretação</h2><div id="ox-method" class="ox-copy"></div></div>
+</section>
+
+<footer><span>Observatório de Ranhados · análise automática</span><span>Normal de referência: 1991–2020 · série local da estação</span></footer>
+</main><script src="observatory.v301.js" defer></script><script data-meteo-ranhados-assistant="1" src="/integration/meteo-assistant.js?v=13" defer></script>
+</body></html>

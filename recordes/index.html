@@ -1,54 +1,25 @@
 <!doctype html>
-<html lang="pt-PT">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Recordes meteorológicos da Estação Meteorológica de Ranhados, Mêda.">
-<title>Recordes — Meteo Beira Douro</title><link rel="stylesheet" href="records.v27.css">
-<link rel="manifest" href="/manifest.webmanifest">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="color-scheme" content="light">
-<!-- RANHADOS_GLOBAL_SHELL_CSS -->
-<link rel="stylesheet" href="/integration/site-core.v27.css">
-<link rel="stylesheet" href="/integration/ranhados-shell.v27.css">
-<link rel="stylesheet" href="/integration/ranhados-ux.v310.css">
-<!-- RANHADOS_GLOBAL_SHELL_JS -->
-<script src="/integration/ranhados-shell.v27.js" defer></script>
-<script src="/integration/ranhados-ux.v310.js" defer></script>
-
-<!-- MBD_HEAD_START -->
+<html lang="pt-PT"><head><!-- MBD_INTERFACE_420 -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recordes — Meteo Beira Douro</title>
+<meta name="description" content="Meteo Beira Douro · Recordes · Ranhados, Mêda · 755 m">
 <meta name="application-name" content="Meteo Beira Douro">
-<meta name="apple-mobile-web-app-title" content="Meteo Beira Douro">
 <meta name="theme-color" content="#67713C">
-<link rel="icon" href="/integration/mbd/marca/favicon.ico" sizes="16x16 32x32 48x48 64x64">
-<link rel="icon" type="image/svg+xml" href="/integration/mbd/marca/favicon-32.svg" sizes="any">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-<link rel="stylesheet" href="/integration/mbd/tema.css?v=340">
-<script src="/integration/mbd/interface.js?v=340" defer></script>
-<!-- MBD_HEAD_END -->
+<link rel="alternate" hreflang="pt-PT" href="/recordes/?lang=pt">
+<link rel="alternate" hreflang="en" href="/recordes/?lang=en">
+<link rel="icon" href="/integration/mbd/marca/favicon.ico"><link rel="icon" type="image/svg+xml" href="/integration/mbd/marca/favicon-32.svg">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/integration/mbd/v4/estacao.css?v=420">
 <!-- RANHADOS_PUBLIC_CONFIG -->
 <script>window.RANHADOS_PUBLIC_CONFIG={"camera_tracking_url":"https://meteo-ranhados-camera.rodrigues-mb.workers.dev/camera/live.jpg","analytics_enabled":true,"camera_tracking_enabled":true};</script>
 <!-- CLOUDFLARE_WEB_ANALYTICS -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;1002874013464f368b95f2fe60a5875d&quot;}"></script>
+<script>window.MBD_CONFIG={"page":"records","legacy":["now","forecast","explore","year","climate","radar","camera","records","reports","events","station","status","data","contact","privacy","observatory"],"extra":[]};</script>
+<script defer src="/agora/weather-icons.v30.js?v=420"></script>
+<script defer src="/integration/mbd/v4/dados.js?v=420"></script>
+<script defer src="/integration/mbd/v4/estacao.js?v=420"></script>
 </head><body>
-<!-- RANHADOS_GLOBAL_SHELL_START -->
-<a class="ranhados-skip" href="#main-content">Saltar para o conteúdo principal</a>
-<header class="ranhados-shell" role="banner" data-mbd="3.4.0"><div class="ranhados-shell__inner"><a class="ranhados-shell__brand" href="/agora/" aria-label="Meteo Beira Douro — Estação Meteorológica de Ranhados, página inicial"><img class="mbd-logotipo" src="/integration/mbd/marca/marca-horizontal.svg" alt="Meteo Beira Douro — Estação Meteorológica de Ranhados" width="579" height="116"></a><nav class="rh-nav" aria-label="Navegação principal"><a class="rh-nav__link" href="/agora/">Agora</a><a class="rh-nav__link" href="/previsao/">Previsão</a><a class="rh-nav__link" href="/radar/">Radar</a><a class="rh-nav__link" href="/climate/">Climatologia</a><details class="rh-nav__group" data-rh-dropdown><summary class="rh-nav__trigger is-active" aria-label="Abrir menu Explorar">Explorar <span aria-hidden="true">⌄</span></summary><div class="rh-nav__dropdown" role="group" aria-label="Exploração do arquivo e análises"><a class="rh-nav__submenu-link" href="/graficos/">Gráficos</a><a class="rh-nav__submenu-link is-active" href="/recordes/" aria-current="page">Recordes</a><a class="rh-nav__submenu-link" href="/calendario/">Calendário</a><a class="rh-nav__submenu-link" href="/climate/boletins/">Boletins</a><a class="rh-nav__submenu-link" href="/climate/eventos/">Tempestades</a><a class="rh-nav__submenu-link" href="/observatorio/">Observatório</a><a class="rh-nav__submenu-link" href="/dados/">Dados abertos</a></div></details><a class="rh-nav__link" href="/camera/">Câmara</a><details class="rh-nav__group" data-rh-dropdown><summary class="rh-nav__trigger" aria-label="Abrir menu A estação">A estação <span aria-hidden="true">⌄</span></summary><div class="rh-nav__dropdown" role="group" aria-label="Sobre a estação"><a class="rh-nav__submenu-link" href="/estacao/">A estação</a><a class="rh-nav__submenu-link" href="/estado/">Estado da estação</a><a class="rh-nav__submenu-link" href="/contacto/">Contacto</a><a class="rh-nav__submenu-link" href="/privacidade/">Privacidade</a></div></details></nav><a id="ranhados-station-status" class="ranhados-shell__status" href="/estado/" aria-label="Estado técnico da estação"><span></span>Estado</a></div><div id="ranhados-ipma-warning" class="ranhados-ipma-warning" aria-live="polite"></div></header><div id="ranhados-offline-banner" class="ranhados-offline-banner" role="status" hidden>Sem ligação · os dados podem não estar atualizados.</div><nav class="ranhados-mobile-nav" aria-label="Navegação rápida"><a class="ranhados-mobile-nav__item" href="/agora/"><img src="/integration/mbd/icones/agora.svg" width="24" height="24" alt="" aria-hidden="true"><span>Agora</span></a><a class="ranhados-mobile-nav__item" href="/previsao/"><img src="/integration/mbd/icones/previsao.svg" width="24" height="24" alt="" aria-hidden="true"><span>Previsão</span></a><a class="ranhados-mobile-nav__item" href="/radar/"><img src="/integration/mbd/icones/radar.svg" width="24" height="24" alt="" aria-hidden="true"><span>Radar</span></a><a class="ranhados-mobile-nav__item" href="/climate/"><img src="/integration/mbd/icones/climatologia.svg" width="24" height="24" alt="" aria-hidden="true"><span>Climatologia</span></a><button id="ranhados-more-toggle" class="ranhados-mobile-nav__item is-active" type="button" aria-expanded="false" aria-haspopup="dialog" aria-controls="ranhados-more-sheet"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Explorar</span></button></nav><div id="ranhados-more-sheet" class="ranhados-more-sheet" hidden><div class="ranhados-more-sheet__backdrop" data-rh-more-close aria-hidden="true"></div><section class="ranhados-more-sheet__panel" role="dialog" aria-modal="true" aria-labelledby="rh-mobile-menu-title" tabindex="-1"><div class="ranhados-more-sheet__head"><div><span>Meteo Beira Douro</span><h2 id="rh-mobile-menu-title">Explorar o site</h2></div><button type="button" data-rh-more-close aria-label="Fechar menu">×</button></div><div class="rh-mobile-groups"><div><h3>Consulta e arquivo</h3><div class="ranhados-more-sheet__grid"><a href="/camera/">Câmara <span aria-hidden="true">↗</span></a><a href="/graficos/">Gráficos <span aria-hidden="true">↗</span></a><a href="/recordes/">Recordes <span aria-hidden="true">↗</span></a><a href="/calendario/">Calendário <span aria-hidden="true">↗</span></a><a href="/climate/boletins/">Boletins <span aria-hidden="true">↗</span></a><a href="/climate/eventos/">Tempestades <span aria-hidden="true">↗</span></a><a href="/observatorio/">Observatório <span aria-hidden="true">↗</span></a><a href="/dados/">Dados abertos <span aria-hidden="true">↗</span></a></div></div><div><h3>Sobre a estação</h3><div class="ranhados-more-sheet__grid"><a href="/estacao/">A estação <span aria-hidden="true">↗</span></a><a href="/estado/">Estado da estação <span aria-hidden="true">↗</span></a><a href="/contacto/">Contacto <span aria-hidden="true">↗</span></a><a href="/privacidade/">Privacidade <span aria-hidden="true">↗</span></a></div></div></div></section></div><div id="ranhados-update-toast" class="ranhados-update-toast" role="status" hidden>Nova versão disponível <button type="button">Atualizar</button></div>
-<!-- RANHADOS_GLOBAL_SHELL_END --><main id="main-content" class="rx-page">
-<header class="rx-hero"><div><p class="eyebrow">Arquivo meteorológico</p><h1>Recordes</h1><p>Extremos observados e recordes derivados da série da Estação Meteorológica de Ranhados. Os totais mensais e anuais respeitam as regras de qualidade da Climatologia.</p></div><div id="rx-period" class="rx-period">A carregar série…</div></header>
-<section id="rx-featured" class="rx-featured"></section>
-<section class="rx-main"><div class="rx-main-head"><div><p class="eyebrow">Recordes absolutos</p><h2 id="rx-category-title">Temperatura</h2></div><div id="rx-categories" class="rx-categories"></div></div><div id="rx-record-grid" class="rx-record-grid"></div></section>
-<section class="rx-split"><div class="rx-panel"><div class="rx-panel-head"><div><p class="eyebrow">Calendário</p><h2>Recordes por mês</h2></div><select id="rx-month"></select></div><div id="rx-month-grid" class="rx-record-grid compact"></div></div>
-<div class="rx-panel"><div class="rx-panel-head"><div><p class="eyebrow">Períodos completos</p><h2>Meses e anos</h2></div><select id="rx-period-kind"><option value="monthly">Mensais</option><option value="annual">Anuais</option></select></div><div id="rx-period-grid" class="rx-record-grid compact"></div></div></section>
-<section class="rx-panel rx-rankings-panel"><div class="rx-panel-head"><div><p class="eyebrow">Top 10</p><h2>Rankings</h2></div><select id="rx-ranking"></select></div><div id="rx-ranking-list" class="rx-ranking-list"></div></section>
-<section class="rx-split"><div class="rx-panel"><p class="eyebrow">Persistência</p><h2>Sequências e ondas</h2><div id="rx-streaks" class="rx-streaks"></div></div>
-<div class="rx-panel"><p class="eyebrow">Arquivo</p><h2>Relatórios e fontes</h2><div class="rx-archive-links">
-<a href="/noaareports.htm"><b>Relatórios NOAA</b><span>relatórios mensais e anuais gerados pelo Cumulus →</span></a>
-<a href="/climate/boletins/"><b>Boletins climatológicos</b><span>leitura mensal e anual do Climate Analyzer →</span></a>
-<a href="/records.htm"><b>Recordes técnicos Cumulus</b><span>página original do Cumulus MX →</span></a>
-</div></div></section>
-<section id="rx-recent-panel" class="rx-panel"><p class="eyebrow">Série atual</p><h2>Recordes absolutos ocorridos este ano</h2><div id="rx-recent" class="rx-recent"></div></section>
-<section class="rx-method"><details><summary>Metodologia e qualidade</summary><div id="rx-quality"></div></details></section>
-<footer><span>Estação Meteorológica de Ranhados · Mêda</span><span>Recordes calculados automaticamente a partir do Cumulus MX</span></footer>
-</main><script src="records.v27.js" defer></script><script data-meteo-ranhados-assistant="1" src="/integration/meteo-assistant.js?v=13" defer></script>
+<div id="mbd-app"><div class="wrap"><h1>Recordes · Meteo Beira Douro</h1>
+<p><a href="/recordes/mbd-detalhe.html">Abrir detalhe técnico →</a></p><noscript><nav><a href="/agora/">Agora</a> <a href="/previsao/">Previsão</a> <a href="/graficos/">Gráficos</a> <a href="/calendario/">O ano em socalcos</a> <a href="/acerto/">Acerto da previsão</a> <a href="/climate/">Clima</a> <a href="/radar/">Radar</a> <a href="/camera/">Câmara</a> <a href="/recordes/">Recordes</a> <a href="/climate/boletins/">Boletins</a> <a href="/climate/eventos/">Tempestades</a> <a href="/estacao/">A estação</a> <a href="/estado/">Estado</a> <a href="/dados/">Dados abertos</a> <a href="/contacto/">Contacto</a> <a href="/privacidade/">Privacidade</a> <a href="/observatorio/">Vento</a></nav></noscript></div></div>
+<script data-meteo-ranhados-assistant="1" src="/integration/meteo-assistant.js?v=13" defer></script>
 </body></html>
