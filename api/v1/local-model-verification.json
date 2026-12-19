@@ -1,6 +1,6 @@
 {
   "version": "4.2.0",
-  "generated_utc": "2026-12-18T23:32:43+00:00",
+  "generated_utc": "2026-12-19T00:03:24+00:00",
   "archive_started_utc": "2026-08-31T06:46:22+00:00",
   "retention_days": 730,
   "method": "arquivo prospetivo exato da saída MRL; uma emissão representativa por versão/alvo/horizonte",
@@ -58996,6 +58996,95 @@
     {
       "model_id": "MRL-20261216-727",
       "trained_through": "2026-12-16",
+      "issued_utc": "2026-12-19T00:03:24+00:00",
+      "issued_utc_ms": 1797638604000,
+      "target_date": "2026-12-20",
+      "lead_days": 1,
+      "lead_hours_actual": 35.94,
+      "scenario_label": "chuva incerta · nebulosidade variável · vento moderado",
+      "scenario": {
+        "season": "DJF",
+        "month": 12,
+        "rain_signal": "trace",
+        "cloud": "mixed",
+        "wind": "breezy",
+        "humidity": "humid",
+        "pressure": "high",
+        "raw_precip_mean": 0.4,
+        "rain_vote": 0.0
+      },
+      "meteo_ranhados": {
+        "tmax": {
+          "value": 8.01,
+          "interval80": [
+            6.01,
+            10.01
+          ],
+          "confidence": "low"
+        },
+        "tmin": {
+          "value": 3.79,
+          "interval80": [
+            2.09,
+            5.49
+          ],
+          "confidence": "low"
+        },
+        "tmean": {
+          "value": 5.81,
+          "interval80": [
+            4.67,
+            6.95
+          ],
+          "confidence": "low"
+        },
+        "precip": {
+          "expected_mm": 0.58,
+          "probability_pct": 36.2,
+          "conditional_range80_mm": [
+            1.33,
+            3.28
+          ],
+          "confidence": "low"
+        }
+      },
+      "models": {
+        "gfs": {
+          "tmax": 7.0,
+          "tmin": 3.0,
+          "tmean": 4.92,
+          "precip": 0.9
+        },
+        "best_match": {
+          "precip": 0.0
+        },
+        "ecmwf": {
+          "precip": 0.3
+        },
+        "aifs": {
+          "tmax": 7.9,
+          "tmin": 3.5,
+          "precip": 3.8
+        },
+        "icon": {
+          "tmax": 8.3,
+          "tmin": 4.9,
+          "precip": 0.0
+        },
+        "arpege": {
+          "tmax": 8.1,
+          "tmin": 3.4,
+          "precip": 0.1
+        }
+      },
+      "observed": null,
+      "errors": null,
+      "verified": false,
+      "frozen": false
+    },
+    {
+      "model_id": "MRL-20261216-727",
+      "trained_through": "2026-12-16",
       "issued_utc": "2026-12-18T06:42:06+00:00",
       "issued_utc_ms": 1797576126000,
       "target_date": "2026-12-20",
@@ -59366,6 +59455,95 @@
     {
       "model_id": "MRL-20261216-727",
       "trained_through": "2026-12-16",
+      "issued_utc": "2026-12-19T00:03:24+00:00",
+      "issued_utc_ms": 1797638604000,
+      "target_date": "2026-12-21",
+      "lead_days": 2,
+      "lead_hours_actual": 59.94,
+      "scenario_label": "chuva incerta · céu muito nublado · vento moderado",
+      "scenario": {
+        "season": "DJF",
+        "month": 12,
+        "rain_signal": "trace",
+        "cloud": "overcast",
+        "wind": "breezy",
+        "humidity": "humid",
+        "pressure": "high",
+        "raw_precip_mean": 0.267,
+        "rain_vote": 0.0
+      },
+      "meteo_ranhados": {
+        "tmax": {
+          "value": 7.41,
+          "interval80": [
+            1.51,
+            13.31
+          ],
+          "confidence": "moderate"
+        },
+        "tmin": {
+          "value": 2.76,
+          "interval80": [
+            0.26,
+            5.26
+          ],
+          "confidence": "high"
+        },
+        "tmean": {
+          "value": 5.81,
+          "interval80": [
+            3.15,
+            8.47
+          ],
+          "confidence": "moderate"
+        },
+        "precip": {
+          "expected_mm": 0.14,
+          "probability_pct": 23.7,
+          "conditional_range80_mm": [
+            0.24,
+            0.84
+          ],
+          "confidence": "high"
+        }
+      },
+      "models": {
+        "gfs": {
+          "tmax": 8.6,
+          "tmin": 2.9,
+          "tmean": 6.18,
+          "precip": 0.6
+        },
+        "best_match": {
+          "precip": 0.0
+        },
+        "ecmwf": {
+          "precip": 0.2
+        },
+        "aifs": {
+          "tmax": 9.0,
+          "tmin": 3.4,
+          "precip": 0.9
+        },
+        "icon": {
+          "tmax": 9.6,
+          "tmin": 4.9,
+          "precip": 0.0
+        },
+        "arpege": {
+          "tmax": 9.0,
+          "tmin": 3.4,
+          "precip": 0.1
+        }
+      },
+      "observed": null,
+      "errors": null,
+      "verified": false,
+      "frozen": false
+    },
+    {
+      "model_id": "MRL-20261216-727",
+      "trained_through": "2026-12-16",
       "issued_utc": "2026-12-18T06:42:06+00:00",
       "issued_utc_ms": 1797576126000,
       "target_date": "2026-12-21",
@@ -59578,6 +59756,95 @@
         },
         "gfs": {
           "precip": 0.0
+        }
+      },
+      "observed": null,
+      "errors": null,
+      "verified": false,
+      "frozen": false
+    },
+    {
+      "model_id": "MRL-20261216-727",
+      "trained_through": "2026-12-16",
+      "issued_utc": "2026-12-19T00:03:24+00:00",
+      "issued_utc_ms": 1797638604000,
+      "target_date": "2026-12-22",
+      "lead_days": 3,
+      "lead_hours_actual": 83.94,
+      "scenario_label": "chuva incerta · céu muito nublado · vento moderado",
+      "scenario": {
+        "season": "DJF",
+        "month": 12,
+        "rain_signal": "trace",
+        "cloud": "overcast",
+        "wind": "breezy",
+        "humidity": "humid",
+        "pressure": "high",
+        "raw_precip_mean": 0.367,
+        "rain_vote": 0.0
+      },
+      "meteo_ranhados": {
+        "tmax": {
+          "value": 11.17,
+          "interval80": [
+            9.17,
+            13.17
+          ],
+          "confidence": "low"
+        },
+        "tmin": {
+          "value": 6.65,
+          "interval80": [
+            4.35,
+            8.95
+          ],
+          "confidence": "low"
+        },
+        "tmean": {
+          "value": 9.15,
+          "interval80": [
+            7.9,
+            10.4
+          ],
+          "confidence": "low"
+        },
+        "precip": {
+          "expected_mm": 0.27,
+          "probability_pct": 18.6,
+          "conditional_range80_mm": [
+            2.04,
+            5.01
+          ],
+          "confidence": "low"
+        }
+      },
+      "models": {
+        "gfs": {
+          "tmax": 10.4,
+          "tmin": 5.2,
+          "tmean": 8.18,
+          "precip": 0.7
+        },
+        "best_match": {
+          "precip": 0.0
+        },
+        "ecmwf": {
+          "precip": 0.4
+        },
+        "aifs": {
+          "tmax": 10.1,
+          "tmin": 4.8,
+          "precip": 1.1
+        },
+        "icon": {
+          "tmax": 10.6,
+          "tmin": 7.2,
+          "precip": 0.0
+        },
+        "arpege": {
+          "tmax": 10.9,
+          "tmin": 7.8,
+          "precip": 0.5
         }
       },
       "observed": null,
@@ -59956,6 +60223,90 @@
       "frozen": false
     },
     {
+      "model_id": "MRL-20261216-727",
+      "trained_through": "2026-12-16",
+      "issued_utc": "2026-12-19T00:03:24+00:00",
+      "issued_utc_ms": 1797638604000,
+      "target_date": "2026-12-24",
+      "lead_days": 5,
+      "lead_hours_actual": 131.94,
+      "scenario_label": "sinal seco · céu muito nublado · vento fraco",
+      "scenario": {
+        "season": "DJF",
+        "month": 12,
+        "rain_signal": "dry",
+        "cloud": "overcast",
+        "wind": "calm",
+        "humidity": "humid",
+        "pressure": "high",
+        "raw_precip_mean": 0.0,
+        "rain_vote": 0.0
+      },
+      "meteo_ranhados": {
+        "tmax": {
+          "value": 8.11,
+          "interval80": [
+            1.11,
+            15.11
+          ],
+          "confidence": "low"
+        },
+        "tmin": {
+          "value": 3.58,
+          "interval80": [
+            0.48,
+            6.68
+          ],
+          "confidence": "moderate"
+        },
+        "tmean": {
+          "value": 5.51,
+          "interval80": [
+            1.65,
+            9.37
+          ],
+          "confidence": "moderate"
+        },
+        "precip": {
+          "expected_mm": 0.0,
+          "probability_pct": 4.8,
+          "conditional_range80_mm": [
+            1.3,
+            9.4
+          ],
+          "confidence": "moderate"
+        }
+      },
+      "models": {
+        "gfs": {
+          "tmax": 10.8,
+          "tmin": 4.0,
+          "tmean": 6.53,
+          "precip": 0.0
+        },
+        "best_match": {
+          "precip": 0.0
+        },
+        "ecmwf": {
+          "precip": 0.0
+        },
+        "aifs": {
+          "tmax": 6.8,
+          "tmin": 1.5,
+          "precip": 0.0
+        },
+        "icon": {
+          "tmax": 13.5,
+          "tmin": 8.2,
+          "precip": 0.0
+        }
+      },
+      "observed": null,
+      "errors": null,
+      "verified": false,
+      "frozen": false
+    },
+    {
       "model_id": "MRL-20261205-415",
       "trained_through": "2026-12-05",
       "issued_utc": "2026-12-17T12:14:36+00:00",
@@ -60176,6 +60527,85 @@
       "errors": null,
       "verified": false,
       "frozen": true
+    },
+    {
+      "model_id": "MRL-20261216-727",
+      "trained_through": "2026-12-16",
+      "issued_utc": "2026-12-19T00:03:24+00:00",
+      "issued_utc_ms": 1797638604000,
+      "target_date": "2026-12-26",
+      "lead_days": 7,
+      "lead_hours_actual": 179.94,
+      "scenario_label": "sinal seco · nebulosidade variável · vento fraco",
+      "scenario": {
+        "season": "DJF",
+        "month": 12,
+        "rain_signal": "dry",
+        "cloud": "mixed",
+        "wind": "calm",
+        "humidity": "humid",
+        "pressure": "high",
+        "raw_precip_mean": 0.0,
+        "rain_vote": 0.0
+      },
+      "meteo_ranhados": {
+        "tmax": {
+          "value": 9.85,
+          "interval80": [
+            4.95,
+            14.75
+          ],
+          "confidence": "low"
+        },
+        "tmin": {
+          "value": 3.6,
+          "interval80": [
+            0.1,
+            7.1
+          ],
+          "confidence": "moderate"
+        },
+        "tmean": {
+          "value": 5.79,
+          "interval80": [
+            2.56,
+            9.02
+          ],
+          "confidence": "moderate"
+        },
+        "precip": {
+          "expected_mm": 0.0,
+          "probability_pct": 13.7,
+          "conditional_range80_mm": [
+            2.3,
+            11.4
+          ],
+          "confidence": "moderate"
+        }
+      },
+      "models": {
+        "gfs": {
+          "tmax": 11.5,
+          "tmin": 3.3,
+          "tmean": 6.09,
+          "precip": 0.0
+        },
+        "best_match": {
+          "precip": 0.0
+        },
+        "ecmwf": {
+          "precip": 0.0
+        },
+        "aifs": {
+          "tmax": 5.2,
+          "tmin": -1.6,
+          "precip": 0.0
+        }
+      },
+      "observed": null,
+      "errors": null,
+      "verified": false,
+      "frozen": false
     }
   ]
 }
