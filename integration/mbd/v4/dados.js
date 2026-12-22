@@ -1,4 +1,4 @@
-/* Meteo Beira Douro 4.2.1 · funções puras partilhadas pelas duas línguas. */
+/* Meteo Beira Douro 4.3.0 · funções puras partilhadas pelas duas línguas. */
 (function(host){
 'use strict';
 const valid=x=>(typeof x==='number'||typeof x==='string'&&x.trim()!=='')&&Number.isFinite(+x);

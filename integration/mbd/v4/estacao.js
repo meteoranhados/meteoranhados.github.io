@@ -1,4 +1,4 @@
-/* Meteo Beira Douro 4.2.1 · interface local. Todos os textos do percurso principal têm duas versões. */
+/* Meteo Beira Douro 4.3.0 · interface local. Todos os textos do percurso principal têm duas versões. */
 (()=>{
 'use strict';
 const D=window.MeteoDados,{valid,num,avg,shift,days,columns,stats,nearest,records,verification,climateMetric,csv,dayMs}=D;
@@ -117,17 +117,40 @@ const leadList=['1','2','3','5','7'];
 function plotBox(o){
  if(!o.rows.length||!o.series.some(s=>o.rows.some(r=>valid(r[s.k]))))return empty();
  const series=o.series;
- return `<section class="plot panel" id="v-plot"><div class="plothead"><div><h2>${o.title}</h2><div class="key" ${o.hideKey?'hidden':''}>${series.map(s=>`<span><i style="--ink:${s.color}"></i>${s.label} ${s.unit?'· '+s.unit:''}</span>`).join('')}</div></div>
+ return `<section class="plot panel" id="v-plot"><div class="plothead"><div><h2>${o.title}</h2><div class="key" ${o.hideKey?'hidden':''}>${series.map((s,i)=>{
+ const name=`<i style="--ink:${plotColor(s.color)}" class="${s.type}"></i>${s.label}${s.unit?' · '+s.unit:''}`;
+ return series.length===1?`<span>${name}</span>`:`<button data-curve="${i}" aria-pressed="true" aria-controls="v-surface" title="${t('Mostrar ou ocultar','Show or hide')} · ${esc(s.label)}">${name}</button>`;
+ }).join('')}</div></div>
  <div class="tools">${o.tools||''}<button class="symbol" id="v-expand" aria-label="${t('Ampliar gráfico','Enlarge chart')}" aria-pressed="false">${lines('expand')}</button></div></div>
  ${o.pre||''}<div class="chartbody"><div class="chartleft"><div id="v-surface" role="slider" aria-label="${esc(o.title)}" aria-valuemin="1" aria-valuemax="${o.rows.length}" tabindex="0"></div>
- <div class="chartfoot"><div class="tools"><button id="v-a" class="pill">${t('Comparar dois pontos','Compare two points')}</button><button id="v-zoom" class="pill" hidden>${t('Ampliar intervalo','Zoom to range')}</button><button id="v-reset" hidden class="quiet">${t('Repor','Reset')}</button></div><div class="tools"><button class="quiet" id="v-csv">CSV ↓</button><button class="quiet" id="v-png">PNG ↓</button></div></div></div>
+ <div class="span-info" id="v-span" hidden></div>
+ <div class="chartfoot"><div class="tools"><div class="magnify"><button id="v-less" aria-label="${t('Afastar','Zoom out')}">−</button><button id="v-more" aria-label="${t('Aproximar','Zoom in')}">+</button></div><button id="v-a" class="pill">${t('Comparar dois pontos','Compare two points')}</button><button id="v-zoom" class="pill" hidden>${t('Ampliar intervalo','Zoom to range')}</button><button id="v-reset" hidden class="quiet">${t('Repor','Reset')}</button></div><div class="tools"><button class="quiet" id="v-csv">CSV ↓</button><button class="quiet" id="v-png">PNG ↓</button></div></div></div>
  <aside class="probe"><div class="probetop"><button class="symbol" aria-label="${t('Anterior','Previous')}" id="v-before">${lines('prev')}</button><strong id="v-date"></strong><button class="symbol" id="v-after" aria-label="${t('Seguinte','Next')}">${lines('next')}</button></div><div id="v-read" aria-live="polite"></div></aside></div>
  <div class="plotbase"><span id="v-tip"></span>${source(o.source||'',o.stale)}</div>
  <details class="fold" id="v-values"><summary>${t('Ver tabela','View table')}</summary><div id="v-rows"></div></details></section>`;
 }
 function chart(o){
  const box=$('#v-plot');if(!box)return;
- const {rows,series,stamp,axis}=o,zone=$('#v-surface'),n=rows.length;
+ const {rows,stamp,axis}=o,zone=$('#v-surface'),n=rows.length;
+ const hidden=new Set(),has=o.series.map(s=>rows.some(r=>valid(r[s.k])));
+ if(!o.hideKey&&o.series.length>1){
+   const skip=(params.hide||'').split(',');
+   o.series.forEach((s,i)=>{if(has[i]&&skip.includes(s.k))hidden.add(i)});
+   if(!has.some((yes,j)=>yes&&!hidden.has(j)))hidden.clear();
+ }
+ const ownExtremes=$$('[data-probe]').length>0;
+ let series=[],grid,track,textInk,back,barX,spanKey='';
+ function syncKeys(){
+   series=o.series.filter((s,i)=>!hidden.has(i)).map(s=>({...s,color:plotColor(s.color)}));
+   grid=night()?'#405b61':'#dfe4df';track=night()?'#c3d987':'#68763a';textInk=night()?'#c5d8dd':'#506974';back=night()?'#142d37':'#ffffff';
+   for(const [i,dot] of $$('.key i',box).entries())if(o.series[i])dot.style.setProperty('--ink',plotColor(o.series[i].color));
+   for(const b of $$('[data-curve]',box)){
+     const i=+b.dataset.curve,show=!hidden.has(i);
+     b.setAttribute('aria-pressed',String(show));b.disabled=!has[i];
+     b.setAttribute('aria-disabled',String(!has[i]||show&&!has.some((yes,j)=>yes&&i!==j&&!hidden.has(j))));
+   }
+ }
+ syncKeys();
  const pick=(v,d)=>valid(v)?nearest(rows,+v):d;
  let left=pick(params.l,0),right=pick(params.r,n-1);
  if(right<=left){left=0;right=n-1}
@@ -137,6 +160,15 @@ function chart(o){
  const display=j=>stamp(rows[j],j);
  const mark=(j,s)=>val(rows[j][s.k],s.unit,s.dec);
  function coords(i){return plot.x(rows[i].x)}
+ function rangeReport(start,end,two){
+   const el=$('#v-span'),key=series[0],id=[start,end,two,key.k,series.length].join('/');
+   if(id===spanKey)return;spanKey=id;
+   const group=rows.slice(start,end+1),summary=stats(group,key.k,o.step);
+   el.hidden=summary.n<2||(o.hideKey&&series.length>1)||(ownExtremes&&!two&&!left&&right===n-1&&!hidden.size);
+   if(el.hidden){el.innerHTML='';return}
+   const jump=(l,j)=>`<button data-extreme="${j+start}" title="${esc(display(j+start))}">${l} <b>${mark(j+start,key)}</b></button>`;
+   el.innerHTML=`<span>${two?t('Seleção','Selection'):key.label}</span>${jump(t('Mín.','Min'),summary.lo)}${jump(t('Máx.','Max'),summary.hi)}`;
+ }
  function info(i,save=false){
    index=keep(i,left,right);
    const v=rows[index];
@@ -146,7 +178,9 @@ function chart(o){
    $('#v-date').textContent=display(index);$('#v-before').disabled=index===left;$('#v-after').disabled=index===right;
    $('#v-tip').textContent=two?display(a)+' → '+display(index):a!==null?t('Escolhe o segundo ponto.','Select the second point.'):focus?t('Ponto fixo. Toca de novo para soltar.','Pinned. Tap again to release.'):t('Toca para fixar. Arrasta para comparar.','Tap to pin. Drag to compare.');
    $('#v-a').textContent=a===null?t('Comparar dois pontos','Compare two points'):t('Terminar comparação','End comparison');
-   $('#v-reset').hidden=!(left||right!==n-1||focus||a!==null);$('#v-zoom').hidden=!two||end-start<=1;
+   $('#v-reset').hidden=!(left||right!==n-1||focus||a!==null||hidden.size);
+   $('#v-more').disabled=right-left<3;$('#v-less').disabled=left===0&&right===n-1;
+   rangeReport(start,end,two);$('#v-zoom').hidden=!two||end-start<=1;
    zone.setAttribute('aria-valuenow',String(index+1));zone.setAttribute('aria-valuetext',display(index)+' · '+series.map(s=>s.label+' '+mark(index,s)).join(', '));
    let detail=series.map(s=>{
      const dx=two&&valid(v[s.k])&&valid(rows[a][s.k])?v[s.k]-rows[a][s.k]:null;
@@ -154,19 +188,22 @@ function chart(o){
    }).join('');
    if(two){
      const key=series[0],slice=rows.slice(start,end+1),summary=stats(slice,key.k,o.step);
-     const total=key.type==='bar'||key.total;
-     detail+=`<div class="inside">${total?t('Soma disponível','Available sum'):t('Média das leituras','Reading average')} <b>${val(total?summary.total:summary.mean,key.unit,key.dec)}</b><small>${summary.n} / ${summary.expected} ${t('valores','values')}</small></div>`;
-   }else if(o.extra)detail+=o.extra(v,index);
+     const total=key.total??(key.type==='bar'&&['mm','h','kWh/m²'].includes(key.unit)&&page!=='records'&&!(page==='climate'&&['history','indices'].includes(params.section)));
+     detail+=`<div class="inside">${series.length>1?key.label+' · ':''}${total?t('Soma disponível','Available sum'):t('Média das leituras','Reading average')} <b>${val(total?summary.total:summary.mean,key.unit,key.dec)}</b><small>${summary.n} / ${summary.expected} ${t('valores','values')}</small></div>`;
+   }else if(o.extra)detail+=o.extra(v,index,series.map(s=>s.k));
    $('#v-read').innerHTML=detail;
    const x=coords(index),xa=a===null?x:coords(a);
-   $('#v-cross').innerHTML=`<rect x="${Math.min(x,xa)}" y="12" width="${Math.abs(x-xa)}" height="${plot.bottom-12}" fill="#829050" opacity=".14"/>${a===null?'':`<path d="M${xa} 12V${plot.bottom}" stroke="#68763a" stroke-dasharray="4 3"/>`}<path d="M${x} 12V${plot.bottom}" stroke="#234b59" stroke-width="1.3"/>`+
-    series.map((s,j)=>valid(v[s.k])?`<circle cx="${x}" cy="${plot.y[j](+v[s.k])}" r="5" fill="${s.color}" stroke="white" stroke-width="2.5"/>`:'').join('');
+   const floating=two?display(start)+' – '+display(end):display(index)+'  ·  '+mark(index,series[0]);
+   const pill=Math.min(lastWidth-6,Math.max(72,floating.length*6.7+22)),xp=keep((xa+x)/2-pill/2,2,lastWidth-pill-2);
+   $('#v-cross').innerHTML=`<rect x="${Math.min(x,xa)}" y="29" width="${Math.abs(x-xa)}" height="${plot.bottom-29}" fill="${track}" opacity=".16"/>${a===null?'':`<path d="M${xa} 29V${plot.bottom}" stroke="${track}" stroke-dasharray="4 3"/>`}<path d="M${x} 27V${plot.bottom}" stroke="${textInk}" stroke-width="1.3"/>`+
+    series.map((s,j)=>valid(v[s.k])?`<circle cx="${x+barX[j]}" cy="${plot.y[j](+v[s.k])}" r="5" fill="${s.color}" stroke="${back}" stroke-width="2.5"/>`:'').join('')+
+    `<rect x="${xp}" width="${pill}" height="24" rx="8" fill="${night()?'#cae5ec':'#084357'}"/><text x="${xp+pill/2}" y="16.5" text-anchor="middle" fill="${night()?'#0c202a':'white'}" font-size="12" font-weight="700" ${floating.length*6.7+20>pill?`textLength="${pill-13}" lengthAdjust="spacingAndGlyphs"`:''}>${esc(floating)}</text>`;
    if(o.sync)o.sync(v,index,save);
  }
  function drawPlot(){
    const w=Math.max(238,Math.round(zone.getBoundingClientRect().width)||800);
    lastWidth=w;
-   const h=box.classList.contains('large')?keep(innerHeight-318,255,620):w<500?222:282;
+   const h=box.classList.contains('large')?keep(innerHeight-318,255,620):w<500?238:295;
    const units=[...new Set(series.map(s=>s.unit))];
    const x0=w<500?36:48,x1=w-(units.length>1?43:16),bottom=h-34;
    const slice=rows.slice(left,right+1),min=rows[left].x,max=rows[right].x;
@@ -187,11 +224,11 @@ function chart(o){
      const inc=low+4*tick>=high?tick:tick*1.25;
      high=low+4*inc;
      for(let j=0;j<=4;j++){
-       const y=bottom-(bottom-18)*j/4,v=low+inc*j;
-       if(id===0)body+=`<path d="M${x0} ${y}H${x1}" stroke="#dfe4df" stroke-dasharray="${j?'3 4':'0'}"/>`;
-       body+=`<text x="${id?x1+6:x0-6}" text-anchor="${id?'start':'end'}" y="${y+4}" fill="${units.length>1?family[0].color:'#506974'}">${f(v,Number.isInteger(+v.toFixed(5))?0:inc<.2?2:1)}</text>`;
+       const y=bottom-(bottom-40)*j/4,v=low+inc*j;
+       if(id===0)body+=`<path d="M${x0} ${y}H${x1}" stroke="${grid}" stroke-dasharray="${j?'3 4':'0'}"/>`;
+       body+=`<text x="${id?x1+6:x0-6}" text-anchor="${id?'start':'end'}" y="${y+4}" fill="${units.length>1?family[0].color:textInk}">${f(v,Number.isInteger(+v.toFixed(5))?0:inc<.2?2:1)}</text>`;
      }
-     return v=>bottom-(v-low)/(high-low)*(bottom-18);
+     return v=>bottom-(v-low)/(high-low)*(bottom-40);
    });
    const Y=series.map(s=>ranges[units.indexOf(s.unit)]);
    plot={x:X,y:Y,bottom};
@@ -199,17 +236,19 @@ function chart(o){
    let last=-1;
    for(let j=0;j<nt;j++){
      const ix=nt===1?left:nearest(rows,min+(max-min)*j/(nt-1));if(ix===last)continue;last=ix;
-     body+=`<text x="${coords(ix)}" y="${h-8}" text-anchor="${nt===1?'middle':j===0?'start':j===nt-1?'end':'middle'}" fill="#506974">${esc(axis(rows[ix],ix))}</text>`;
+     body+=`<text x="${coords(ix)}" y="${h-8}" text-anchor="${nt===1?'middle':j===0?'start':j===nt-1?'end':'middle'}" fill="${textInk}">${esc(axis(rows[ix],ix))}</text>`;
    }
+   const grouped=series.filter(t=>t.type==='bar'),bw=Math.min(28,Math.max(1,(x1-x0)/slice.length*.68))/Math.max(grouped.length,1);
+   barX=series.map(s=>s.type==='bar'?(grouped.indexOf(s)-(grouped.length-1)/2)*bw:0);
    for(const [j,s] of series.entries()){
      let path='',prev=null;
-     const bw=Math.min(24,Math.max(1.3,(x1-x0)/slice.length*.63));
+
      for(const r of slice){
        const v=num(r[s.k]);if(v===null){prev=null;continue}
        const x=+X(r.x).toFixed(2),y=+Y[j](v).toFixed(2);
        if(s.type==='bar'){
          const zero=Y[j](0);
-         if(v!==0)traces+=`<rect x="${x-bw/2}" y="${Math.min(y,zero)}" width="${bw}" height="${Math.max(.7,Math.abs(y-zero))}" fill="${s.color}" opacity=".79" rx="1"/>`;
+         if(v!==0)traces+=`<rect x="${x+barX[j]-bw/2}" y="${Math.min(y,zero)}" width="${bw}" height="${Math.max(.7,Math.abs(y-zero))}" fill="${s.color}" opacity=".79" rx="1"/>`;
        }else{
          const gap=!prev||(o.step&&r.x-prev.x>o.step*1.51);
          path+=(gap?'M':'L')+x+' '+y+' ';
@@ -229,7 +268,7 @@ function chart(o){
  on(zone,'pointerdown',e=>{if(e.button!==0||!e.isPrimary)return;zone.setPointerCapture?.(e.pointerId);press={x:e.clientX,i:pointer(e),drag:false,a,index,focus};});
  on(zone,'pointermove',e=>{
    if(press){
-     if(Math.abs(e.clientX-press.x)>7){press.drag=true;a=press.i;focus=true;info(pointer(e))}
+     if(press.drag||Math.abs(e.clientX-press.x)>7){press.drag=true;a=press.i;focus=true;info(pointer(e))}
    }else if(!focus&&e.pointerType==='mouse')info(pointer(e));
  });
  on(zone,'pointerup',e=>{
@@ -242,8 +281,28 @@ function chart(o){
  on(zone,'pointercancel',()=>{if(press){a=press.a;focus=press.focus;info(press.index);press=null}});
  function step(i){focus=true;info(i,true)}
  function compare(){a=a===null?index:null;step(index)}
- function reset(){a=null;left=0;right=n-1;index=o.initial??right;focus=false;urlSet({i:'',a:'',l:'',r:''});drawPlot();fillTable()}
+ function magnify(ratio){
+   const span=Math.min(n-1,Math.max(2,Math.round((right-left)*ratio)));
+   if(span===right-left)return;
+   left=keep(index-Math.floor(span/2),0,n-1-span);right=left+span;
+   if(a!==null&&(a<left||a>right))a=null;
+   focus=true;drawPlot();info(index,true);fillTable();
+ }
+ on($('#v-more'),'click',()=>magnify(.5));on($('#v-less'),'click',()=>magnify(2));
+ on($('#v-span'),'click',e=>{const b=e.target.closest('[data-extreme]');if(!b)return;
+   a=null;step(+b.dataset.extreme);zone.focus({preventScroll:true});
+ });
+ for(const b of $$('[data-curve]',box))on(b,'click',()=>{
+   const i=+b.dataset.curve;
+   if(b.getAttribute('aria-disabled')==='true')return;
+   if(hidden.has(i))hidden.delete(i);else hidden.add(i);
+   urlSet({hide:[...hidden].map(i=>o.series[i].k).join(',')});
+   syncKeys();drawPlot();fillTable();
+ });
+ repaint=()=>{syncKeys();drawPlot()};
+ function reset(){hidden.clear();syncKeys();a=null;left=0;right=n-1;index=o.initial??right;focus=false;urlSet({i:'',a:'',l:'',r:'',hide:''});drawPlot();fillTable()}
  on(zone,'keydown',e=>{
+   if(['+','=','-'].includes(e.key)){e.preventDefault();magnify(e.key==='-'?2:.5)}
    const moves={ArrowRight:index+1,ArrowUp:index+1,ArrowLeft:index-1,ArrowDown:index-1,Home:left,End:right};
    if(Object.hasOwn(moves,e.key)){e.preventDefault();if(e.shiftKey&&a===null)a=index;step(moves[e.key])}
    if(e.key==='Enter'||e.key===' '){e.preventDefault();compare()}
@@ -251,7 +310,22 @@ function chart(o){
  });
  on($('#v-a'),'click',compare);on($('#v-before'),'click',()=>step(index-1));on($('#v-after'),'click',()=>step(index+1));
  on($('#v-reset'),'click',reset);
- on($('#v-zoom'),'click',()=>{if(a===null)return;left=Math.min(a,index);right=Math.max(a,index);a=null;drawPlot();info(index,true);fillTable()});
+ function zoomToRange(){
+   if(a===null||Math.abs(index-a)<2)return;
+   left=Math.min(a,index);right=Math.max(a,index);a=null;drawPlot();info(index,true);fillTable();
+ }
+ const zoomButton=$('#v-zoom');let finger=null;
+ on(zoomButton,'click',zoomToRange);
+ // Alguns navegadores suprimem o clique imediatamente após um arrastamento.
+ on(zoomButton,'pointerdown',e=>{finger=e.isPrimary&&e.pointerType==='touch'?e:null});
+ on(zoomButton,'pointercancel',()=>{finger=null});
+ on(zoomButton,'pointerup',e=>{
+   const start=finger;finger=null;
+   if(start&&start.pointerId===e.pointerId&&Math.hypot(start.clientX-e.clientX,start.clientY-e.clientY)<9){
+     e.preventDefault();zoomToRange();
+   }
+ });
+
  function expand(is){box.classList.toggle('large',is);document.body.classList.toggle('vlock',is);$('#v-expand').innerHTML=lines(is?'close':'expand');$('#v-expand').setAttribute('aria-pressed',String(is));$('#v-expand').setAttribute('aria-label',is?t('Fechar','Close'):t('Ampliar gráfico','Enlarge chart'));drawPlot();if(is)zone.focus()}
  on($('#v-expand'),'click',()=>expand(!box.classList.contains('large')));
  on(document,'keydown',e=>{if(e.key==='Escape'&&box.classList.contains('large')){expand(false);$('#v-expand').focus()}});
@@ -261,7 +335,7 @@ function chart(o){
    const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'}));
    img.onload=()=>{
      const c=document.createElement('canvas'),ctx=c.getContext('2d');c.width=(Math.max(w,530)+48)*2;c.height=(h+145+18*series.length)*2;ctx.scale(2,2);
-     ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle=slate[0];ctx.font='bold 20px sans-serif';ctx.fillText('Meteo Beira Douro  /  '+o.title,24,32,c.width/2-48);
+     ctx.fillStyle=back;ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle=night()?'#edf8fa':slate[0];ctx.font='bold 20px sans-serif';ctx.fillText('Meteo Beira Douro  /  '+o.title,24,32,c.width/2-48);
      ctx.font='14px sans-serif';ctx.fillText(display(left)+' — '+display(right)+(demo?t(' · Exemplo',' · Sample'):''),24,59);ctx.drawImage(img,24,75,w,h);
      series.forEach((s,j)=>{ctx.fillStyle=s.color;ctx.fillText(s.label+' · '+s.unit,24,h+96+18*j)});
      c.toBlob(b=>{if(b)file('Meteo-Beira-Douro-'+page+'.png',b)});URL.revokeObjectURL(url);
@@ -453,11 +527,11 @@ async function exploreView(){
  const highlight=(j,title)=>`<button data-probe="${j}">${card(title,val(rows[j][m.k],m.unit,m.dec),stamp(rows[j]))}</button>`;
  const mainStat=m.type==='bar'?card(t('Soma disponível','Available sum'),val(x.total,m.unit,m.dec)):m.k==='rain_cumulative'?card(t('Acumulado','Cumulative total'),val(rows[x.last][m.k],m.unit,m.dec)):card(t('Média','Mean'),val(x.mean,m.unit,m.dec));
  const summary=`<div class="stats panel">${highlight(x.lo,t('Menor valor','Lowest'))}${mainStat}${highlight(x.hi,t('Maior valor','Highest'))}${card(t('Cobertura','Coverage'),x.n+' / '+x.expected,x.expected===x.n?t('Sem lacunas internas','No internal gaps'):t('Há leituras em falta','Missing readings'))}</div>`;
- const o={rows,series,step,stamp,axis,title:m.label,source:'Cumulus MX · '+t('Hora de Lisboa','Lisbon time'),stale:data?.stale,extra:r=>{
+ const o={rows,series,step,stamp,axis,title:m.label,source:'Cumulus MX · '+t('Hora de Lisboa','Lisbon time'),stale:data?.stale,extra:(r,idx,visible)=>{
    const d=r.date||lisbon(r.x).slice(0,10),i=rows.indexOf(r);
    if(isDay)return `<div class="nextlinks">${jumpDay(d)}${reverseLink(d,m.k==='rain_mm'?'precip':m.k==='tmin'?'tmin':'tmax')}</div>`;
    const before=rows[nearest(rows,r.x-3600000)],ok=Math.abs(r.x-3600000-before.x)<step*.49&&before!==r;
-   const txt=ok&&valid(before[m.k])&&valid(r[m.k])&&m.type!=='bar'?`<div class="inside">${diff(r[m.k]-before[m.k],m.unit,m.dec)} ${t('numa hora','in an hour')}</div>`:'';
+   const txt=visible.includes(m.k)&&ok&&valid(before[m.k])&&valid(r[m.k])&&m.type!=='bar'?`<div class="inside">${diff(r[m.k]-before[m.k],m.unit,m.dec)} ${t('numa hora','in an hour')}</div>`:'';
    return txt+(period==='24h'?anchor('explore',t('Ver sete dias','View seven days'),{period:'7d',metric:m.k,compare:other?.k,i:r.x}):d<today()?jumpDay(d):'');
  }};
  return [pre+plotBox(o)+summary+`<div class="toolbar">${m.k.startsWith('wind')?anchor('observatory',t('Rosa dos ventos','Wind rose')):''}${anchor('year',t('Percorrer o ano','Explore the year'))}${anchor('skill',t('Previsão e realidade','Forecast vs actual'))}</div>`,()=>chart(o)];
@@ -596,7 +670,7 @@ function modelView(fc){
  const picks=`<div class="model-keys">${models.map(m=>{
    const isOn=chosen.includes(m),disabled=!m.last||isOn&&chosen.length===1;
    const val=(isOn?chosen.filter(o=>o!==m):chosen.concat(m)).map(x=>x.k).join(',');
-   return `<button data-choose="show" value="${val}" aria-pressed="${isOn}" style="--mc:${m.color}" ${disabled?'disabled':''}><span></span><b>${m.label}</b><small>${m.last?t('até ','to ')+date(m.last):t('Sem dados','No data')}</small></button>`;
+   return `<button data-choose="show" value="${val}" aria-pressed="${isOn}" style="--mc:var(--m-${m.color.slice(1).toLowerCase()},${m.color})" ${disabled?'disabled':''}><span></span><b>${m.label}</b><small>${m.last?t('até ','to ')+date(m.last):t('Sem dados','No data')}</small></button>`;
  }).join('')}</div>`;
  const validRanges=rows.filter(r=>valid(r.range));
  const biggest=validRanges.slice().sort((a,b)=>b.range-a.range)[0];
@@ -673,7 +747,7 @@ async function homeView(){
  ${go('camera',lightCamera()+'<strong>'+label('camera')+' ↗</strong>',{},'cameratile')}</div>
  ${plotBox(o)}
  <div class="pairlinks">${go('skill','<small>'+date(yesterday,true)+'</small><b>'+t('A previsão de ontem acertou?','Was yesterday’s forecast right?')+lines('next')+'</b>',{day:yesterday})}${go('year','<small>'+t('Arquivo da estação','Station archive')+'</small><b>'+t('O ano em socalcos','A year in terraces')+lines('next')+'</b>')}</div>
- <div class="bridge-links">${anchor('climate',t('Como está a correr o ano?','How is this year shaping up?'))}${anchor('records',t('Recordes da estação','Station records'))}${anchor('reports',t('Último boletim','Latest report'))}</div>
+ <div class="bridge-links">${anchor('climate',t('Como está a correr o mês?','How is this month shaping up?'))}${anchor('records',t('Recordes da estação','Station records'))}${anchor('reports',t('Último boletim','Latest report'))}</div>
  <div id="v-extra">${details(t('Mais medições','More measurements'),table([t('Indicador','Measure'),t('Valor','Value')],tech.filter(r=>valid(d[r[0]])).map(([k,a,b,u])=>[t(a,b),val(d[k],u)])))}</div>`;
  return [body,()=>{
  chart(o);adjustCamera();bindDays(list);
@@ -1064,7 +1138,7 @@ const cSeasons=()=>[['winter',t('Inverno','Winter')],['spring',t('Primavera','Sp
 const cSeason=k=>cSeasons().find(v=>v[0]===k)?.[1]||'';
 const cYears=arr=>[...new Set(arr.map(x=>String(x.year)))].sort().reverse();
 const cObserved=()=>t('Observado','Observed');
-const cLocal=()=>t('Média local','Local mean');
+const cLocal=()=>t('Média da estação','Station mean');
 const cData=name=>get('/climate/climate_'+name+'.json',900000);
 const cNormal='1991–2020';
 const cDuration=n=>valid(n)?f(n,0)+(n===1?t(' dia',' day'):t(' dias',' days')):'—';
@@ -1107,33 +1181,85 @@ const cMetricSet=()=>[
  ...['25','30','35','40'].map(k=>['tmax_'+(k==='35'?'gt':'ge')+'_'+k,TMAX()+(k==='35'?' > ':' ≥ ')+k+' °C']),
  ['heatwave_days',t('Dias em onda de calor','Heatwave days')],['coldwave_days',t('Dias em onda de frio','Cold spell days')],['sunshine_hours',t('Insolação','Sunshine'),'h'],['et_mm',t('Evapotranspiração','Evapotranspiration'),'mm'],['heating_degree_days',t('Graus-dia de aquecimento','Heating degree days'),'°C·d'],['cooling_degree_days',t('Graus-dia de arrefecimento','Cooling degree days'),'°C·d']
 ].map(([k,n,u])=>[k,n,u||t('dias','days')]);
+/* Os dois períodos usam apenas observações. As estimativas continuam circunscritas aos boletins. */
+function cWater(r,support){
+ const obs={...r.observed},missing=Array.isArray(r.missing_days)?r.missing_days:[],n=+r.days_available||0;
+ const fromGauge=[...new Set(missing)].filter(d=>isISO(d)&&d>=r.start&&d<=r.end).map(d=>num(support?.rain?.[d])).filter(v=>v!==null&&v>=0&&v<1000);
+ const count=valid(obs.precip_mm)?n:0;
+ if(fromGauge.length&&count===n&&n+fromGauge.length<=r.days_expected){
+   for(const [k,v] of Object.entries(bRainMetrics(fromGauge)))if(!n||valid(obs[k]))obs[k]=+(Number(obs[k]||0)+v).toFixed(2);
+   return {obs,n:count+fromGauge.length};
+ }
+ return {obs,n:count};
+}
+function cEarlier(b,z,key){
+ const s=b.summary||{};
+ if(!z.calendar_period_complete){
+   const current=s.current_month;
+   if(z.end!==current?.end||z.start!==current?.start||!z.start.endsWith('-01'))return null;
+   return num(s.current_month_station_reference_prior_years?.observed_average?.[key]);
+ }
+ const samples=b.months.filter(r=>r.month===z.month&&r.year<z.year&&cEligible(r,key)&&r.complete&&r.calendar_period_complete);
+ return samples.length?+avg(samples.map(r=>+r.observed[key])).toFixed(2):null;
+}
+function cMonthlyPoint(b,z,key){
+ const end=b.summary?.source_last_closed_day,open=!z.calendar_period_complete&&z.end===end,water=cWater(z,b.support);
+ const rain=key==='precip_mm',partial=!z.calendar_period_complete;
+ const ok=rain?(open||z.calendar_period_complete)&&z.start.endsWith('-01')&&water.n===z.days_expected:open?z.complete||z.coverage_pct>=95:cEligible(z,key);
+ const matched=b.summary?.matched_thermal?.month,canMatch=!rain&&matched?.end===z.end&&matched?.n===z.days_available&&z.comparison_eligible;
+ return {x:z.month,iso:z.start,actual:ok?num(water.obs[key]):null,normal:num(z.normal_1991_2020_same_period?.[key]),local:canMatch?num(matched.means[key]):cEarlier(b,z,key),partial,end:z.end,incomplete:rain?water.n!==z.days_expected:!z.complete,matched:canMatch};
+}
+function cDifferences(z,u,visible,whole=false){
+ const show=k=>!visible||visible.includes(k);
+ const data=show('actual')&&valid(z.actual)&&(!z.incomplete||z.matched);
+ const lines=[z.partial?t('Até ','Through ')+date(z.end):'',z.incomplete?t('Série parcial','Partial series'):'',
+  !show('normal')?'':whole&&z.partial&&valid(z.normal)?t('Normal do mês inteiro','Full-month normal'):
+    data&&valid(z.normal)?diff(z.actual-z.normal,u)+t(' vs. normal',' vs normal'):'',
+  data&&show('local')&&valid(z.local)?diff(z.actual-z.local,u)+t(' vs. média da estação',' vs station mean'):''].filter(Boolean);
+ return lines.length?`<div class="inside paired">${lines.map(v=>`<span>${v}</span>`).join('')}</div>`:'';
+}
 function cOverview(top,base){
- const {months,annual,years,summary:s,station:st}=base;
+ const {months,annual,summary:s}=base;
  const r=s?.current_year||annual.at(-1),m=s?.current_month||months.at(-1);
  if(!r||!m)return [top+empty()+cFoot()];
- const end=s?.source_last_closed_day||r.end;
- const baseline=r.normal_1991_2020_same_period||{},actual=r.observed||{},local=s?.current_year_station_reference_prior_years;
- const short=local?.observed_reference||{};
- const highlight=(name,note,foot,k,p)=>go(k,`<div class="over">${name} ↗</div><strong>${note}</strong><small>${foot}</small>`,p,'clue');
- const partial=+r.missing_day_count>0||r.start!==r.year+'-01-01';
- const context=`<div class="phead"><h2>${t('O ano até agora','Year to date')}</h2><span class="fine">${cSpan(r.start,end)} · ${cDuration(r.days_available)}${partial?t(' · Série parcial',' · Partial series'):''}</span></div>
- <div class="clues">${highlight(t('Média do ano','Year mean'),val(actual.tmean_c,'°C'),diff(r.anomaly?.tmean_c,'°C')+t(' face a ',' vs ')+cNormal,'climate',{section:'temp',year:r.year})}
- ${highlight(t('Chuva acumulada','Total rainfall'),val(actual.precip_mm,'mm'),partial?t('Acumulado parcial','Incomplete total'):val(r.anomaly?.precip_pct_normal,'%',0)+t(' da normal',' of normal'),'climate',{section:'rain',year:r.year,measure:'sum'})}
- ${highlight(t('Dias com geada','Frost days'),f(actual.frost_days,0),t('Mínima inferior a 0 °C','Daily low below 0 °C'),'climate',{section:'indices',metric:'frost_days'})}
- ${highlight(t('Noites tropicais','Tropical nights'),f(actual.tropical_nights,0),t('Mínima de pelo menos 20 °C','Daily low at least 20 °C'),'climate',{section:'indices',metric:'tropical_nights'})}</div>`;
- const ref=details(t('Ano em comparação','Year in context'),table([t('Indicador','Measure'),cObserved(),cNormal,cLocal()],cMetricSet().slice(0,16).filter(([,n],i)=>i!==9).map(([k,n,u])=>[n,val(actual[k],u,u===t('dias','days')?0:1),val(baseline[k],u),val(short[k],u)]))+`<p class="fine">${t('A média local usa os mesmos dias dos anos anteriores.','The local mean uses matching days in earlier years.')} ${(local?.sample_years||[]).map(Number).join(' · ')}</p>`);
- const monthRef=s?.current_month_station_reference_prior_years?.observed_average;
- const monthFacts=cInfo(month(m.month)+' · '+cSpan(m.start,m.end),`<div class="stats">${card(TEMP(),val(m.observed?.tmean_c,'°C'),diff(m.anomaly?.tmean_c,'°C')+t(' face à normal',' vs normal'))}${card(RAIN(),val(m.observed?.precip_mm,'mm'),t('Normal do mês inteiro ','Full month normal ')+val(m.normal_1991_2020_same_period?.precip_mm,'mm'))}${card(t('Chuva local até à data','Local rainfall to date'),val(monthRef?.precip_mm,'mm'),t('Média de anos anteriores','Mean of previous years'))}${card(t('Dias com chuva','Rain days'),f(m.observed?.rain_days,0),'≥ 1 mm')}</div>${anchor('climate',t('Percorrer os dias','Explore days'),{section:'temp',year:m.year,month:m.month,scale:'day'})}`);
- const rain=params.field==='rain',key=rain?'precip_mm':'tmean_c';
- const rows=months.filter(z=>z.year===r.year).map(z=>{
-  const partial=!z.calendar_period_complete&&z.end===end,ok=partial?z.complete||(!rain&&z.coverage_pct>=95):cEligible(z,key);
-  return {x:z.month,iso:z.start,actual:ok?num(z.observed?.[key]):null,normal:num(z.normal_1991_2020_same_period?.[key]),local:num(st?.months?.[z.month]?.station?.[key]),partial};
+ const year=params.summary==='year',p=year?r:m,other=year?m:r;
+ const start=year?p.year+'-01-01':p.year+'-'+String(p.month).padStart(2,'0')+'-01';
+ const scope=p.start===start,ref=year?s?.current_year_station_reference_prior_years:s?.current_month_station_reference_prior_years;
+ const match=s?.matched_thermal?.[year?'year':'month'],matched=match&&match.end===p.end&&match.n===p.days_available&&p.comparison_eligible;
+ const local={...((year?ref?.calendar_days_expected===ref?.calendar_days_with_reference&&ref?.observed_reference:ref?.observed_average)||{}),...(matched?match.means:{})};
+ const years=(year?ref?.sample_years:ref?.years_used)||[];
+ const baseline=p.normal_1991_2020_same_period||{},water=cWater(p,base.support),actual=water.obs;
+ const complete=k=>scope&&(bWater(k)?water.n===p.days_expected:p.complete&&p.days_available===p.days_expected);
+ const offset=(k,ref,u)=>(complete(k)||matched&&scope&&bThermal(k))&&valid(actual[k])&&valid(ref[k])?diff(+actual[k]-ref[k],u):'';
+ const cmp=(k,u)=>offset(k,local,u)?offset(k,local,u)+t(' vs. média da estação',' vs station mean'):!complete(k)?bDays(bWater(k)?water.n:p.days_available,p.days_expected)+t(' · parcial',' · partial'):t('Sem média local','No station mean');
+ const normT=offset('tmean_c',baseline,'°C');
+ const totalRain=actual.precip_mm,full=!year&&!p.calendar_period_complete;
+ const amount=baseline.precip_mm>0&&valid(totalRain)?val(100*totalRain/baseline.precip_mm,'%',0):'';
+ const labelMonth=bCap(month(m.month)),cap=year?String(p.year):labelMonth;
+ const summ=seg('summary',[['month',labelMonth],['year',t('Ano ','Year ')+r.year]],year?'year':'month',t('Resumo climático','Climate summary'));
+ const otherObs=cWater(other,base.support);
+ const otherText=`<button class="other-period" data-choose="summary" value="${year?'month':'year'}"><b>${year?labelMonth:other.year}</b> ${val(otherObs.obs.tmean_c,'°C')} · ${val(otherObs.obs.precip_mm,'mm')}${other.complete?'':t(' · parcial',' · partial')} ${lines('next')}</button>`;
+ const highlight=(name,note,foot,alt,query)=>go('climate',`<div class="over">${name} ↗</div><strong>${note}</strong><small>${foot}</small><small>${alt}</small>`,query,'clue');
+ const when=year?{year:p.year}:{year:p.year,month:p.month,scale:'day'};
+ const hot=m.month>=5&&m.month<=9;
+ const context=`<div class="climate-period"><div class="tools">${summ}<span class="fine">${cSpan(p.start,p.end)}</span></div>${otherText}</div>
+ <div class="clues c-focus">${highlight(t('Temperatura média','Mean temperature'),val(actual.tmean_c,'°C'),normT?normT+t(' vs. normal ',' vs normal ')+'<span class=keep>'+cNormal+'</span>':t('Normal ','Normal ')+val(baseline.tmean_c,'°C'),cmp('tmean_c','°C'),{section:'temp',...when})}
+ ${highlight(t('Chuva acumulada','Total rainfall'),val(totalRain,'mm'),amount&&complete('precip_mm')?amount+(full?t(' da normal do mês inteiro',' of full-month normal'):t(' da normal',' of normal')):t('Normal ','Normal ')+val(baseline.precip_mm,'mm'),cmp('precip_mm','mm'),{section:'rain',...when,measure:year?'sum':'rain'})}
+ ${highlight(t('Dias com chuva','Rain days'),f(actual.rain_days,0),t('Pelo menos 1 mm','At least 1 mm'),cDuration(actual.rain_gt_10)+t(' acima de 10 mm',' above 10 mm'),{section:'indices',metric:'rain_days',...(!year?{yearMode:'month',month:p.month}:{})})}
+ ${highlight(hot?t('Noites tropicais','Tropical nights'):t('Dias com geada','Frost days'),f(actual[hot?'tropical_nights':'frost_days'],0),hot?t('Mínima ≥ 20 °C','Low ≥ 20 °C'):t('Mínima < 0 °C','Low < 0 °C'),hot?cDuration(actual.frost_days)+t(' de geada',' with frost'):t('Noites tropicais · ','Tropical nights · ')+f(actual.tropical_nights,0),{section:'indices',metric:hot?'tropical_nights':'frost_days',...(!year?{yearMode:'month',month:p.month}:{})})}</div>
+ ${!complete('tmean_c')||!complete('precip_mm')?`<p class="fine series-note">${t('Cobertura parcial','Partial coverage')} · ${TEMP()} ${bDays(p.days_available,p.days_expected)} · ${RAIN()} ${bDays(water.n,p.days_expected)}</p>`:''}`;
+ const rowsCompare=cMetricSet().filter(([k])=>k!=='tmin_le_0'&&valid(actual[k])).map(([k,n,u])=>{
+   const fullOnly=full&&k==='precip_mm';
+   return [n,val(actual[k],u,u===t('dias','days')?0:1),val(baseline[k],u)+(fullOnly&&valid(baseline[k])?' *':''),fullOnly?'—':offset(k,baseline,u)||'—',val(local[k],u),offset(k,local,u)||'—'];
  });
+ const compare=details(cap+t(' em comparação',' in context'),table([t('Indicador','Measure'),cObserved(),cNormal,'Δ '+t('normal','normal'),cLocal(),'Δ '+t('estação','station')],rowsCompare)+`<p class="fine">${years.length?t('Estação de Ranhados · mesmos dias de ','Ranhados station · matching days in ')+years.map(Number).join(', '):t('Sem histórico comparável da estação.','No comparable station history.')}. ${full?t('* Referência do mês inteiro.','* Full-month reference.'):''} ${matched?t('Desvios de temperatura calculados apenas nas datas medidas.','Temperature differences use observed dates only.'):''}</p>`,'c-table');
+ const rain=params.field==='rain',key=rain?'precip_mm':'tmean_c';
+ const rows=months.filter(z=>z.year===r.year).map(z=>cMonthlyPoint(base,z,key));
  const u=rain?'mm':'°C';
- const o={rows,series:[serie('actual',cObserved(),u,slate[0],rain?'bar':'line'),serie('normal',cNormal,u,slate[1],'dash'),serie('local',cLocal(),u,'#aa6747')],title:(rain?t('Chuva mensal','Monthly rain'):t('Temperatura média','Mean temperature'))+' · '+r.year,step:1,axis:z=>month(z.x,true),stamp:z=>month(z.x)+' '+r.year,
- tools:seg('field',[['temp',TEMP()],['rain',RAIN()]],rain?'rain':'temp',t('Variável','Variable')),source:rain?t('Normal do mês inteiro · média local de meses válidos','Full-month normal · local mean of valid months'):t('Média local de meses válidos','Local mean of valid months'),
- extra:z=>`<div class="inside">${z.partial?t('Até ','Through ')+date(end):valid(z.actual)&&valid(z.normal)?diff(z.actual-z.normal,u)+t(' face à normal',' vs normal'):t('Cobertura insuficiente','Insufficient coverage')}</div>${anchor('climate',t('Ver o mês','View month'),{section:rain?'rain':'temp',scale:'day',month:z.x,year:r.year})}`};
- return cPlot(top+context,o,ref+monthFacts+cFoot());
+ const o={rows,series:[serie('actual',cObserved(),u,slate[0],rain?'bar':'line'),serie('normal',cNormal,u,slate[1],'dash'),serie('local',cLocal(),u,'#aa6747')].filter(s=>s.k!=='local'||rows.some(z=>valid(z.local))),title:(rain?t('Chuva mensal','Monthly rain'):t('Temperatura média','Mean temperature'))+' · '+r.year,step:1,axis:z=>month(z.x,true),stamp:z=>month(z.x)+' '+r.year,
+ tools:seg('field',[['temp',TEMP()],['rain',RAIN()]],rain?'rain':'temp',t('Variável','Variable')),source:(rain?t('Normal do mês inteiro · ','Full-month normal · '):'')+t('Estação · mesmos dias em anos anteriores','Station · matching days in earlier years'),
+ extra:(z,i,visible)=>cDifferences(z,u,visible,rain)+anchor('climate',t('Ver o mês','View month'),{section:rain?'rain':'temp',scale:'day',month:z.x,year:r.year})};
+ return cPlot(top+context+compare,o,cFoot());
 }
 async function cTemperature(top,b,rain){
  const {months,years,station}=b;
@@ -1152,31 +1278,38 @@ async function cTemperature(top,b,rain){
    const p=y+'-'+mo.padStart(2,'0'),own=days.filter(d=>d.date.startsWith(p+'-'));
    const ref=yr.find(d=>+d.month===+mo),normalMonth=num(ref?.normal_1991_2020_same_period?.precip_mm);
    const length=cMonthDays(y,mo);
+   const dailyTotals=new Map();
    let total=0,broken=false;
    for(let i=1;i<=length;i++){
      const d=p+'-'+String(i).padStart(2,'0'),hit=own.find(r=>r.date===d);
      if(d>last.end)break;
      const prior=days.filter(r=>r.date.slice(0,4)<y&&r.date.slice(4)===d.slice(4)&&valid(r[col]));
-     const obs=num(hit?.[col]);
+     const gauge=num(b.support?.rain?.[d]);
+     const obs=rain&&!valid(hit?.[col])&&ref?.missing_days?.includes(d)&&gauge>=0&&gauge<1000?gauge:num(hit?.[col]);
+     const priorSums=[];
+     if(sum)for(const h of prior){
+       const yr=h.date.slice(0,4),cur=dailyTotals.get(yr)||[0,0];
+       if(cur[0]===i-1){const next=cur[1]+Number(h[col]);dailyTotals.set(yr,[i,next]);priorSums.push(next)}
+     }
      if(obs==null)broken=true;else total+=obs;
-     rows.push({x:i,iso:d,date:d,actual:sum?(broken?null:total):obs,normal:rain?sum&&valid(normalMonth)?i*normalMonth/length:null:num(hit?.['normal_'+col]),local:sum?null:avg(prior.map(r=>+r[col]))});
+     rows.push({x:i,iso:d,date:d,actual:sum?(broken?null:total):obs,normal:rain?sum&&valid(normalMonth)?i*normalMonth/length:null:num(hit?.['normal_'+col]),local:sum?avg(priorSums):avg(prior.map(r=>+r[col]))});
    }
    note=rain?sum?t('Normal mensal repartida pelos dias · aproximação','Monthly normal spread evenly over days · estimate'):t('Média do mesmo dia em anos anteriores','Same-day average in earlier years'):t('Normal mensal e média do mesmo dia em anos anteriores','Monthly normal and same-day average in earlier years');
  }else{
    let total=0,base=0,missing=false,refMissing=false;
    for(const r of yr){
-     const partial=!r.calendar_period_complete&&r.end===b.summary?.source_last_closed_day;
-     const ok=cEligible(r,key)||partial&&r.complete;
-     const v=num(r.observed?.[key]),normal=num(sum?r.normal_1991_2020_until_date?.precip_mm??r.normal_1991_2020_same_period?.precip_mm:r.normal_1991_2020_same_period?.[key]);
+     const point=cMonthlyPoint(b,r,key),ok=valid(point.actual);
+     const v=point.actual,normal=num(sum?r.normal_1991_2020_until_date?.precip_mm??r.normal_1991_2020_same_period?.precip_mm:r.normal_1991_2020_same_period?.[key]);
      if(!ok||v==null||r.month!==rows.length+1)missing=true;
      if(ok&&v!=null)total+=v;
      if(normal==null||r.month!==rows.length+1)refMissing=true;else base+=normal;
-     rows.push({x:r.month,iso:r.start,actual:sum?(missing?null:total):ok?v:null,normal:sum?refMissing?null:base:normal,local:sum?null:num(station?.months?.[r.month]?.station?.[key]),partial,end:r.end});
+     rows.push({...point,actual:sum?(missing?null:total):v,normal:sum?refMissing?null:base:normal,local:sum?null:point.local});
    }
    note=sum?t('Desde janeiro · total interrompido se faltar um dia','Since January · totals stop at the first missing day'):rain?t('A normal representa o mês completo','The normal covers the full month'):t('Médias mensais','Monthly means');
+   if(!sum)note+=t(' · Estação nos anos anteriores',' · Station in previous years');
  }
  series=[serie('actual',cObserved(),u,slate[0],rain&&!sum?'bar':'line'),serie('normal',cNormal,u,slate[1],'dash'),serie('local',cLocal(),u,'#a85b3f')].filter(s=>s.k==='actual'||rows.some(r=>valid(r[s.k])));
- const o={rows,series,step:1,axis:r=>byDay?r.x:month(r.x,true),stamp:r=>byDay?date(r.iso,true):month(r.x)+' '+y,title:unitTitle+' · '+(byDay?month(mo)+' ':'')+y,source:note,extra:r=>`<div class="inside">${r.partial?t('Até ','Through ')+date(r.end):valid(r.actual)&&valid(r.normal)?diff(r.actual-r.normal,u)+t(' face à normal',' vs normal'):''}</div>${byDay?valid(r.actual)?cDay(r.date,rain?'rain_mm':metric==='tmin'?'tmin':'tmax',t('Ver dia','Open day')):'':anchor('climate',t('Ver dias','View days'),{section:rain?'rain':'temp',scale:'day',year:y,month:r.x,measure:metric})}`};
+ const o={rows,series,step:1,axis:r=>byDay?r.x:month(r.x,true),stamp:r=>byDay?date(r.iso,true):month(r.x)+' '+y,title:unitTitle+' · '+(byDay?month(mo)+' ':'')+y,source:note,extra:(r,i,visible)=>`${cDifferences(r,u,visible,rain&&!sum&&!byDay)}${byDay?valid(r.actual)?cDay(r.date,rain?'rain_mm':metric==='tmin'?'tmin':'tmax',t('Ver dia','Open day')):'':anchor('climate',t('Ver dias','View days'),{section:rain?'rain':'temp',scale:'day',year:y,month:r.x,measure:metric})}`};
  const peaks=rows.filter(r=>valid(r.actual)).sort((a,b)=>b.actual-a.actual);
  const extreme=(v,l)=>v?`<button data-probe="${rows.indexOf(v)}">${card(l,val(v.actual,u),o.stamp(v))}</button>`:'';
  const below=!sum&&peaks.length?`<div class="stats panel">${extreme(peaks[0],t('Maior valor','Highest'))}${extreme(peaks.at(-1),t('Menor valor','Lowest'))}${card(t('Cobertura','Coverage'),peaks.length+' / '+rows.length,byDay?t('dias','days'):t('meses','months'))}</div>`:'';
@@ -1291,8 +1424,11 @@ async function climateView(){
  if(sec==='hydro')return cHydro(top);
  if(sec==='waves')return cWave(top);
  const [m,a,summary,station]=await Promise.all(['monthly','annual','climate-summary','station-climatology'].map(k=>get(api(k),300000)));
- const months=m?.months||[],annual=a?.years||[],years=cYears(months);
- const b={months,annual,years,summary,station};
+ const addition=m?.overview||{},latest=addition.current_month;
+ const items=m?.months||[],annual=a?.years||[];
+ const add=latest&&latest.end>=String(summary?.source_last_closed_day||'');
+ const months=add?[...items.filter(z=>z.year!==latest.year||z.month!==latest.month),latest]:items,years=cYears(months);
+ const b={months,annual,years,summary:{...summary,...(add||!latest?addition:{})},station,support:m?.report_support};
  if(sec==='wind')return cWind(top,b);
  if(!months.length&&!annual.length)return [top+empty()+cFoot()];
  if(sec==='summary')return cOverview(top,b);
@@ -1535,7 +1671,7 @@ function bDocument(b){
  });
  const kids=pages.map(s=>{const data=put(stream(s));return put(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 ${fontIds[0]} 0 R /F2 ${fontIds[1]} 0 R >> >> /Contents ${data} 0 R >>`)+' 0 R'});
  objs[2]='<< /Type /Pages /Count '+pages.length+' /Kids ['+kids.join(' ')+'] >>';
- const info=put('<< /Title <'+hex((demo?'Demo - ':'')+edition+' - '+b.title)+'> /Author (Meteo Beira Douro) /Creator (Meteo Beira Douro 4.2.1) >>');
+ const info=put('<< /Title <'+hex((demo?'Demo - ':'')+edition+' - '+b.title)+'> /Author (Meteo Beira Douro) /Creator (Meteo Beira Douro 4.3.0) >>');
  let pdf='%PDF-1.4\n%MBD\n',entries=['0000000000 65535 f '];
  for(let i=1;i<objs.length;i++){entries.push(String(pdf.length).padStart(10,'0')+' 00000 n ');pdf+=i+' 0 obj\n'+objs[i]+'\nendobj\n'}
  const start=pdf.length;pdf+='xref\n0 '+entries.length+'\n'+entries.join('\n')+'\ntrailer\n<< /Size '+objs.length+' /Root 1 0 R /Info '+info+' 0 R >>\nstartxref\n'+start+'\n%%EOF\n';
@@ -1759,7 +1895,7 @@ async function contactView(){
   const data=Object.fromEntries(new FormData(form)),btn=$('button',form),msg=$('[role=status]',form);
   if(data.message.trim().length<10){msg.textContent=t('Escreve pelo menos 10 caracteres.','Please enter at least 10 characters.');return}
   btn.disabled=true;msg.textContent=t('A enviar…','Sending…');
-  try{const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...data,page:origin,version:'4.2.1',started_at:started})});if(!r.ok)throw Error();form.reset();msg.textContent=t('Mensagem enviada.','Message sent.')}
+  try{const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...data,page:origin,version:'4.3.0',started_at:started})});if(!r.ok)throw Error();form.reset();msg.textContent=t('Mensagem enviada.','Message sent.')}
   catch{msg.textContent=t('Não foi possível enviar. Tenta novamente mais tarde.','Message not sent. Please try again later.')}finally{btn.disabled=false}
  });
  }];
@@ -1776,7 +1912,7 @@ async function serviceView(){
  case 'data':{
    const items=[['current',label('now')],['forecast',label('forecast')],['warnings',t('Avisos','Warnings')],['history24h','24 h'],['daily',t('Dias','Days')],['monthly',t('Meses','Months')],['annual',t('Anos','Years')],['wind',t('Vento','Wind')],['records',label('records')],['events',label('events')],['local-model-verification',t('Previsões guardadas','Saved forecasts')],['forecast-skill',t('Modelos anteriores','Past model runs')],['local-model',modelName('local')],['quality',t('Qualidade','Quality')]];
    return [top+`<section class="panel padded"><div class="phead"><h2>API v1</h2>${anchor('explore',t('Exportar em CSV','Export CSV'))}</div>${table([t('Série','Series'),t('Dados','Data')],items.map(([id,l])=>[l,demo?esc(api(id)):`<a class="quiet" href="${api(id)}" download>${id}.json ↓</a>`]))}</section>`];}
- default:return [top+`<section class="panel padded prose"><h2>${t('Preferências e estatísticas','Preferences and analytics')}</h2><p>${t('A língua escolhida fica guardada neste navegador. O site pode usar Cloudflare Web Analytics para estatísticas agregadas de acesso e desempenho.','Your language preference is saved in this browser. The site may use Cloudflare Web Analytics for aggregated traffic and performance statistics.')}</p><h2>${t('Câmara e radar','Webcam and radar')}</h2><p>${t('Quando a contagem da câmara está ativa, cada pedido pode registar a hora, o país, o tipo de dispositivo, a origem e o tipo de atualização. O radar carrega mapas externos de RainViewer e OpenStreetMap.','When camera statistics are enabled, each request may log time, country, device category, referrer and refresh type. The radar loads external maps from RainViewer and OpenStreetMap.')}</p><h2>${label('contact')}</h2><p>${t('A mensagem inclui os campos preenchidos, a página de origem, a versão e a hora. O email para resposta é opcional.','Messages include the fields you enter, referring page, version and time. Providing a reply email is optional.')}</p>${anchor('contact',label('contact'))}</section>`];
+ default:return [top+`<section class="panel padded prose"><h2>${t('Preferências e estatísticas','Preferences and analytics')}</h2><p>${t('O idioma e a aparência ficam guardados neste navegador. Se escolheres Sistema, o tema acompanha o dispositivo. O rodapé pode mostrar totais diários de visitas da Cloudflare Web Analytics.','This browser stores your language and appearance settings. System follows your device. The footer may show daily visit totals from Cloudflare Web Analytics.')}</p><h2>${t('Câmara e radar','Webcam and radar')}</h2><p>${t('Quando a contagem da câmara está ativa, cada pedido pode registar a hora, o país, o tipo de dispositivo, a origem e o tipo de atualização. O radar carrega mapas externos de RainViewer e OpenStreetMap.','When camera statistics are enabled, each request may log time, country, device category, referrer and refresh type. The radar loads external maps from RainViewer and OpenStreetMap.')}</p><h2>${label('contact')}</h2><p>${t('A mensagem inclui os campos preenchidos, a página de origem, a versão e a hora. O email para resposta é opcional.','Messages include the fields you enter, referring page, version and time. Providing a reply email is optional.')}</p>${anchor('contact',label('contact'))}</section>`];
  }
 }
 
@@ -1800,24 +1936,67 @@ const groupedNav=()=>[
 function contextMenu(scope,items,current,text,html){
  return `<nav class="c-nav scoped" aria-label="${text}">${html}</nav><label class="picker scope-switch"><span>${text}</span><select data-context="${scope}">${option(items,current)}</select></label>`;
 }
+/* Preferência local. A escolha Sistema continua a reagir sem recarregar a página. */
+const systemTheme=window.matchMedia?.('(prefers-color-scheme: dark)');
+const themeOptions=()=>[['system',t('Sistema','System'),'M3 4H21V16H3ZM12 16V20M8 20H16'],['light',t('Claro','Light'),'M17 12a5 5 0 1 1-10 0a5 5 0 1 1 10 0M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6 6M18 18L19 19M5 19L6 18M18 6L19 5'],['dark',t('Escuro','Dark'),'M20.5 14A9 9 0 0 1 10 3.5A9 9 0 1 0 20.5 14Z']];
+const themeValue=v=>choice(v,['system','light','dark']);
+let scheme=themeValue(kv.read('theme')),repaint=null;
+const night=()=>scheme==='dark'||(scheme==='system'&&!!systemTheme?.matches);
+const themeIcon=path=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
+function themeButton(){
+ const [,name,icon]=themeOptions().find(([k])=>k===scheme);
+ const text=t('Aparência','Appearance')+' · '+name;
+ return `<span title="${text}">${themeIcon(icon)}<span class="v-sr">${text}</span></span>`;
+}
+function appearance(){
+ return `<details id="v-theme"><summary>${themeButton()}</summary><div role="group" aria-label="${t('Aparência','Appearance')}"><b class="over">${t('Aparência','Appearance')}</b>${themeOptions().map(([k,name,path])=>`<button data-theme-choice="${k}" aria-pressed="${k===scheme}">${themeIcon(path)}${name}${themeIcon('M5 12l5 5L20 7')}</button>`).join('')}</div></details>`;
+}
+function setAppearance(update=true){
+ const dark=night();
+ document.documentElement.dataset.theme=dark?'dark':'light';
+ $('meta[name="theme-color"]')?.setAttribute('content',dark?'#0c202a':'#67713C');
+ if(!update)return;
+ try{const radar=$('iframe.radar')?.contentDocument?.documentElement;if(radar)radar.dataset.theme=dark?'dark':'light'}catch{}
+ const s=$('#v-theme summary');if(s)s.innerHTML=themeButton();
+ for(const b of $$('[data-theme-choice]'))b.setAttribute('aria-pressed',String(b.dataset.themeChoice===scheme));
+ repaint?.();
+}
+function dismissTheme(focus=false){
+ const menu=$('#v-theme');if(!menu?.open)return;
+ menu.open=false;if(focus)$('summary',menu)?.focus({preventScroll:true});
+}
+const inkMap={'#05445b':'#70d6ed','#728044':'#c3d987','#bf6441':'#ffa375','#775283':'#e0adf6','#2b819a':'#7da9ff','#aa6747':'#ffb285','#a85b3f':'#ffb285','#b45432':'#ff9475','#657634':'#bbda7e','#73518b':'#d9b2ff','#168789':'#74e3be','#7d7061':'#edcd96','#306fa2':'#82bfff','#a54d35':'#ffa384','#033f56':'#71d4e5','#67713c':'#b8d07d','#a64e37':'#ff987a'};
+const plotColor=c=>night()?(inkMap[String(c).toLowerCase()]||c):c;
+function visitorCounter(data){
+ const panel=$('#v-visits');if(!panel)return;
+ const days=data?.days,age=+now()-Date.parse(data?.generated_utc),stamp=today();
+ if(!Array.isArray(days)||days.length!==7||!Number.isFinite(age)||age < -300000||age>3*3600000||
+    days.some((d,i)=>d?.date!==shift(stamp,i-6)||!Number.isSafeInteger(d?.visits)||d.visits<0)){
+    panel.hidden=true;panel.innerHTML='';return;
+ }
+ const n=v=>v.toLocaleString(locale()),max=Math.max(1,...days.map(d=>d.visits)),total=days.reduce((a,b)=>a+b.visits,0);
+ const legend=demo?t('Exemplo simulado','Simulated example'):'Cloudflare Web Analytics';
+ panel.hidden=false;
+ panel.innerHTML=`<summary><span class="vis-bars" aria-hidden="true">${days.map(d=>`<i style="height:${d.visits?Math.max(3,Math.round(30*d.visits/max)):1}px"></i>`).join('')}</span><span>${t('Visitas','Visits')}<b>${n(days[6].visits)} ${t('hoje','today')}</b><em>${n(total)} ${t('em 7 dias','in 7 days')}</em></span></summary>
+ <div class="vis-list">${days.map(d=>`<span>${date(d.date)} <b>${n(d.visits)}</b></span>`).join('')}<small>${legend} · ${hhmm(data.generated_utc)}</small></div>`;
+}
 function chrome(){
  const extra=(meta.extra||[]).filter(r=>Array.isArray(r)&&/^\/[\w-]+\/$/.test(r[1])&&!Object.values(routes).some(x=>'/'+x+'/'===r[1])).map(r=>`<a href="${esc(r[1])}">${esc(r[0])}</a>`).join('');
  const primary=firstNav.map(k=>go(k)).join('');
  const mobile=[['now','agora'],['forecast','previsao'],['explore','climatologia'],['climate','boletim']].map(([k,ic])=>go(k,icon(ic)+'<span>'+label(k)+'</span>')).join('');
- const logo=`<img class="brand" src="${asset('marca/marca-horizontal.svg')}" alt="Meteo Beira Douro — Estação Meteorológica de Ranhados">${demo?`<small class="demolabel">${t('Demo · Dados simulados','Demo · Simulated data')} · 17/12/26</small>`:''}`;
+ const logo=`<img class="brand light-logo" src="${asset('marca/marca-horizontal.svg')}" alt="Meteo Beira Douro — Estação Meteorológica de Ranhados"><img class="brand dark-logo" alt="Meteo Beira Douro — Estação Meteorológica de Ranhados" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1NzkiIGhlaWdodD0iMTE2IiB2aWV3Qm94PSIwIDAgNTc5IDExNiI+PHRpdGxlPk1ldGVvIEJlaXJhIERvdXJvIOKAlCBFc3Rhw6fDo28gTWV0ZW9yb2zDs2dpY2EgZGUgUmFuaGFkb3M8L3RpdGxlPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIgMikgc2NhbGUoMSkiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMCkgc2NhbGUoMS4xMikiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwLjQ1IDApIHNjYWxlKDAuNzkxMTQpIj48cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGZpbGw9IiNDQ0JDQTUiIGQ9Ik00Ny40NSAxOS41QzQ1LjcgMTguMSA0Ni44IDEzLjYgNTAgMTJRNTQuODUgMTUuOSA1Mi41NSAxOS41QzU0IDIxLjMgNTUuMzUgMzIgNTQuNCAzNC4yTDU0LjQgMzYuMlE1MCAzOC4zIDQ1LjYgMzYuMkw0NS42IDM0LjJDNDQuNjUgMzIgNDYgMjEuMyA0Ny40NSAxOS41Wk00Mi43NSAyNS45QzQyLjc1IDI2LjUzNzMgNDIuNTAxNiAyNy4xMTY2IDQyLjA5NjMgMjcuNTQ2M1E0My4zMzI2IDMxLjgxODggNDMuOCAzNi4xUTM5Ljk0IDM1IDM2LjkgMzYuMVEzNi45IDMyLjYwMjIgMzguNTk4IDI3LjU0MDNDMzguMTk2MSAyNy4xMTEyIDM3Ljk1IDI2LjUzNDMgMzcuOTUgMjUuOUMzNy45NSAyNC41NzQ1IDM5LjAyNDUgMjMuNSA0MC4zNSAyMy41QzQxLjY3NTUgMjMuNSA0Mi43NSAyNC41NzQ1IDQyLjc1IDI1LjlaTTU3LjI1IDI1LjlDNTcuMjUgMjYuNTM3MyA1Ny40OTg0IDI3LjExNjYgNTcuOTAzNyAyNy41NDYzUTU2LjY2NzQgMzEuODE4OCA1Ni4yIDM2LjFRNjAuMDYgMzUgNjMuMSAzNi4xUTYzLjEgMzIuNjAyMiA2MS40MDIgMjcuNTQwM0M2MS44MDM5IDI3LjExMTIgNjIuMDUgMjYuNTM0MyA2Mi4wNSAyNS45QzYyLjA1IDI0LjU3NDUgNjAuOTc1NSAyMy41IDU5LjY1IDIzLjVDNTguMzI0NSAyMy41IDU3LjI1IDI0LjU3NDUgNTcuMjUgMjUuOVpNMzQuMzU1OCAzMy43MTkyQzM0LjgyOCAzMy4zMzc5IDM1LjEzIDMyLjc1NDIgMzUuMTMgMzIuMUMzNS4xMyAzMC45NTEyIDM0LjE5ODggMzAuMDIgMzMuMDUgMzAuMDJDMzEuOTAxMiAzMC4wMiAzMC45NyAzMC45NTEyIDMwLjk3IDMyLjFDMzAuOTcgMzIuNzQ5OCAzMS4yNjggMzMuMzMgMzEuNzM0NyAzMy43MTE0TDI5LjkyIDQyLjY1UTI5LjYgNDQuOSAzMS4xIDQ1LjZRMzAuODkxIDQ4LjU3ODEgMzIuMjc5IDUwLjA5NThRMzMuNTQ3NSA1MS40ODI5IDM2LjE1IDUxLjY1UTM2Ljk3IDU1LjI1IDQxLjI1IDU1LjM1TDQxLjI1IDUzLjg0UTM5IDUyLjcgMzguNSA0OC43N0MzNC41IDQ3LjY3IDM0LjE1IDQzLjE1IDM1LjIyIDM4Ljk1TDM0LjM1NTggMzMuNzE5MlpNNjUuNjQ0MiAzMy43MTkyQzY1LjE3MiAzMy4zMzc5IDY0Ljg3IDMyLjc1NDIgNjQuODcgMzIuMUM2NC44NyAzMC45NTEyIDY1LjgwMTIgMzAuMDIgNjYuOTUgMzAuMDJDNjguMDk4OCAzMC4wMiA2OS4wMyAzMC45NTEyIDY5LjAzIDMyLjFDNjkuMDMgMzIuNzQ5OCA2OC43MzIgMzMuMzMgNjguMjY1MyAzMy43MTE0TDcwLjA4IDQyLjY1UTcwLjQgNDQuOSA2OC45IDQ1LjZRNjkuMTA5IDQ4LjU3ODEgNjcuNzIxIDUwLjA5NThRNjYuNDUyNSA1MS40ODI5IDYzLjg1IDUxLjY1UTYzLjAzIDU1LjI1IDU4Ljc1IDU1LjM1TDU4Ljc1IDUzLjg0UTYxIDUyLjcgNjEuNSA0OC43N0M2NS41IDQ3LjY3IDY1Ljg1IDQzLjE1IDY0Ljc4IDM4Ljk1TDY1LjY0NDIgMzMuNzE5MlpNNDIuNSA1Mi42Mkw0Mi41IDg3UTM5LjM1IDg3IDM5LjM1IDkwLjM2TDM5LjM1IDkzLjdRMzYgOTMuNyAzNiA5Ni4zNUwzNiA5OS4zUTUxIDk5LjMgNjQgOTdMNjQgOTYuMzVRNjQgOTMuNyA2MC42NSA5My43TDYwLjY1IDkwLjM2QzYwLjY1IDg4LjE2IDU5Ljk1IDg3IDU3LjUgODdMNTcuNSA1Mi42MlE1OS41MiA1MS44IDYwLjEgNDcuNDZRNjQuMyA0Ni41IDYzLjUgNDBRNjMuNDMxMiAzOC45Mjk3IDYyLjg3OTMgMzguMjU0NFE2MS4wMjI4IDM1Ljk4MzIgNTMuNyAzOC4xOFE1MCAzOS40MyA0Ni4zIDM4LjE4UTM4Ljk3NzIgMzUuOTgzMiAzNy4xMjA3IDM4LjI1NDRRMzYuNTY4OCAzOC45Mjk3IDM2LjUgNDBRMzUuNyA0Ni41IDM5LjkgNDcuNDZRNDAuNDggNTEuOCA0Mi41IDUyLjYyWiIvPjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgZmlsbD0iI0UyRjBGMiIgZD0iTTUxLjY3IDEuNjdDNTEuNjcgMi4yNTI0IDUxLjM3MTkgMi43NjUxIDUwLjkyIDMuMDY0TDUwLjkyIDEyLjhMNDkuMDggMTIuOEw0OS4wOCA4LjkzOTdMMzEgMTEuMThMMzguMyA4LjE5TDI5LjUgNy4wNUwzOC4yIDYuNjZMMzAuOSAzLjA1TDQ5LjA4IDQuNjMwOUw0OS4wOCAzLjA2NEM0OC42MjgxIDIuNzY1MSA0OC4zMyAyLjI1MjQgNDguMzMgMS42N0M0OC4zMyAwLjc0NzcgNDkuMDc3NyAwIDUwIDBDNTAuOTIyMyAwIDUxLjY3IDAuNzQ3NyA1MS42NyAxLjY3WiIvPjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgZmlsbD0iI0I3Q0E3RSIgZD0iTTIzLjIgMTA3LjUgTDI2LjYgMTAxLjUgQzY2LjMgMTAxLjUgNzcuMyA5My45IDczLjY1IDg5IEM3OS4zIDkwLjE1IDgyLjQgOTIuNCA4Mi40IDk2LjQ4IEM4Mi40IDEwNC44IDU5LjY1IDEwNy41IDIzLjIgMTA3LjUgWiBNMTEuNSAxMTYuOSBMMTQuOSAxMTAuNiBDNjEgMTEwLjYgODYuOCAxMDcuMSA4NS42NSA5Ni43IFE5Mi4zIDk5LjcgOTIuMyAxMDQuOSBDOTIuMyAxMTQuMDUgNjQgMTE2LjkgMTEuNSAxMTYuOSBaIE0wIDEyNi40IEwzLjQ1IDEyMC4wNCBDNjYgMTIwLjA0IDk1LjQ4IDExNy4wNSA5NS40OCAxMDUuNyBRMTAwIDEwOC4yNiAxMDAgMTE0LjA3IEMxMDAgMTI0LjU1IDgxLjE1IDEyNi40IDAgMTI2LjQgWiIvPjwvZz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTI5LjQgMTkuNzQ5NSkgc2NhbGUoMSkiPjxnIGZpbGw9IiNFMkYwRjIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMzgpIHNjYWxlKDAuMDUyIC0wLjA1MikiPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKC03NSAwKSIgZD0iTTc1IDBWNzAwSDE3M0w0MjAgMjExTDY2OCA3MDBINzY3VjBINjgzVjU1MEw0NTIgOThIMzg5TDE1OSA1NDhWMFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3MzcgMCkiIGQ9Ik0yOTEgLTEyUTIyMCAtMTIgMTY1LjUgMjEuMFExMTEgNTQgODAuMCAxMTMuNVE0OSAxNzMgNDkgMjUyUTQ5IDMzMiA3OS41IDM5MS4wUTExMCA0NTAgMTY1LjUgNDgzLjBRMjIxIDUxNiAyOTMgNTE2UTM2NyA1MTYgNDE4LjUgNDgzLjBRNDcwIDQ1MCA0OTcuNSAzOTYuNVE1MjUgMzQzIDUyNSAyNzlRNTI1IDI2OSA1MjUuMCAyNTguMFE1MjUgMjQ3IDUyNCAyMzNIMTEyVjI5OEg0NDNRNDQwIDM2NyAzOTcuNSA0MDYuMFEzNTUgNDQ1IDI5MSA0NDVRMjQ4IDQ0NSAyMTEuNSA0MjUuNVExNzUgNDA2IDE1My4wIDM2OC41UTEzMSAzMzEgMTMxIDI3NVYyNDdRMTMxIDE4NSAxNTMuNSAxNDMuMFExNzYgMTAxIDIxMi41IDgwLjBRMjQ5IDU5IDI5MSA1OVEzNDQgNTkgMzc4LjUgODIuNVE0MTMgMTA2IDQyOCAxNDZINTExUTQ5OSAxMDEgNDY5LjAgNjUuMFE0MzkgMjkgMzk0LjUgOC41UTM1MCAtMTIgMjkxIC0xMloiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjYzIDApIiBkPSJNMjY4IDBRMjIzIDAgMTkwLjAgMTQuMFExNTcgMjggMTM5LjUgNjEuNVExMjIgOTUgMTIyIDE1MlY0MzNIMzRWNTA0SDEyMkwxMzMgNjI2SDIwNlY1MDRIMzUyVjQzM0gyMDZWMTUyUTIwNiAxMDUgMjI1LjAgODguNVEyNDQgNzIgMjkyIDcySDM0NlYwWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE2MTIgMCkiIGQ9Ik0yOTEgLTEyUTIyMCAtMTIgMTY1LjUgMjEuMFExMTEgNTQgODAuMCAxMTMuNVE0OSAxNzMgNDkgMjUyUTQ5IDMzMiA3OS41IDM5MS4wUTExMCA0NTAgMTY1LjUgNDgzLjBRMjIxIDUxNiAyOTMgNTE2UTM2NyA1MTYgNDE4LjUgNDgzLjBRNDcwIDQ1MCA0OTcuNSAzOTYuNVE1MjUgMzQzIDUyNSAyNzlRNTI1IDI2OSA1MjUuMCAyNTguMFE1MjUgMjQ3IDUyNCAyMzNIMTEyVjI5OEg0NDNRNDQwIDM2NyAzOTcuNSA0MDYuMFEzNTUgNDQ1IDI5MSA0NDVRMjQ4IDQ0NSAyMTEuNSA0MjUuNVExNzUgNDA2IDE1My4wIDM2OC41UTEzMSAzMzEgMTMxIDI3NVYyNDdRMTMxIDE4NSAxNTMuNSAxNDMuMFExNzYgMTAxIDIxMi41IDgwLjBRMjQ5IDU5IDI5MSA1OVEzNDQgNTkgMzc4LjUgODIuNVE0MTMgMTA2IDQyOCAxNDZINTExUTQ5OSAxMDEgNDY5LjAgNjUuMFE0MzkgMjkgMzk0LjUgOC41UTM1MCAtMTIgMjkxIC0xMloiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMTUwIDApIiBkPSJNMjk1IC0xMlEyMjUgLTEyIDE2OS4wIDIwLjVRMTEzIDUzIDgxLjAgMTEyLjVRNDkgMTcyIDQ5IDI1MVE0OSAzMzIgODEuNSAzOTEuNVExMTQgNDUxIDE3MC41IDQ4My41UTIyNyA1MTYgMjk3IDUxNlEzNjkgNTE2IDQyNC41IDQ4My41UTQ4MCA0NTEgNTEyLjUgMzkxLjVRNTQ1IDMzMiA1NDUgMjUyUTU0NSAxNzIgNTEyLjAgMTEyLjVRNDc5IDUzIDQyMy4wIDIwLjVRMzY3IC0xMiAyOTUgLTEyWk0yOTYgNjBRMzM5IDYwIDM3Ni4wIDgxLjVRNDEzIDEwMyA0MzYuMCAxNDYuMFE0NTkgMTg5IDQ1OSAyNTJRNDU5IDMxNiA0MzYuNSAzNTguNVE0MTQgNDAxIDM3Ny41IDQyMi41UTM0MSA0NDQgMjk3IDQ0NFEyNTUgNDQ0IDIxNy41IDQyMi41UTE4MCA0MDEgMTU3LjUgMzU4LjVRMTM1IDMxNiAxMzUgMjUyUTEzNSAxODkgMTU3LjUgMTQ2LjBRMTgwIDEwMyAyMTYuNSA4MS41UTI1MyA2MCAyOTYgNjBaIi8+PC9nPjxnIGZpbGw9IiNFMkYwRjIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE2OS4xNCAzOCkgc2NhbGUoMC4wNTIgLTAuMDUyKSI+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTY5IDApIiBkPSJNNjkgMFY3MDBIMzU2UTQyOSA3MDAgNDc5LjAgNjc3LjBRNTI5IDY1NCA1NTQuNSA2MTMuNVE1ODAgNTczIDU4MCA1MjBRNTgwIDQ2NyA1NTcuMCA0MzEuMFE1MzQgMzk1IDQ5Ni41IDM3NS41UTQ1OSAzNTYgNDE0IDM1M0w0MzAgMzY0UTQ3OCAzNjIgNTE1LjUgMzM4LjVRNTUzIDMxNSA1NzQuNSAyNzYuMFE1OTYgMjM3IDU5NiAxOTFRNTk2IDEzNSA1NjkuMCA5Mi4wUTU0MiA0OSA0OTEuMCAyNC41UTQ0MCAwIDM2NiAwWk0yMDQgMTEwSDM0NFEzOTkgMTEwIDQyOS4wIDEzNS4wUTQ1OSAxNjAgNDU5IDIwN1E0NTkgMjU0IDQyOC4wIDI4MC41UTM5NyAzMDcgMzQyIDMwN0gyMDRaTTIwNCA0MDhIMzM0UTM4NyA0MDggNDE0LjUgNDMyLjBRNDQyIDQ1NiA0NDIgNTAwUTQ0MiA1NDMgNDE0LjUgNTY3LjVRMzg3IDU5MiAzMzMgNTkySDIwNFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MzcgMCkiIGQ9Ik0zMDggLTEyUTIzMiAtMTIgMTczLjUgMjAuNVExMTUgNTMgODIuNSAxMTEuNVE1MCAxNzAgNTAgMjQ3UTUwIDMyNiA4Mi41IDM4Ni41UTExNSA0NDcgMTczLjAgNDgxLjVRMjMxIDUxNiAzMDggNTE2UTM4MyA1MTYgNDM5LjAgNDgzLjBRNDk1IDQ1MCA1MjYuMCAzOTQuMFE1NTcgMzM4IDU1NyAyNjdRNTU3IDI1NyA1NTcuMCAyNDQuNVE1NTcgMjMyIDU1NSAyMTlIMTQ2VjMwMUg0MjFRNDE4IDM1MCAzODYuNSAzNzguMFEzNTUgNDA2IDMwOCA0MDZRMjc0IDQwNiAyNDUuMCAzOTAuNVEyMTYgMzc1IDE5OS41IDM0My4wUTE4MyAzMTEgMTgzIDI2MlYyMzNRMTgzIDE5MiAxOTguNSAxNjEuNVEyMTQgMTMxIDI0Mi4wIDExNC41UTI3MCA5OCAzMDcgOThRMzQ0IDk4IDM2OC41IDExNC4wUTM5MyAxMzAgNDA1IDE1NUg1NDNRNTI5IDEwOCA0OTYuMCA3MC4wUTQ2MyAzMiA0MTUuMCAxMC4wUTM2NyAtMTIgMzA4IC0xMloiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTExIDApIiBkPSJNNjkgMFY1MDRIMjA0VjBaTTEzNyA1NzNRMTAxIDU3MyA3Ny41IDU5NC41UTU0IDYxNiA1NCA2NDlRNTQgNjgyIDc3LjUgNzAzLjVRMTAxIDcyNSAxMzcgNzI1UTE3NCA3MjUgMTk3LjUgNzAzLjVRMjIxIDY4MiAyMjEgNjQ5UTIyMSA2MTYgMTk3LjUgNTk0LjVRMTc0IDU3MyAxMzcgNTczWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEzNTkgMCkiIGQ9Ik02NiAwVjUwNEgxODZMMTk5IDQxMVEyMTcgNDQ0IDI0NC41IDQ2Ny4wUTI3MiA0OTAgMzA3LjUgNTAzLjBRMzQzIDUxNiAzODYgNTE2VjM3M0gzNDBRMzEwIDM3MyAyODQuNSAzNjYuMFEyNTkgMzU5IDI0MC4wIDM0My41UTIyMSAzMjggMjExLjAgMzAxLjBRMjAxIDI3NCAyMDEgMjMzVjBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTczNiAwKSIgZD0iTTIzNiAtMTJRMTczIC0xMiAxMzIuMCA4LjVROTEgMjkgNzEuNSA2My41UTUyIDk4IDUyIDE0MFE1MiAxODYgNzUuNSAyMjEuMFE5OSAyNTYgMTQ2LjUgMjc2LjBRMTk0IDI5NiAyNjYgMjk2SDM5MVEzOTEgMzMzIDM4MS4wIDM1Ny41UTM3MSAzODIgMzUwLjAgMzk0LjBRMzI5IDQwNiAyOTQgNDA2UTI1NiA0MDYgMjI5LjUgMzg5LjVRMjAzIDM3MyAxOTcgMzM5SDY2UTcxIDM5MyAxMDEuNSA0MzIuNVExMzIgNDcyIDE4Mi41IDQ5NC4wUTIzMyA1MTYgMjk1IDUxNlEzNjYgNTE2IDQxOC4wIDQ5Mi4wUTQ3MCA0NjggNDk4LjAgNDIzLjBRNTI2IDM3OCA1MjYgMzEyVjBINDEyTDM5NyA3N1EzODYgNTcgMzcxLjAgNDEuMFEzNTYgMjUgMzM2LjAgMTMuMFEzMTYgMSAyOTEuMCAtNS41UTI2NiAtMTIgMjM2IC0xMlpNMjY4IDkyUTI5NCA5MiAzMTQuNSAxMDEuNVEzMzUgMTExIDM1MC4wIDEyNy41UTM2NSAxNDQgMzczLjUgMTY1LjVRMzgyIDE4NyAzODUgMjEyVjIxM0gyODJRMjUxIDIxMyAyMzEuNSAyMDUuNVEyMTIgMTk4IDIwMy4wIDE4NC4wUTE5NCAxNzAgMTk0IDE1MlExOTQgMTMyIDIwMy4wIDExOS4wUTIxMiAxMDYgMjI5LjAgOTkuMFEyNDYgOTIgMjY4IDkyWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1MzYgMCkiIGQ9Ik02OSAwVjcwMEgzMDNRNDI1IDcwMCA1MDQuNSA2NTYuNVE1ODQgNjEzIDYyMi41IDUzNC41UTY2MSA0NTYgNjYxIDM1MFE2NjEgMjQ0IDYyMi41IDE2NS41UTU4NCA4NyA1MDUuMCA0My41UTQyNiAwIDMwMyAwWk0yMDQgMTE2SDI5NlEzODIgMTE2IDQzMS41IDE0NC4wUTQ4MSAxNzIgNTAyLjAgMjI0LjVRNTIzIDI3NyA1MjMgMzUwUTUyMyA0MjQgNTAyLjAgNDc2LjVRNDgxIDUyOSA0MzEuNSA1NTcuMFEzODIgNTg1IDI5NiA1ODVIMjA0WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMyMTEgMCkiIGQ9Ik0zMDQgLTEyUTIzMiAtMTIgMTc0LjUgMjEuNVExMTcgNTUgODMuNSAxMTQuNVE1MCAxNzQgNTAgMjUxUTUwIDMzMCA4My41IDM4OS41UTExNyA0NDkgMTc1LjAgNDgyLjVRMjMzIDUxNiAzMDUgNTE2UTM3OCA1MTYgNDM1LjUgNDgyLjVRNDkzIDQ0OSA1MjYuNSAzODkuNVE1NjAgMzMwIDU2MCAyNTJRNTYwIDE3NCA1MjYuNSAxMTQuNVE0OTMgNTUgNDM1LjAgMjEuNVEzNzcgLTEyIDMwNCAtMTJaTTMwNCAxMDVRMzM4IDEwNSAzNjQuNSAxMjEuMFEzOTEgMTM3IDQwNi41IDE3MC4wUTQyMiAyMDMgNDIyIDI1MlE0MjIgMzAxIDQwNi41IDMzMy41UTM5MSAzNjYgMzY0LjUgMzgyLjVRMzM4IDM5OSAzMDUgMzk5UTI3MyAzOTkgMjQ2LjAgMzgyLjVRMjE5IDM2NiAyMDMuNSAzMzMuNVExODggMzAxIDE4OCAyNTJRMTg4IDIwMyAyMDMuNSAxNzAuMFEyMTkgMTM3IDI0NS41IDEyMS4wUTI3MiAxMDUgMzA0IDEwNVoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNzkyIDApIiBkPSJNMjU0IC0xMlExOTMgLTEyIDE0OS41IDEzLjVRMTA2IDM5IDgzLjAgODguNVE2MCAxMzggNjAgMjExVjUwNEgxOTVWMjI1UTE5NSAxNjQgMjIwLjUgMTMzLjBRMjQ2IDEwMiAyOTkgMTAyUTMzMyAxMDIgMzU5LjAgMTE3LjVRMzg1IDEzMyA0MDAuNSAxNjIuNVE0MTYgMTkyIDQxNiAyMzVWNTA0SDU1MFYwSDQzMkw0MjEgODJRMzk5IDM5IDM1Ni4wIDEzLjVRMzEzIC0xMiAyNTQgLTEyWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQzODIgMCkiIGQ9Ik02NiAwVjUwNEgxODZMMTk5IDQxMVEyMTcgNDQ0IDI0NC41IDQ2Ny4wUTI3MiA0OTAgMzA3LjUgNTAzLjBRMzQzIDUxNiAzODYgNTE2VjM3M0gzNDBRMzEwIDM3MyAyODQuNSAzNjYuMFEyNTkgMzU5IDI0MC4wIDM0My41UTIyMSAzMjggMjExLjAgMzAxLjBRMjAxIDI3NCAyMDEgMjMzVjBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDc1MiAwKSIgZD0iTTMwNCAtMTJRMjMyIC0xMiAxNzQuNSAyMS41UTExNyA1NSA4My41IDExNC41UTUwIDE3NCA1MCAyNTFRNTAgMzMwIDgzLjUgMzg5LjVRMTE3IDQ0OSAxNzUuMCA0ODIuNVEyMzMgNTE2IDMwNSA1MTZRMzc4IDUxNiA0MzUuNSA0ODIuNVE0OTMgNDQ5IDUyNi41IDM4OS41UTU2MCAzMzAgNTYwIDI1MlE1NjAgMTc0IDUyNi41IDExNC41UTQ5MyA1NSA0MzUuMCAyMS41UTM3NyAtMTIgMzA0IC0xMlpNMzA0IDEwNVEzMzggMTA1IDM2NC41IDEyMS4wUTM5MSAxMzcgNDA2LjUgMTcwLjBRNDIyIDIwMyA0MjIgMjUyUTQyMiAzMDEgNDA2LjUgMzMzLjVRMzkxIDM2NiAzNjQuNSAzODIuNVEzMzggMzk5IDMwNSAzOTlRMjczIDM5OSAyNDYuMCAzODIuNVEyMTkgMzY2IDIwMy41IDMzMy41UTE4OCAzMDEgMTg4IDI1MlExODggMjAzIDIwMy41IDE3MC4wUTIxOSAxMzcgMjQ1LjUgMTIxLjBRMjcyIDEwNSAzMDQgMTA1WiIvPjwvZz48ZyBmaWxsPSIjRTJGMEYyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjM1IDY5LjEwNSkgc2NhbGUoMC4wMjQ2IC0wLjAyNDYpIj48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNzUgMCkiIGQ9Ik03NSAwVjcwMEg1MDhWNjMxSDE1OVYzODdINDc4VjMxOUgxNTlWNjlINTA4VjBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDk5IDApIiBkPSJNMjYwIC0xMlExOTcgLTEyIDE1MC41IDkuMFExMDQgMzAgNzYuNSA2Ny41UTQ5IDEwNSA0MyAxNTZIMTI5UTEzNCAxMzAgMTUwLjAgMTA4LjBRMTY2IDg2IDE5My41IDcyLjVRMjIxIDU5IDI2MSA1OVEyOTYgNTkgMzE5LjAgNjkuNVEzNDIgODAgMzUzLjUgOTguMFEzNjUgMTE2IDM2NSAxMzdRMzY1IDE2OCAzNTAuNSAxODQuMFEzMzYgMjAwIDMwOC4wIDIwOS41UTI4MCAyMTkgMjQwIDIyNlEyMDcgMjMyIDE3NS4wIDI0Mi4wUTE0MyAyNTIgMTE4LjAgMjY4LjVROTMgMjg1IDc4LjUgMzA5LjBRNjQgMzMzIDY0IDM2OFE2NCA0MTEgODYuMCA0NDQuNVExMDggNDc4IDE0OS41IDQ5Ny4wUTE5MSA1MTYgMjQ2IDUxNlEzMjcgNTE2IDM3Ny4wIDQ3Ny4wUTQyNyA0MzggNDM2IDM2NEgzNTNRMzQ4IDQwMiAzMjAuNSA0MjMuNVEyOTMgNDQ1IDI0NSA0NDVRMTk4IDQ0NSAxNzMuNSA0MjYuMFExNDkgNDA3IDE0OSAzNzZRMTQ5IDM1NiAxNjIuNSAzNDAuNVExNzYgMzI1IDIwMi41IDMxNC4wUTIyOSAzMDMgMjY4IDI5NlEzMTggMjg3IDM1OS4wIDI3Mi4wUTQwMCAyNTcgNDI1LjUgMjI3LjVRNDUxIDE5OCA0NTEgMTQ0UTQ1MSA5NyA0MjcuNSA2Mi4wUTQwNCAyNyAzNjEuMCA3LjVRMzE4IC0xMiAyNjAgLTEyWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk4OCAwKSIgZD0iTTI2OCAwUTIyMyAwIDE5MC4wIDE0LjBRMTU3IDI4IDEzOS41IDYxLjVRMTIyIDk1IDEyMiAxNTJWNDMzSDM0VjUwNEgxMjJMMTMzIDYyNkgyMDZWNTA0SDM1MlY0MzNIMjA2VjE1MlEyMDYgMTA1IDIyNS4wIDg4LjVRMjQ0IDcyIDI5MiA3MkgzNDZWMFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMzg5IDApIiBkPSJNMjM0IC0xMlExNzMgLTEyIDEzMi4wIDkuNVE5MSAzMSA3MS4wIDY2LjVRNTEgMTAyIDUxIDE0NFE1MSAxOTUgNzcuNSAyMzAuNVExMDQgMjY2IDE1Mi41IDI4NC41UTIwMSAzMDMgMjY3IDMwM0g0MDBRNDAwIDM1MCAzODUuNSAzODEuNVEzNzEgNDEzIDM0My41IDQyOS4wUTMxNiA0NDUgMjc1IDQ0NVEyMjcgNDQ1IDE5Mi4wIDQyMS4wUTE1NyAzOTcgMTQ5IDM1MEg2M1E2OSA0MDQgOTkuNSA0NDAuNVExMzAgNDc3IDE3Ny4wIDQ5Ni41UTIyNCA1MTYgMjc1IDUxNlEzNDUgNTE2IDM5MS41IDQ5MC41UTQzOCA0NjUgNDYxLjAgNDE5LjVRNDg0IDM3NCA0ODQgMzEyVjBINDA5TDQwNCA4OVEzOTQgNjggMzc4LjUgNDkuNVEzNjMgMzEgMzQyLjAgMTcuNVEzMjEgNCAyOTQuNSAtNC4wUTI2OCAtMTIgMjM0IC0xMlpNMjQ3IDU5UTI4MiA1OSAzMTAuNSA3My41UTMzOSA4OCAzNTkuMCAxMTMuNVEzNzkgMTM5IDM4OS41IDE3MC4wUTQwMCAyMDEgNDAwIDIzNVYyMzhIMjc0UTIyNSAyMzggMTk1LjAgMjI2LjVRMTY1IDIxNSAxNTIuMCAxOTQuNVExMzkgMTc0IDEzOSAxNDhRMTM5IDEyMSAxNTEuNSAxMDEuMFExNjQgODEgMTg4LjUgNzAuMFEyMTMgNTkgMjQ3IDU5WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE5NDIgMCkiIGQ9Ik0yOTcgLTEyUTIyNiAtMTIgMTY5LjUgMjEuMFExMTMgNTQgODEuMCAxMTMuNVE0OSAxNzMgNDkgMjUxUTQ5IDMzMSA4MS4wIDM5MC4wUTExMyA0NDkgMTY5LjUgNDgyLjVRMjI2IDUxNiAyOTcgNTE2UTM4NyA1MTYgNDQ3LjAgNDY5LjVRNTA3IDQyMyA1MjMgMzQ1SDQzN1E0MjcgMzkyIDM4OC4wIDQxOC4wUTM0OSA0NDQgMjk2IDQ0NFEyNTMgNDQ0IDIxNi4wIDQyMi41UTE3OSA0MDEgMTU3LjAgMzU4LjBRMTM1IDMxNSAxMzUgMjUyUTEzNSAyMDUgMTQ4LjAgMTY4LjVRMTYxIDEzMiAxODMuMCAxMDguMFEyMDUgODQgMjM0LjUgNzEuNVEyNjQgNTkgMjk2IDU5UTMzMiA1OSAzNjEuMCA3MC41UTM5MCA4MiA0MTAuMCAxMDUuMFE0MzAgMTI4IDQzNyAxNTlINTIzUTUwNyA4MyA0NDYuNSAzNS41UTM4NiAtMTIgMjk3IC0xMlpNMjE5IC0yNjBWLTIwN0gzMTFRMzQ2IC0yMDcgMzYyLjUgLTE5NS4wUTM3OSAtMTgzIDM3OSAtMTU5UTM3OSAtMTM3IDM2Mi41IC0xMjUuNVEzNDYgLTExNCAzMTEgLTExNEgyNjJWNkgzMThWLTY0UTM1NiAtNjMgMzg1LjAgLTczLjVRNDE0IC04NCA0MzAuNSAtMTA2LjBRNDQ3IC0xMjggNDQ3IC0xNjBRNDQ3IC0xOTEgNDMxLjUgLTIxMy41UTQxNiAtMjM2IDM4OC41IC0yNDguMFEzNjEgLTI2MCAzMjYgLTI2MFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTIzIDApIiBkPSJNMjM0IC0xMlExNzMgLTEyIDEzMi4wIDkuNVE5MSAzMSA3MS4wIDY2LjVRNTEgMTAyIDUxIDE0NFE1MSAxOTUgNzcuNSAyMzAuNVExMDQgMjY2IDE1Mi41IDI4NC41UTIwMSAzMDMgMjY3IDMwM0g0MDBRNDAwIDM1MCAzODUuNSAzODEuNVEzNzEgNDEzIDM0My41IDQyOS4wUTMxNiA0NDUgMjc1IDQ0NVEyMjcgNDQ1IDE5Mi4wIDQyMS4wUTE1NyAzOTcgMTQ5IDM1MEg2M1E2OSA0MDQgOTkuNSA0NDAuNVExMzAgNDc3IDE3Ny4wIDQ5Ni41UTIyNCA1MTYgMjc1IDUxNlEzNDUgNTE2IDM5MS41IDQ5MC41UTQzOCA0NjUgNDYxLjAgNDE5LjVRNDg0IDM3NCA0ODQgMzEyVjBINDA5TDQwNCA4OVEzOTQgNjggMzc4LjUgNDkuNVEzNjMgMzEgMzQyLjAgMTcuNVEzMjEgNCAyOTQuNSAtNC4wUTI2OCAtMTIgMjM0IC0xMlpNMjQ3IDU5UTI4MiA1OSAzMTAuNSA3My41UTMzOSA4OCAzNTkuMCAxMTMuNVEzNzkgMTM5IDM4OS41IDE3MC4wUTQwMCAyMDEgNDAwIDIzNVYyMzhIMjc0UTIyNSAyMzggMTk1LjAgMjI2LjVRMTY1IDIxNSAxNTIuMCAxOTQuNVExMzkgMTc0IDEzOSAxNDhRMTM5IDEyMSAxNTEuNSAxMDEuMFExNjQgODEgMTg4LjUgNzAuMFEyMTMgNTkgMjQ3IDU5Wk0zMjQgNTcwUTI5NyA1NzAgMjc5LjAgNTgyLjBRMjYxIDU5NCAyNDUuNSA2MDUuNVEyMzAgNjE3IDIwOSA2MTdRMTkzIDYxNyAxODEuNSA2MDYuMFExNzAgNTk1IDE2NyA1NzJIMTE4UTEyNSA2MjIgMTUwLjUgNjQ3LjVRMTc2IDY3MyAyMTMgNjczUTI0MCA2NzMgMjU3LjUgNjYxLjVRMjc1IDY1MCAyOTEuMCA2MzguMFEzMDcgNjI2IDMyOCA2MjZRMzQ1IDYyNiAzNTYuNSA2MzcuNVEzNjggNjQ5IDM3MSA2NzFINDIwUTQxNCA2MjIgMzg4LjAgNTk2LjBRMzYyIDU3MCAzMjQgNTcwWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMwNzYgMCkiIGQ9Ik0yOTUgLTEyUTIyNSAtMTIgMTY5LjAgMjAuNVExMTMgNTMgODEuMCAxMTIuNVE0OSAxNzIgNDkgMjUxUTQ5IDMzMiA4MS41IDM5MS41UTExNCA0NTEgMTcwLjUgNDgzLjVRMjI3IDUxNiAyOTcgNTE2UTM2OSA1MTYgNDI0LjUgNDgzLjVRNDgwIDQ1MSA1MTIuNSAzOTEuNVE1NDUgMzMyIDU0NSAyNTJRNTQ1IDE3MiA1MTIuMCAxMTIuNVE0NzkgNTMgNDIzLjAgMjAuNVEzNjcgLTEyIDI5NSAtMTJaTTI5NiA2MFEzMzkgNjAgMzc2LjAgODEuNVE0MTMgMTAzIDQzNi4wIDE0Ni4wUTQ1OSAxODkgNDU5IDI1MlE0NTkgMzE2IDQzNi41IDM1OC41UTQxNCA0MDEgMzc3LjUgNDIyLjVRMzQxIDQ0NCAyOTcgNDQ0UTI1NSA0NDQgMjE3LjUgNDIyLjVRMTgwIDQwMSAxNTcuNSAzNTguNVExMzUgMzE2IDEzNSAyNTJRMTM1IDE4OSAxNTcuNSAxNDYuMFExODAgMTAzIDIxNi41IDgxLjVRMjUzIDYwIDI5NiA2MFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzOTYzIDApIiBkPSJNNzUgMFY3MDBIMTczTDQyMCAyMTFMNjY4IDcwMEg3NjdWMEg2ODNWNTUwTDQ1MiA5OEgzODlMMTU5IDU0OFYwWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4MTMgMCkiIGQ9Ik0yOTEgLTEyUTIyMCAtMTIgMTY1LjUgMjEuMFExMTEgNTQgODAuMCAxMTMuNVE0OSAxNzMgNDkgMjUyUTQ5IDMzMiA3OS41IDM5MS4wUTExMCA0NTAgMTY1LjUgNDgzLjBRMjIxIDUxNiAyOTMgNTE2UTM2NyA1MTYgNDE4LjUgNDgzLjBRNDcwIDQ1MCA0OTcuNSAzOTYuNVE1MjUgMzQzIDUyNSAyNzlRNTI1IDI2OSA1MjUuMCAyNTguMFE1MjUgMjQ3IDUyNCAyMzNIMTEyVjI5OEg0NDNRNDQwIDM2NyAzOTcuNSA0MDYuMFEzNTUgNDQ1IDI5MSA0NDVRMjQ4IDQ0NSAyMTEuNSA0MjUuNVExNzUgNDA2IDE1My4wIDM2OC41UTEzMSAzMzEgMTMxIDI3NVYyNDdRMTMxIDE4NSAxNTMuNSAxNDMuMFExNzYgMTAxIDIxMi41IDgwLjBRMjQ5IDU5IDI5MSA1OVEzNDQgNTkgMzc4LjUgODIuNVE0MTMgMTA2IDQyOCAxNDZINTExUTQ5OSAxMDEgNDY5LjAgNjUuMFE0MzkgMjkgMzk0LjUgOC41UTM1MCAtMTIgMjkxIC0xMloiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MzczIDApIiBkPSJNMjY4IDBRMjIzIDAgMTkwLjAgMTQuMFExNTcgMjggMTM5LjUgNjEuNVExMjIgOTUgMTIyIDE1MlY0MzNIMzRWNTA0SDEyMkwxMzMgNjI2SDIwNlY1MDRIMzUyVjQzM0gyMDZWMTUyUTIwNiAxMDUgMjI1LjAgODguNVEyNDQgNzIgMjkyIDcySDM0NlYwWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU3NjAgMCkiIGQ9Ik0yOTEgLTEyUTIyMCAtMTIgMTY1LjUgMjEuMFExMTEgNTQgODAuMCAxMTMuNVE0OSAxNzMgNDkgMjUyUTQ5IDMzMiA3OS41IDM5MS4wUTExMCA0NTAgMTY1LjUgNDgzLjBRMjIxIDUxNiAyOTMgNTE2UTM2NyA1MTYgNDE4LjUgNDgzLjBRNDcwIDQ1MCA0OTcuNSAzOTYuNVE1MjUgMzQzIDUyNSAyNzlRNTI1IDI2OSA1MjUuMCAyNTguMFE1MjUgMjQ3IDUyNCAyMzNIMTEyVjI5OEg0NDNRNDQwIDM2NyAzOTcuNSA0MDYuMFEzNTUgNDQ1IDI5MSA0NDVRMjQ4IDQ0NSAyMTEuNSA0MjUuNVExNzUgNDA2IDE1My4wIDM2OC41UTEzMSAzMzEgMTMxIDI3NVYyNDdRMTMxIDE4NSAxNTMuNSAxNDMuMFExNzYgMTAxIDIxMi41IDgwLjBRMjQ5IDU5IDI5MSA1OVEzNDQgNTkgMzc4LjUgODIuNVE0MTMgMTA2IDQyOCAxNDZINTExUTQ5OSAxMDEgNDY5LjAgNjUuMFE0MzkgMjkgMzk0LjUgOC41UTM1MCAtMTIgMjkxIC0xMloiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MzM3IDApIiBkPSJNMjk1IC0xMlEyMjUgLTEyIDE2OS4wIDIwLjVRMTEzIDUzIDgxLjAgMTEyLjVRNDkgMTcyIDQ5IDI1MVE0OSAzMzIgODEuNSAzOTEuNVExMTQgNDUxIDE3MC41IDQ4My41UTIyNyA1MTYgMjk3IDUxNlEzNjkgNTE2IDQyNC41IDQ4My41UTQ4MCA0NTEgNTEyLjUgMzkxLjVRNTQ1IDMzMiA1NDUgMjUyUTU0NSAxNzIgNTEyLjAgMTEyLjVRNDc5IDUzIDQyMy4wIDIwLjVRMzY3IC0xMiAyOTUgLTEyWk0yOTYgNjBRMzM5IDYwIDM3Ni4wIDgxLjVRNDEzIDEwMyA0MzYuMCAxNDYuMFE0NTkgMTg5IDQ1OSAyNTJRNDU5IDMxNiA0MzYuNSAzNTguNVE0MTQgNDAxIDM3Ny41IDQyMi41UTM0MSA0NDQgMjk3IDQ0NFEyNTUgNDQ0IDIxNy41IDQyMi41UTE4MCA0MDEgMTU3LjUgMzU4LjVRMTM1IDMxNiAxMzUgMjUyUTEzNSAxODkgMTU3LjUgMTQ2LjBRMTgwIDEwMyAyMTYuNSA4MS41UTI1MyA2MCAyOTYgNjBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjkzOSAwKSIgZD0iTTcwIDBWNTA0SDE0NkwxNTIgNDA4UTE2OSA0NDIgMTk1LjUgNDY2LjBRMjIyIDQ5MCAyNTkuNSA1MDMuMFEyOTcgNTE2IDM0NSA1MTZWNDI4SDMxNFEyODIgNDI4IDI1My4wIDQxOS41UTIyNCA0MTEgMjAxLjUgMzkyLjBRMTc5IDM3MyAxNjYuNSAzNDAuNVExNTQgMzA4IDE1NCAyNjBWMFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3Mjk5IDApIiBkPSJNMjk1IC0xMlEyMjUgLTEyIDE2OS4wIDIwLjVRMTEzIDUzIDgxLjAgMTEyLjVRNDkgMTcyIDQ5IDI1MVE0OSAzMzIgODEuNSAzOTEuNVExMTQgNDUxIDE3MC41IDQ4My41UTIyNyA1MTYgMjk3IDUxNlEzNjkgNTE2IDQyNC41IDQ4My41UTQ4MCA0NTEgNTEyLjUgMzkxLjVRNTQ1IDMzMiA1NDUgMjUyUTU0NSAxNzIgNTEyLjAgMTEyLjVRNDc5IDUzIDQyMy4wIDIwLjVRMzY3IC0xMiAyOTUgLTEyWk0yOTYgNjBRMzM5IDYwIDM3Ni4wIDgxLjVRNDEzIDEwMyA0MzYuMCAxNDYuMFE0NTkgMTg5IDQ1OSAyNTJRNDU5IDMxNiA0MzYuNSAzNTguNVE0MTQgNDAxIDM3Ny41IDQyMi41UTM0MSA0NDQgMjk3IDQ0NFEyNTUgNDQ0IDIxNy41IDQyMi41UTE4MCA0MDEgMTU3LjUgMzU4LjVRMTM1IDMxNiAxMzUgMjUyUTEzNSAxODkgMTU3LjUgMTQ2LjBRMTgwIDEwMyAyMTYuNSA4MS41UTI1MyA2MCAyOTYgNjBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzkwMSAwKSIgZD0iTTcwIDBWNzIwSDE1NFYwWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgxMzMgMCkiIGQ9Ik0yOTUgLTEyUTIyNSAtMTIgMTY5LjAgMjAuNVExMTMgNTMgODEuMCAxMTIuNVE0OSAxNzIgNDkgMjUxUTQ5IDMzMiA4MS41IDM5MS41UTExNCA0NTEgMTcwLjUgNDgzLjVRMjI3IDUxNiAyOTcgNTE2UTM2OSA1MTYgNDI0LjUgNDgzLjVRNDgwIDQ1MSA1MTIuNSAzOTEuNVE1NDUgMzMyIDU0NSAyNTJRNTQ1IDE3MiA1MTIuMCAxMTIuNVE0NzkgNTMgNDIzLjAgMjAuNVEzNjcgLTEyIDI5NSAtMTJaTTI5NiA2MFEzMzkgNjAgMzc2LjAgODEuNVE0MTMgMTAzIDQzNi4wIDE0Ni4wUTQ1OSAxODkgNDU5IDI1MlE0NTkgMzE2IDQzNi41IDM1OC41UTQxNCA0MDEgMzc3LjUgNDIyLjVRMzQxIDQ0NCAyOTcgNDQ0UTI1NSA0NDQgMjE3LjUgNDIyLjVRMTgwIDQwMSAxNTcuNSAzNTguNVExMzUgMzE2IDEzNSAyNTJRMTM1IDE4OSAxNTcuNSAxNDYuMFExODAgMTAzIDIxNi41IDgxLjVRMjUzIDYwIDI5NiA2MFpNMjAwIDU0NyAxOTEgNjA3IDM5MiA3MzUgNDA0IDY2M1oiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NzE0IDApIiBkPSJNMjY5IC0yMzJRMjAxIC0yMzIgMTQ4LjUgLTIxNC41UTk2IC0xOTcgNjcuMCAtMTYxLjBRMzggLTEyNSAzOCAtNzJRMzggLTQ5IDQ3LjUgLTIzLjBRNTcgMyA4MC41IDI4LjBRMTA0IDUzIDE0NyA3M0wyMDUgMzlRMTUyIDE3IDEzNi4wIC0xMS41UTEyMCAtNDAgMTIwIC02NFExMjAgLTk3IDEzOS4wIC0xMTkuMFExNTggLTE0MSAxOTIuMCAtMTUyLjBRMjI2IC0xNjMgMjY5IC0xNjNRMzEyIC0xNjMgMzQzLjAgLTE1MS4wUTM3NCAtMTM5IDM5MS4wIC0xMTcuMFE0MDggLTk1IDQwOCAtNjVRNDA4IC0zMCAzODIuMCAtNi41UTM1NiAxNyAyODMgMjFRMjI0IDI1IDE4NC4wIDMyLjBRMTQ0IDM5IDExOC4wIDQ4LjVROTIgNTggNzQuNSA3MC4wUTU3IDgyIDQzIDk1VjExOEwxNDAgMjE0TDIxMyAxODhMMTEzIDk4TDEyNiAxMzNRMTM3IDEyNSAxNDcuMCAxMTguMFExNTcgMTExIDE3NC4wIDEwNi4wUTE5MSAxMDEgMjIxLjUgOTcuMFEyNTIgOTMgMzAyIDg5UTM3MSA4NCA0MTIuNSA2NS4wUTQ1NCA0NiA0NzIuNSAxNC4wUTQ5MSAtMTggNDkxIC02MlE0OTEgLTEwNSA0NjcuNSAtMTQzLjVRNDQ0IC0xODIgMzk1LjAgLTIwNy4wUTM0NiAtMjMyIDI2OSAtMjMyWk0yNjggMTU4UTIwNSAxNTggMTYwLjUgMTgyLjBRMTE2IDIwNiA5My4wIDI0Ni41UTcwIDI4NyA3MCAzMzdRNzAgMzg3IDkzLjUgNDI3LjBRMTE3IDQ2NyAxNjEuMCA0OTEuNVEyMDUgNTE2IDI2OCA1MTZRMzMxIDUxNiAzNzUuMCA0OTEuNVE0MTkgNDY3IDQ0Mi4wIDQyNy4wUTQ2NSAzODcgNDY1IDMzN1E0NjUgMjg3IDQ0Mi4wIDI0Ni41UTQxOSAyMDYgMzc1LjAgMTgyLjBRMzMxIDE1OCAyNjggMTU4Wk0yNjggMjI3UTMyMiAyMjcgMzUzLjAgMjU1LjBRMzg0IDI4MyAzODQgMzM3UTM4NCAzOTAgMzUzLjAgNDE4LjBRMzIyIDQ0NiAyNjggNDQ2UTIxNSA0NDYgMTgyLjUgNDE4LjBRMTUwIDM5MCAxNTAgMzM3UTE1MCAyODMgMTgyLjAgMjU1LjBRMjE0IDIyNyAyNjggMjI3Wk0zNTAgNDMzIDMyNSA1MDRINTMxVjQ0MVoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5MjgxIDApIiBkPSJNNzggMFY1MDRIMTYyVjBaTTEyMCA2MTFROTUgNjExIDc4LjUgNjI3LjVRNjIgNjQ0IDYyIDY2OVE2MiA2OTQgNzguNSA3MDkuNVE5NSA3MjUgMTIwIDcyNVExNDQgNzI1IDE2MS4wIDcwOS41UTE3OCA2OTQgMTc4IDY2OVExNzggNjQ0IDE2MS4wIDYyNy41UTE0NCA2MTEgMTIwIDYxMVoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5NTMwIDApIiBkPSJNMjk3IC0xMlEyMjYgLTEyIDE2OS41IDIxLjBRMTEzIDU0IDgxLjAgMTEzLjVRNDkgMTczIDQ5IDI1MVE0OSAzMzEgODEuMCAzOTAuMFExMTMgNDQ5IDE2OS41IDQ4Mi41UTIyNiA1MTYgMjk3IDUxNlEzODcgNTE2IDQ0Ny4wIDQ2OS41UTUwNyA0MjMgNTIzIDM0NUg0MzdRNDI3IDM5MiAzODguMCA0MTguMFEzNDkgNDQ0IDI5NiA0NDRRMjUzIDQ0NCAyMTYuMCA0MjIuNVExNzkgNDAxIDE1Ny4wIDM1OC4wUTEzNSAzMTUgMTM1IDI1MlExMzUgMjA1IDE0OC4wIDE2OC41UTE2MSAxMzIgMTgzLjAgMTA4LjBRMjA1IDg0IDIzNC41IDcxLjVRMjY0IDU5IDI5NiA1OVEzMzIgNTkgMzYxLjAgNzAuNVEzOTAgODIgNDEwLjAgMTA1LjBRNDMwIDEyOCA0MzcgMTU5SDUyM1E1MDcgODMgNDQ2LjUgMzUuNVEzODYgLTEyIDI5NyAtMTJaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAxMTEgMCkiIGQ9Ik0yMzQgLTEyUTE3MyAtMTIgMTMyLjAgOS41UTkxIDMxIDcxLjAgNjYuNVE1MSAxMDIgNTEgMTQ0UTUxIDE5NSA3Ny41IDIzMC41UTEwNCAyNjYgMTUyLjUgMjg0LjVRMjAxIDMwMyAyNjcgMzAzSDQwMFE0MDAgMzUwIDM4NS41IDM4MS41UTM3MSA0MTMgMzQzLjUgNDI5LjBRMzE2IDQ0NSAyNzUgNDQ1UTIyNyA0NDUgMTkyLjAgNDIxLjBRMTU3IDM5NyAxNDkgMzUwSDYzUTY5IDQwNCA5OS41IDQ0MC41UTEzMCA0NzcgMTc3LjAgNDk2LjVRMjI0IDUxNiAyNzUgNTE2UTM0NSA1MTYgMzkxLjUgNDkwLjVRNDM4IDQ2NSA0NjEuMCA0MTkuNVE0ODQgMzc0IDQ4NCAzMTJWMEg0MDlMNDA0IDg5UTM5NCA2OCAzNzguNSA0OS41UTM2MyAzMSAzNDIuMCAxNy41UTMyMSA0IDI5NC41IC00LjBRMjY4IC0xMiAyMzQgLTEyWk0yNDcgNTlRMjgyIDU5IDMxMC41IDczLjVRMzM5IDg4IDM1OS4wIDExMy41UTM3OSAxMzkgMzg5LjUgMTcwLjBRNDAwIDIwMSA0MDAgMjM1VjIzOEgyNzRRMjI1IDIzOCAxOTUuMCAyMjYuNVExNjUgMjE1IDE1Mi4wIDE5NC41UTEzOSAxNzQgMTM5IDE0OFExMzkgMTIxIDE1MS41IDEwMS4wUTE2NCA4MSAxODguNSA3MC4wUTIxMyA1OSAyNDcgNTlaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTA5NDkgMCkiIGQ9Ik0yOTIgLTEyUTIxOSAtMTIgMTY0LjAgMjIuNVExMDkgNTcgNzkuMCAxMTcuMFE0OSAxNzcgNDkgMjUzUTQ5IDMyOSA3OS4wIDM4OC41UTEwOSA0NDggMTY0LjUgNDgyLjBRMjIwIDUxNiAyOTMgNTE2UTM1NSA1MTYgNDAxLjUgNDkxLjBRNDQ4IDQ2NiA0NzMgNDIxVjcyMEg1NTdWMEg0ODFMNDc0IDgzUTQ1OCA1OCA0MzMuMCAzNi41UTQwOCAxNSAzNzMuMCAxLjVRMzM4IC0xMiAyOTIgLTEyWk0zMDIgNjFRMzUyIDYxIDM5MC4wIDg1LjBRNDI4IDEwOSA0NDkuMCAxNTEuNVE0NzAgMTk0IDQ3MCAyNTJRNDcwIDMwOSA0NDkuMCAzNTIuMFE0MjggMzk1IDM5MC4wIDQxOS4wUTM1MiA0NDMgMzAyIDQ0M1EyNTMgNDQzIDIxNS4wIDQxOS4wUTE3NyAzOTUgMTU2LjAgMzUyLjBRMTM1IDMwOSAxMzUgMjUyUTEzNSAxOTQgMTU2LjAgMTUxLjVRMTc3IDEwOSAyMTUuMCA4NS4wUTI1MyA2MSAzMDIgNjFaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE1ODUgMCkiIGQ9Ik0yOTEgLTEyUTIyMCAtMTIgMTY1LjUgMjEuMFExMTEgNTQgODAuMCAxMTMuNVE0OSAxNzMgNDkgMjUyUTQ5IDMzMiA3OS41IDM5MS4wUTExMCA0NTAgMTY1LjUgNDgzLjBRMjIxIDUxNiAyOTMgNTE2UTM2NyA1MTYgNDE4LjUgNDgzLjBRNDcwIDQ1MCA0OTcuNSAzOTYuNVE1MjUgMzQzIDUyNSAyNzlRNTI1IDI2OSA1MjUuMCAyNTguMFE1MjUgMjQ3IDUyNCAyMzNIMTEyVjI5OEg0NDNRNDQwIDM2NyAzOTcuNSA0MDYuMFEzNTUgNDQ1IDI5MSA0NDVRMjQ4IDQ0NSAyMTEuNSA0MjUuNVExNzUgNDA2IDE1My4wIDM2OC41UTEzMSAzMzEgMTMxIDI3NVYyNDdRMTMxIDE4NSAxNTMuNSAxNDMuMFExNzYgMTAxIDIxMi41IDgwLjBRMjQ5IDU5IDI5MSA1OVEzNDQgNTkgMzc4LjUgODIuNVE0MTMgMTA2IDQyOCAxNDZINTExUTQ5OSAxMDEgNDY5LjAgNjUuMFE0MzkgMjkgMzk0LjUgOC41UTM1MCAtMTIgMjkxIC0xMloiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjQ0NyAwKSIgZD0iTTc1IDBWNzAwSDMwMVEzODMgNzAwIDQzNS4wIDY3Mi41UTQ4NyA2NDUgNTEyLjAgNTk5LjBRNTM3IDU1MyA1MzcgNDk1UTUzNyA0MzkgNTExLjUgMzkyLjBRNDg2IDM0NSA0MzMuMCAzMTcuMFEzODAgMjg5IDI5NyAyODlIMTU5VjBaTTQ0NSAwIDI5MSAzMTNIMzg1TDU0NCAwWk0xNTkgMzU1SDI5NVEzNzUgMzU1IDQxMi41IDM5NC4wUTQ1MCA0MzMgNDUwIDQ5NFE0NTAgNTU2IDQxMy41IDU5Mi41UTM3NyA2MjkgMjk0IDYyOUgxNTlaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTMwMzYgMCkiIGQ9Ik0yMzQgLTEyUTE3MyAtMTIgMTMyLjAgOS41UTkxIDMxIDcxLjAgNjYuNVE1MSAxMDIgNTEgMTQ0UTUxIDE5NSA3Ny41IDIzMC41UTEwNCAyNjYgMTUyLjUgMjg0LjVRMjAxIDMwMyAyNjcgMzAzSDQwMFE0MDAgMzUwIDM4NS41IDM4MS41UTM3MSA0MTMgMzQzLjUgNDI5LjBRMzE2IDQ0NSAyNzUgNDQ1UTIyNyA0NDUgMTkyLjAgNDIxLjBRMTU3IDM5NyAxNDkgMzUwSDYzUTY5IDQwNCA5OS41IDQ0MC41UTEzMCA0NzcgMTc3LjAgNDk2LjVRMjI0IDUxNiAyNzUgNTE2UTM0NSA1MTYgMzkxLjUgNDkwLjVRNDM4IDQ2NSA0NjEuMCA0MTkuNVE0ODQgMzc0IDQ4NCAzMTJWMEg0MDlMNDA0IDg5UTM5NCA2OCAzNzguNSA0OS41UTM2MyAzMSAzNDIuMCAxNy41UTMyMSA0IDI5NC41IC00LjBRMjY4IC0xMiAyMzQgLTEyWk0yNDcgNTlRMjgyIDU5IDMxMC41IDczLjVRMzM5IDg4IDM1OS4wIDExMy41UTM3OSAxMzkgMzg5LjUgMTcwLjBRNDAwIDIwMSA0MDAgMjM1VjIzOEgyNzRRMjI1IDIzOCAxOTUuMCAyMjYuNVExNjUgMjE1IDE1Mi4wIDE5NC41UTEzOSAxNzQgMTM5IDE0OFExMzkgMTIxIDE1MS41IDEwMS4wUTE2NCA4MSAxODguNSA3MC4wUTIxMyA1OSAyNDcgNTlaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTM1ODkgMCkiIGQ9Ik03MCAwVjUwNEgxNDZMMTUwIDQxNlExNzQgNDYzIDIxOC41IDQ4OS41UTI2MyA1MTYgMzIwIDUxNlEzNzkgNTE2IDQyMi4wIDQ5Mi41UTQ2NSA0NjkgNDg5LjAgNDIxLjVRNTEzIDM3NCA1MTMgMzAxVjBINDI5VjI5MlE0MjkgMzY4IDM5NS41IDQwNi4wUTM2MiA0NDQgMzAxIDQ0NFEyNTkgNDQ0IDIyNi4wIDQyMy41UTE5MyA0MDMgMTczLjUgMzY0LjVRMTU0IDMyNiAxNTQgMjY5VjBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTQxNzIgMCkiIGQ9Ik03MCAwVjcyMEgxNTRWNDE5UTE3OSA0NjQgMjI0LjUgNDkwLjBRMjcwIDUxNiAzMjQgNTE2UTM4MiA1MTYgNDI1LjAgNDkyLjVRNDY4IDQ2OSA0OTEuMCA0MjEuMFE1MTQgMzczIDUxNCAzMDBWMEg0MzFWMjkxUTQzMSAzNjcgMzk5LjAgNDA1LjVRMzY3IDQ0NCAzMDYgNDQ0UTI2MyA0NDQgMjI4LjUgNDIzLjBRMTk0IDQwMiAxNzQuMCAzNjMuMFExNTQgMzI0IDE1NCAyNjdWMFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNDc1NiAwKSIgZD0iTTIzNCAtMTJRMTczIC0xMiAxMzIuMCA5LjVROTEgMzEgNzEuMCA2Ni41UTUxIDEwMiA1MSAxNDRRNTEgMTk1IDc3LjUgMjMwLjVRMTA0IDI2NiAxNTIuNSAyODQuNVEyMDEgMzAzIDI2NyAzMDNINDAwUTQwMCAzNTAgMzg1LjUgMzgxLjVRMzcxIDQxMyAzNDMuNSA0MjkuMFEzMTYgNDQ1IDI3NSA0NDVRMjI3IDQ0NSAxOTIuMCA0MjEuMFExNTcgMzk3IDE0OSAzNTBINjNRNjkgNDA0IDk5LjUgNDQwLjVRMTMwIDQ3NyAxNzcuMCA0OTYuNVEyMjQgNTE2IDI3NSA1MTZRMzQ1IDUxNiAzOTEuNSA0OTAuNVE0MzggNDY1IDQ2MS4wIDQxOS41UTQ4NCAzNzQgNDg0IDMxMlYwSDQwOUw0MDQgODlRMzk0IDY4IDM3OC41IDQ5LjVRMzYzIDMxIDM0Mi4wIDE3LjVRMzIxIDQgMjk0LjUgLTQuMFEyNjggLTEyIDIzNCAtMTJaTTI0NyA1OVEyODIgNTkgMzEwLjUgNzMuNVEzMzkgODggMzU5LjAgMTEzLjVRMzc5IDEzOSAzODkuNSAxNzAuMFE0MDAgMjAxIDQwMCAyMzVWMjM4SDI3NFEyMjUgMjM4IDE5NS4wIDIyNi41UTE2NSAyMTUgMTUyLjAgMTk0LjVRMTM5IDE3NCAxMzkgMTQ4UTEzOSAxMjEgMTUxLjUgMTAxLjBRMTY0IDgxIDE4OC41IDcwLjBRMjEzIDU5IDI0NyA1OVoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNTMwOSAwKSIgZD0iTTI5MiAtMTJRMjE5IC0xMiAxNjQuMCAyMi41UTEwOSA1NyA3OS4wIDExNy4wUTQ5IDE3NyA0OSAyNTNRNDkgMzI5IDc5LjAgMzg4LjVRMTA5IDQ0OCAxNjQuNSA0ODIuMFEyMjAgNTE2IDI5MyA1MTZRMzU1IDUxNiA0MDEuNSA0OTEuMFE0NDggNDY2IDQ3MyA0MjFWNzIwSDU1N1YwSDQ4MUw0NzQgODNRNDU4IDU4IDQzMy4wIDM2LjVRNDA4IDE1IDM3My4wIDEuNVEzMzggLTEyIDI5MiAtMTJaTTMwMiA2MVEzNTIgNjEgMzkwLjAgODUuMFE0MjggMTA5IDQ0OS4wIDE1MS41UTQ3MCAxOTQgNDcwIDI1MlE0NzAgMzA5IDQ0OS4wIDM1Mi4wUTQyOCAzOTUgMzkwLjAgNDE5LjBRMzUyIDQ0MyAzMDIgNDQzUTI1MyA0NDMgMjE1LjAgNDE5LjBRMTc3IDM5NSAxNTYuMCAzNTIuMFExMzUgMzA5IDEzNSAyNTJRMTM1IDE5NCAxNTYuMCAxNTEuNVExNzcgMTA5IDIxNS4wIDg1LjBRMjUzIDYxIDMwMiA2MVoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNTk0NSAwKSIgZD0iTTI5NSAtMTJRMjI1IC0xMiAxNjkuMCAyMC41UTExMyA1MyA4MS4wIDExMi41UTQ5IDE3MiA0OSAyNTFRNDkgMzMyIDgxLjUgMzkxLjVRMTE0IDQ1MSAxNzAuNSA0ODMuNVEyMjcgNTE2IDI5NyA1MTZRMzY5IDUxNiA0MjQuNSA0ODMuNVE0ODAgNDUxIDUxMi41IDM5MS41UTU0NSAzMzIgNTQ1IDI1MlE1NDUgMTcyIDUxMi4wIDExMi41UTQ3OSA1MyA0MjMuMCAyMC41UTM2NyAtMTIgMjk1IC0xMlpNMjk2IDYwUTMzOSA2MCAzNzYuMCA4MS41UTQxMyAxMDMgNDM2LjAgMTQ2LjBRNDU5IDE4OSA0NTkgMjUyUTQ1OSAzMTYgNDM2LjUgMzU4LjVRNDE0IDQwMSAzNzcuNSA0MjIuNVEzNDEgNDQ0IDI5NyA0NDRRMjU1IDQ0NCAyMTcuNSA0MjIuNVExODAgNDAxIDE1Ny41IDM1OC41UTEzNSAzMTYgMTM1IDI1MlExMzUgMTg5IDE1Ny41IDE0Ni4wUTE4MCAxMDMgMjE2LjUgODEuNVEyNTMgNjAgMjk2IDYwWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE2NTQ3IDApIiBkPSJNMjYwIC0xMlExOTcgLTEyIDE1MC41IDkuMFExMDQgMzAgNzYuNSA2Ny41UTQ5IDEwNSA0MyAxNTZIMTI5UTEzNCAxMzAgMTUwLjAgMTA4LjBRMTY2IDg2IDE5My41IDcyLjVRMjIxIDU5IDI2MSA1OVEyOTYgNTkgMzE5LjAgNjkuNVEzNDIgODAgMzUzLjUgOTguMFEzNjUgMTE2IDM2NSAxMzdRMzY1IDE2OCAzNTAuNSAxODQuMFEzMzYgMjAwIDMwOC4wIDIwOS41UTI4MCAyMTkgMjQwIDIyNlEyMDcgMjMyIDE3NS4wIDI0Mi4wUTE0MyAyNTIgMTE4LjAgMjY4LjVROTMgMjg1IDc4LjUgMzA5LjBRNjQgMzMzIDY0IDM2OFE2NCA0MTEgODYuMCA0NDQuNVExMDggNDc4IDE0OS41IDQ5Ny4wUTE5MSA1MTYgMjQ2IDUxNlEzMjcgNTE2IDM3Ny4wIDQ3Ny4wUTQyNyA0MzggNDM2IDM2NEgzNTNRMzQ4IDQwMiAzMjAuNSA0MjMuNVEyOTMgNDQ1IDI0NSA0NDVRMTk4IDQ0NSAxNzMuNSA0MjYuMFExNDkgNDA3IDE0OSAzNzZRMTQ5IDM1NiAxNjIuNSAzNDAuNVExNzYgMzI1IDIwMi41IDMxNC4wUTIyOSAzMDMgMjY4IDI5NlEzMTggMjg3IDM1OS4wIDI3Mi4wUTQwMCAyNTcgNDI1LjUgMjI3LjVRNDUxIDE5OCA0NTEgMTQ0UTQ1MSA5NyA0MjcuNSA2Mi4wUTQwNCAyNyAzNjEuMCA3LjVRMzE4IC0xMiAyNjAgLTEyWiIvPjwvZz48L2c+PC9nPjwvc3ZnPg==">${demo?`<small class="demolabel">${t('Demo · Dados simulados','Demo · Simulated data')} · 17/12/26</small>`:''}`;
  const tools=`<div class="language" role="group" aria-label="${t('Idioma','Language')}"><button data-lang="pt" aria-pressed="${lang==='pt'}" lang="pt-PT">PT</button><button data-lang="en" aria-pressed="${lang==='en'}" lang="en">EN</button></div>`;
  const menu=`<button class="morebtn${firstNav.includes(page)?'':' current-more'}" data-menu aria-controls="v-drawer" aria-expanded="false">${t('Mais','More')}<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>`;
- const native=(!demo&&meta.legacy?.includes(page==='skill'?'observatory':page))?`<a href="${esc(legacyRoute(page))}">${t('Detalhe técnico','Technical detail · PT')} ↗</a>`:'';
  const sub=groupedNav().map(([name,keys])=>`<section class="dirgroup"><div class="over">${name}</div>${keys.map(k=>go(k,navName(k))).join('')}</section>`).join('');
  const prompt=t('Procurar no site','Search the site');
  return `<a class="skip" href="#main-content">${t('Saltar para o conteúdo','Skip to content')}</a>
- <header class="mast"><div class="wrap topnav">${go('now',logo,{},'logolink')}<nav aria-label="${t('Principal','Main')}">${primary}</nav>${menu}${tools}</div>
+ <header class="mast"><div class="wrap topnav">${go('now',logo,{},'logolink')}<nav aria-label="${t('Principal','Main')}">${primary}</nav>${menu}<div class="top-options">${appearance()}${tools}</div></div>
  <div id="v-drawer" class="directory" hidden><div class="dirin"><div class="diredit"><input type="search" autocomplete="off" id="v-search" aria-label="${prompt}" placeholder="${prompt}…" aria-controls="v-results"><button class="symbol" data-menu aria-expanded="false" aria-label="${t('Fechar menu','Close menu')}">${lines('close')}</button></div>
  <nav id="v-overflow" aria-label="${t('Outras áreas','Other sections')}"><div class="pocket">${['radar','records','reports'].map(k=>go(k)).join('')}</div>
  <div class="dirbody">${sub}</div>${extra?`<div class="dirplus">${extra}</div>`:''}</nav><nav id="v-results" hidden aria-label="${prompt}" aria-live="polite"></nav></div></div></header>
  <div class="wrap" id="v-banners" aria-live="polite"></div><main class="wrap" tabindex="-1" id="main-content"></main>
  <nav class="mobnav" aria-label="${t('Acesso rápido','Quick access')}">${mobile}<button data-menu aria-controls="v-drawer" aria-expanded="false">${lines('menu')}<span>Menu</span></button></nav>
- <footer class="bottom"><div class="wrap"><div>${go('now',`<img class="brand" alt="Meteo Beira Douro" src="${asset('marca/marca-horizontal-branco.svg')}">`)}<small>Ranhados · Mêda · 4.2.1</small></div><nav>${go('station')}${go('status')}${go('data')}${go('contact')}${go('privacy')}${native}</nav></div></footer>`;
+ <footer class="bottom"><div class="wrap"><div>${go('now',`<img class="brand" alt="Meteo Beira Douro" src="${asset('marca/marca-horizontal-branco.svg')}">`)}<small>Ranhados · Mêda · 4.3.0</small></div><nav>${go('station')}${go('status')}${go('data')}${go('contact')}${go('privacy')}</nav><details id="v-visits" hidden></details></div></footer>`;
 }
 function searchSite(text){
  const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
@@ -1850,6 +2029,7 @@ function toggleMenu(force,origin){
 async function messages(turn){
  const [warnings,st]=await Promise.all([get(api('warnings'),60000),get(api('status'),60000)]);
  if(turn!==epoch)return;
+ visitorCounter(st?.stale?null:st?.visits);
  const status=$('.service'),ok=st?.overall;
  if(status){status.dataset.status=choice(ok,['ok','attention','critical'],'unknown');$('span',status).textContent=ok==='ok'?t('Estação OK','Station OK'):statusText(ok)}
  const lvl={red:t('Vermelho','Red'),orange:t('Laranja','Orange'),yellow:t('Amarelo','Yellow')};
@@ -1862,7 +2042,7 @@ async function messages(turn){
 }
 let remember='';
 function patch(key,v){
- const reset=['metric','compare','period','from','to','lead','span','variable','mode','field','origin','model','year','day','kind','section','horizon','threshold','month','group','window','yearMode','season','measure','subject','family','sort','scale','basis','end','bucket'].includes(key)?{a:'',i:'',r:'',l:''}:{};
+ const reset=['metric','compare','period','from','to','lead','span','variable','mode','field','origin','model','year','day','kind','section','horizon','threshold','month','group','window','yearMode','season','measure','subject','family','sort','scale','basis','end','bucket','chart'].includes(key)?{a:'',i:'',r:'',l:'',hide:''}:{};
  if(page==='reports'&&['kind','year','month','season'].includes(key)){
    reset.i='';reset.a='';reset.l='';reset.r='';reset.chart='';
    if(key==='kind'){reset.year='';reset.month='';reset.season=''}
@@ -1883,7 +2063,7 @@ function patch(key,v){
 async function draw(top=false){
  const id=++epoch;
  if(activeHref&&activeHref!==location.href)lastPage=activeHref;activeHref=location.href;
- controller?.abort();controller=new AbortController();observer?.disconnect();clearInterval(clock);clearInterval(warningClock);
+ repaint=null;controller?.abort();controller=new AbortController();observer?.disconnect();clearInterval(clock);clearInterval(warningClock);
  document.body.classList.remove('vlock');
  document.documentElement.lang=lang==='en'?'en':'pt-PT';document.title=label(page)+' — Meteo Beira Douro';
  const oldY=top?0:window.scrollY;
@@ -1913,7 +2093,10 @@ mount.addEventListener('click',e=>{
  const a=e.target.closest('a[data-route]');
  if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&e.button===0){e.preventDefault();activate(a);return}
  const b=e.target.closest('button');if(!b)return;
- if(b.dataset.lang){const l=b.dataset.lang;kv.write('lang',l);lang=l;urlSet({},true)}
+ if(b.dataset.themeChoice){
+   scheme=themeValue(b.dataset.themeChoice);kv.write('theme',scheme);setAppearance();dismissTheme(true);
+ }
+ else if(b.dataset.lang){const l=b.dataset.lang;kv.write('lang',l);lang=l;urlSet({},true)}
  else if(b.hasAttribute('data-menu'))toggleMenu(undefined,b);
  else if(b.dataset.choose)patch(b.dataset.choose,b.value);
 });
@@ -1935,10 +2118,15 @@ mount.addEventListener('keydown',e=>{
 document.addEventListener('focusin',e=>{if(!e.target.closest('#v-drawer,[data-menu]'))toggleMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#v-drawer')?.hidden){toggleMenu(false,true)}});
 document.addEventListener('click',e=>{if(!e.target.closest('#v-drawer,[data-menu]'))toggleMenu(false)});
+setAppearance(false);
+systemTheme?.addEventListener?.('change',()=>{if(scheme==='system')setAppearance()});
+window.addEventListener('storage',e=>{if(e.key==='mbd4_theme'||e.key===null){scheme=themeValue(e.newValue);setAppearance()}});
+for(const k of ['click','focusin'])document.addEventListener(k,e=>{if(!e.target.closest('#v-theme'))dismissTheme()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')dismissTheme(true)});
 window.addEventListener('popstate',()=>{readUrl();draw(true)});
 window.addEventListener('online',()=>{local.clear();draw(false)});
 window.addEventListener('offline',()=>{messages(epoch)});
-if(!demo&&'serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js?v=4.2.1',{scope:'/'}).catch(()=>{});
+if(!demo&&'serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js?v=4.3.0',{scope:'/'}).catch(()=>{});
 readUrl();draw(true);
 })();
 
