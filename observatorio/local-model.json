@@ -4,7 +4,7 @@
   "promoted": false,
   "model_id": "MRL-20261221-724",
   "version": "4.3.0",
-  "generated_utc": "2026-12-22T10:20:18+00:00",
+  "generated_utc": "2026-12-22T10:50:43+00:00",
   "trained_through": "2026-12-21",
   "training_samples_by_lead": {
     "1": 724,
@@ -89961,21 +89961,21 @@
         ]
       },
       "tmean": {
-        "value": 2.79,
+        "value": 2.86,
         "interval80": [
-          -1.27,
-          6.85
+          -1.21,
+          6.92
         ],
         "empirical_mae": 2.48,
-        "model_spread": 1.59,
+        "model_spread": 1.76,
         "confidence": "low",
         "models": [
           {
             "model": "best_match",
             "label": "Best Match",
-            "raw": 4.79,
+            "raw": 4.96,
             "bias": 1.168,
-            "corrected": 3.62,
+            "corrected": 3.79,
             "mae_context": 2.325,
             "n": 20,
             "context_bucket": "full:DJF|dry|mixed|calm|humid"
@@ -146411,5 +146411,5 @@
     "validation": "holdout cronológico e comparação estritamente pareada: Meteo Beira Douro e Best Match são avaliados nos mesmos dias",
     "safety": "permanece no Observatório como experimental; não substitui automaticamente a previsão pública"
   },
-  "forecast_updated_utc": "2026-12-22T10:20:18+00:00"
+  "forecast_updated_utc": "2026-12-22T10:50:43+00:00"
 }
