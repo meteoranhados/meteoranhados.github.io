@@ -1,10 +1,13 @@
 {
-  "generated_utc": "2026-12-18T07:11:27+00:00",
+  "generated_utc": "2026-12-22T07:19:56+00:00",
   "source": "/cumulus-data/dayfile.txt",
-  "valid_days": 1779,
+  "excluded_dates": [
+    "2026-12-17"
+  ],
+  "valid_days": 1781,
   "first_date": "2022-01-01",
-  "last_date": "2026-12-16",
-  "missing_day_count": 32,
+  "last_date": "2026-12-21",
+  "missing_day_count": 35,
   "missing_days": [
     "2022-03-04",
     "2022-03-05",
@@ -37,20 +40,29 @@
     "2025-06-25",
     "2025-06-26",
     "2025-07-14",
-    "2025-09-10"
+    "2025-09-10",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-19"
   ],
   "missing_by_year": {
     "2022": 4,
     "2023": 8,
     "2024": 16,
-    "2025": 4
+    "2025": 4,
+    "2026": 3
   },
   "duplicate_count": 0,
   "duplicates": [],
-  "invalid_row_count": 0,
-  "invalid_rows": [],
+  "invalid_row_count": 1,
+  "invalid_rows": [
+    {
+      "line": 1780,
+      "error": "2026-12-17 · temperatura suspensa ou indisponível"
+    }
+  ],
   "column_counts": {
     "55": 1653,
-    "59": 126
+    "59": 129
   }
 }

@@ -1,4 +1,4 @@
-/* 4.1 · Ranhados */
+/* 4.2.1 · Ranhados */
 @import url("../cores.css?v=400");
 @font-face{font-family:"DM Sans";src:url("../tipos/DM-Sans/DMSans_400Regular.ttf") format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:"DM Sans";src:url("../tipos/DM-Sans/DMSans_700Bold.ttf") format("truetype");font-weight:700;font-display:swap}
@@ -540,3 +540,9 @@ body.vlock{overflow:hidden}
 .b-notes .jump:hover,.b-notes .jump:focus-visible{text-decoration:underline}
 @media(max-width:670px){.b-notes .jump{min-height:37px;margin-top:3px}}
 @media print{.b-notes .jump{display:none}}
+
+.hero .no-temp{max-width:60%;top:26%;font-size:6.65cqw;letter-spacing:-.04em;font-weight:700;line-height:1.04;text-wrap:balance}
+#v-extremes:empty{display:none}
+.todayline:has(#v-extremes:empty){grid-template-columns:1fr}
+.todayline:has(#v-extremes:empty) .cameratile{min-height:188px;max-height:300px}
+#v-extremes .extreme:only-child{grid-column:1/-1}

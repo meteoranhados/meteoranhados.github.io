@@ -1,9 +1,9 @@
 {
   "available": true,
-  "version": "4.2.0",
-  "generated_utc": "2026-12-18T07:11:27+00:00",
+  "version": "4.2.1",
+  "generated_utc": "2026-12-22T07:19:56+00:00",
   "series_start": "2022-01-01",
-  "series_end": "2026-12-16",
+  "series_end": "2026-12-21",
   "years": [
     2022,
     2023,
@@ -155,10 +155,10 @@
     "2026": {
       "year": 2026,
       "start": "2026-01-01",
-      "end": "2026-12-16",
-      "days_present": 350,
-      "days_expected": 350,
-      "coverage_pct": 100.0,
+      "end": "2026-12-21",
+      "days_present": 352,
+      "days_expected": 355,
+      "coverage_pct": 99.2,
       "hottest_day": {
         "date": "2026-07-06",
         "value_c": 38.0
@@ -171,8 +171,8 @@
         "date": "2026-02-05",
         "value_mm": 55.4
       },
-      "rain_days": 84,
-      "dry_days": 266,
+      "rain_days": 85,
+      "dry_days": 267,
       "tmax_ge_30": 67,
       "tmax_gt_35": 12,
       "tropical_nights": 8,
@@ -180,8 +180,8 @@
       "longest_dry_spell": {
         "threshold_mm": 1.0,
         "definition": "dia seco: precipitação < 1 mm",
-        "current_streak_days": 0,
-        "current_streak_start": null,
+        "current_streak_days": 1,
+        "current_streak_start": "2026-12-21",
         "max_streak_days": 66,
         "max_streak_start": "2026-06-18",
         "max_streak_end": "2026-08-22"
@@ -55338,6 +55338,68 @@
         "rain_gt_20": false,
         "rain_gt_30": false
       }
+    },
+    {
+      "date": "2026-12-20",
+      "year": 2026,
+      "month": 12,
+      "day": 20,
+      "tmin": 0.0,
+      "tmax": 0.0,
+      "tmean": 0.0,
+      "rain": 12.7,
+      "wind_gust_max": 38.0,
+      "hum_min": 0.0,
+      "hum_max": 0.0,
+      "press_min": 1007.9,
+      "press_max": 1035.6,
+      "solar_max_day": 253.0,
+      "uv_max_day": 2.0,
+      "sunshine_hours": 0.2,
+      "et_mm": 1.17,
+      "monthly_normal_tmean": null,
+      "monthly_normal_precip": null,
+      "flags": {
+        "tmax_ge_30": false,
+        "tmax_gt_35": false,
+        "tropical_night": false,
+        "frost": false,
+        "rain_day": true,
+        "rain_gt_10": true,
+        "rain_gt_20": false,
+        "rain_gt_30": false
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "year": 2026,
+      "month": 12,
+      "day": 21,
+      "tmin": 0.0,
+      "tmax": 0.0,
+      "tmean": 0.0,
+      "rain": 0.5,
+      "wind_gust_max": 31.0,
+      "hum_min": 0.0,
+      "hum_max": 0.0,
+      "press_min": 1027.9,
+      "press_max": 1035.8,
+      "solar_max_day": 452.0,
+      "uv_max_day": 4.0,
+      "sunshine_hours": 1.5,
+      "et_mm": 1.41,
+      "monthly_normal_tmean": null,
+      "monthly_normal_precip": null,
+      "flags": {
+        "tmax_ge_30": false,
+        "tmax_gt_35": false,
+        "tropical_night": false,
+        "frost": false,
+        "rain_day": false,
+        "rain_gt_10": false,
+        "rain_gt_20": false,
+        "rain_gt_30": false
+      }
     }
   ],
   "same_calendar_day": {
@@ -74937,6 +74999,17 @@
         "wind_gust_max": 31.0,
         "sunshine_hours": 1.0,
         "uv_max_day": 6.0
+      },
+      {
+        "year": 2026,
+        "date": "2026-12-20",
+        "tmin": 0.0,
+        "tmax": 0.0,
+        "tmean": 0.0,
+        "rain": 12.7,
+        "wind_gust_max": 38.0,
+        "sunshine_hours": 0.2,
+        "uv_max_day": 2.0
       }
     ],
     "12-21": [
@@ -74983,6 +75056,17 @@
         "wind_gust_max": 30.0,
         "sunshine_hours": 2.0,
         "uv_max_day": 6.0
+      },
+      {
+        "year": 2026,
+        "date": "2026-12-21",
+        "tmin": 0.0,
+        "tmax": 0.0,
+        "tmean": 0.0,
+        "rain": 0.5,
+        "wind_gust_max": 31.0,
+        "sunshine_hours": 1.5,
+        "uv_max_day": 4.0
       }
     ],
     "12-22": [

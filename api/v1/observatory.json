@@ -1,9 +1,9 @@
 {
   "available": true,
-  "version": "4.2.0",
-  "generated_utc": "2026-12-18T07:11:27+00:00",
+  "version": "4.2.1",
+  "generated_utc": "2026-12-22T07:19:56+00:00",
   "series_start": "2022-01-01",
-  "series_end": "2026-12-16",
+  "series_end": "2026-12-21",
   "reference_period": "1991-2020",
   "daily": [
     {
@@ -33806,6 +33806,44 @@
       "uv_max": 1.0,
       "sunshine_hours": 0.3,
       "et": 0.17
+    },
+    {
+      "date": "2026-12-20",
+      "year": 2026,
+      "month": 12,
+      "tmin": 0.0,
+      "tmean": 0.0,
+      "tmax": 0.0,
+      "rain": 12.7,
+      "hum_mid": 0.0,
+      "press_mid": 1021.75,
+      "press_range": 27.7,
+      "wind_gust": 38.0,
+      "wind_run": 133.1,
+      "wind_bearing": 261.0,
+      "solar_max": 253.0,
+      "uv_max": 2.0,
+      "sunshine_hours": 0.2,
+      "et": 1.17
+    },
+    {
+      "date": "2026-12-21",
+      "year": 2026,
+      "month": 12,
+      "tmin": 0.0,
+      "tmean": 0.0,
+      "tmax": 0.0,
+      "rain": 0.5,
+      "hum_mid": 0.0,
+      "press_mid": 1031.85,
+      "press_range": 7.9,
+      "wind_gust": 31.0,
+      "wind_run": 134.7,
+      "wind_bearing": 250.0,
+      "solar_max": 452.0,
+      "uv_max": 4.0,
+      "sunshine_hours": 1.5,
+      "et": 1.41
     }
   ],
   "monthly": [
@@ -34935,8 +34973,8 @@
       "month": 12,
       "month_name": "Dezembro",
       "complete": false,
-      "coverage_pct": 100.0,
-      "missing_days": 0,
+      "coverage_pct": 85.7,
+      "missing_days": 3,
       "temperature_valid": false,
       "precipitation_valid": false,
       "tmean": null,
@@ -34947,7 +34985,7 @@
       "hot35": 0,
       "tropical": 0,
       "frost": 5,
-      "rain_days": 1
+      "rain_days": 2
     }
   ],
   "annual": [
@@ -35026,19 +35064,19 @@
     {
       "year": 2026,
       "complete": false,
-      "coverage_pct": 100.0,
-      "missing_days": 0,
+      "coverage_pct": 99.2,
+      "missing_days": 3,
       "temperature_valid": false,
       "precipitation_valid": false,
-      "tmean": 14.65,
-      "temp_anomaly": 1.89,
-      "precip_mm": 1038.4,
-      "precip_pct_normal": 187.9,
+      "tmean": 14.56,
+      "temp_anomaly": 1.84,
+      "precip_mm": 1051.6,
+      "precip_pct_normal": 186.0,
       "hot30": 67,
       "hot35": 12,
       "tropical": 8,
       "frost": 10,
-      "rain_days": 84,
+      "rain_days": 85,
       "dry_spell_max": 66
     }
   ],
@@ -35172,7 +35210,7 @@
       "y": "hum_mid",
       "x_unit": "°C",
       "y_unit": "%",
-      "r": -0.744
+      "r": -0.723
     },
     {
       "id": "temp_pressure",
@@ -35181,7 +35219,7 @@
       "y": "press_mid",
       "x_unit": "°C",
       "y_unit": "hPa",
-      "r": -0.056
+      "r": -0.059
     },
     {
       "id": "rain_pressure",
@@ -35190,7 +35228,7 @@
       "y": "rain",
       "x_unit": "hPa",
       "y_unit": "mm",
-      "r": -0.432
+      "r": -0.431
     },
     {
       "id": "temp_solar",
@@ -35199,7 +35237,7 @@
       "y": "solar_max",
       "x_unit": "°C",
       "y_unit": "W/m²",
-      "r": 0.547
+      "r": 0.549
     },
     {
       "id": "temp_sunshine",
@@ -35208,7 +35246,7 @@
       "y": "sunshine_hours",
       "x_unit": "°C",
       "y_unit": "h",
-      "r": 0.386
+      "r": 0.387
     },
     {
       "id": "wind_pressure",
@@ -35217,7 +35255,7 @@
       "y": "wind_gust",
       "x_unit": "hPa",
       "y_unit": "km/h",
-      "r": -0.435
+      "r": -0.432
     }
   ],
   "wind_sectors": [
@@ -35278,23 +35316,23 @@
     },
     {
       "direction": "WSW",
-      "count": 127,
-      "pct": 7.1
+      "count": 128,
+      "pct": 7.2
     },
     {
       "direction": "W",
-      "count": 234,
+      "count": 235,
       "pct": 13.2
     },
     {
       "direction": "WNW",
       "count": 234,
-      "pct": 13.2
+      "pct": 13.1
     },
     {
       "direction": "NW",
       "count": 234,
-      "pct": 13.2
+      "pct": 13.1
     },
     {
       "direction": "NNW",
@@ -35333,10 +35371,10 @@
     },
     {
       "year": 2026,
-      "present": 350,
-      "expected": 350,
-      "coverage_pct": 100.0,
-      "missing": 0
+      "present": 352,
+      "expected": 355,
+      "coverage_pct": 99.2,
+      "missing": 3
     }
   ],
   "trend": {
@@ -35347,9 +35385,9 @@
     "warning": "A série é curta. Estes declives são apenas descrições da série da estação e não devem ser interpretados como tendência climática."
   },
   "quality": {
-    "valid_days": 1779,
-    "missing_day_count": 32,
-    "invalid_row_count": 0,
+    "valid_days": 1781,
+    "missing_day_count": 35,
+    "invalid_row_count": 1,
     "duplicate_count": 0
   },
   "methodology": {

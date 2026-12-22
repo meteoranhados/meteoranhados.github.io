@@ -1,9 +1,9 @@
 {
-  "generated_utc": "2026-12-18T07:11:27+00:00",
+  "generated_utc": "2026-12-22T07:19:56+00:00",
   "metadata": {
     "series_start": "2022-01-01",
-    "series_end": "2026-12-16",
-    "generated_utc": "2026-12-18T07:10:07+00:00",
+    "series_end": "2026-12-21",
+    "generated_utc": "2026-12-22T07:18:39+00:00",
     "rain_day_threshold_mm": 1.0,
     "record_scope": "Estação Meteorológica de Ranhados",
     "quality_note": "Extremos diários usam dias existentes. Totais mensais de precipitação entram em recordes apenas com 0 dias em falta; temperatura mensal usa a regra de qualidade da climatologia; recordes anuais usam as regras anuais do Climate Analyzer."
@@ -1255,9 +1255,9 @@
       },
       {
         "label": "Menor amplitude térmica diária",
-        "value": 0.9,
+        "value": 0.0,
         "unit": "°C",
-        "date": "2026-12-03",
+        "date": "2026-12-20",
         "year": null,
         "month": null,
         "source": "Derivado"
@@ -1381,9 +1381,9 @@
       },
       {
         "label": "Humidade mínima",
-        "value": 9.0,
+        "value": 0.0,
         "unit": "%",
-        "date": "2023-04-05",
+        "date": "2026-12-20",
         "year": null,
         "month": null,
         "source": "Cumulus/dayfile"
@@ -1428,9 +1428,9 @@
       },
       {
         "label": "Máximo diário de graus-dia de aquecimento",
-        "value": 19.8,
+        "value": 22.0,
         "unit": "",
-        "date": "2023-12-18",
+        "date": "2026-12-20",
         "year": null,
         "month": null,
         "source": "Cumulus/dayfile"
@@ -1826,6 +1826,16 @@
           "unit": "°C"
         },
         {
+          "date": "2026-12-20",
+          "value": 0.0,
+          "unit": "°C"
+        },
+        {
+          "date": "2026-12-21",
+          "value": 0.0,
+          "unit": "°C"
+        },
+        {
           "date": "2025-01-01",
           "value": 0.1,
           "unit": "°C"
@@ -1853,16 +1863,6 @@
         {
           "date": "2026-12-10",
           "value": 1.9,
-          "unit": "°C"
-        },
-        {
-          "date": "2026-12-15",
-          "value": 2.5,
-          "unit": "°C"
-        },
-        {
-          "date": "2023-01-05",
-          "value": 2.7,
           "unit": "°C"
         }
       ]
@@ -2147,9 +2147,9 @@
     {
       "category": "Temperatura",
       "label": "Menor amplitude térmica diária",
-      "value": 0.9,
+      "value": 0.0,
       "unit": "°C",
-      "date": "2026-12-03",
+      "date": "2026-12-20",
       "year": null,
       "month": null,
       "source": "Derivado"
@@ -2182,11 +2182,31 @@
       "source": "Derivado"
     },
     {
+      "category": "Atmosfera",
+      "label": "Humidade mínima",
+      "value": 0.0,
+      "unit": "%",
+      "date": "2026-12-20",
+      "year": null,
+      "month": null,
+      "source": "Cumulus/dayfile"
+    },
+    {
       "category": "Solar / agro",
       "label": "Maior evapotranspiração diária",
       "value": 6.51,
       "unit": "mm",
       "date": "2026-07-02",
+      "year": null,
+      "month": null,
+      "source": "Cumulus/dayfile"
+    },
+    {
+      "category": "Solar / agro",
+      "label": "Máximo diário de graus-dia de aquecimento",
+      "value": 22.0,
+      "unit": "",
+      "date": "2026-12-20",
       "year": null,
       "month": null,
       "source": "Cumulus/dayfile"
@@ -2439,16 +2459,16 @@
     "dry": {
       "threshold_mm": 1.0,
       "definition": "dia seco: precipitação < 1 mm",
-      "current_streak_days": 0,
-      "current_streak_start": null,
+      "current_streak_days": 1,
+      "current_streak_start": "2026-12-21",
       "max_streak_days": 81,
       "max_streak_start": "2023-06-13",
       "max_streak_end": "2023-09-01"
     },
     "wet": {
       "definition": "dia com precipitação >= 1 mm",
-      "current_streak_days": 1,
-      "current_streak_start": "2026-12-16",
+      "current_streak_days": 0,
+      "current_streak_start": null,
       "max_streak_days": 24,
       "max_streak_start": "2026-01-21",
       "max_streak_end": "2026-02-13"
@@ -2479,8 +2499,8 @@
     },
     "frost": {
       "definition": "Tmin < 0 °C",
-      "current_streak_days": 3,
-      "current_streak_start": "2026-12-14",
+      "current_streak_days": 0,
+      "current_streak_start": null,
       "max_streak_days": 19,
       "max_streak_start": "2022-01-13",
       "max_streak_end": "2022-01-31"

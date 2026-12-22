@@ -1,4 +1,4 @@
-/* Meteo Beira Douro 4.2 · interface local. Todos os textos do percurso principal têm duas versões. */
+/* Meteo Beira Douro 4.2.1 · interface local. Todos os textos do percurso principal têm duas versões. */
 (()=>{
 'use strict';
 const D=window.MeteoDados,{valid,num,avg,shift,days,columns,stats,nearest,records,verification,climateMetric,csv,dayMs}=D;
@@ -492,8 +492,9 @@ function adjustCamera(){
  if(img.complete)toggle(!img.naturalWidth);
 }
 function extremesToday(cur,rows,metric){
- const d=cur?.data||{};
- return [['tempTH','TtempTH',t('Máxima de hoje','Today’s high'),'warm'],['tempTL','TtempTL',t('Mínima de hoje','Today’s low'),'cool']].map(([k,h,label,c])=>{
+ const d=visibleNow(cur);
+ if(!valid(d.temp)||![d.tempTH,d.tempTL].some(z=>valid(z)&&Math.abs(+z)<=60))return '';
+ return [['tempTH','TtempTH',t('Máxima de hoje','Today’s high'),'warm'],['tempTL','TtempTL',t('Mínima de hoje','Today’s low'),'cool']].filter(([k])=>valid(d[k])&&Math.abs(+d[k])<=60).map(([k,h,label,c])=>{
    const time=String(d[h]||'').trim().match(/^(\d{1,2}):(\d\d)/);
    let pos=-1;
    if(time&&valid(d[k])&&!oldObservation(cur)){
@@ -618,16 +619,28 @@ function strip(list,sel,model='primary'){
  return `<div class="forecaststrip" id="v-fdays">${list.map(r=>go('forecast',`<strong>${dayName(r.time)}</strong><small>${date(r.time)}</small>${wx(r.weather_code)}<div class="temps"><b>${val(r.temperature_2m_max,'°',0)}</b><b>${val(r.temperature_2m_min,'°',0)}</b></div><span>${valid(r.precipitation_probability_max)?val(r.precipitation_probability_max,'%',0):val(r.precipitation_sum,'mm')}</span>`,{day:r.time,model,metric:page==='forecast'?params.metric:null},'forecastday'+(sel===r.time?' selected':''))).join('')}</div>`;
 }
 const oldObservation=cur=>!cur||cur.available===false||cur?.stale||(!demo&&!navigator.onLine)||(cur?.generated_utc&&+now()-Date.parse(cur.generated_utc)>20*60000);
+function visibleNow(cur){
+ const d={...(cur?.data||{})};
+ const alarm=x=>/^(true|on|yes|1(?:\.0+)?)$/i.test(String(x).trim());
+ const localDay=String(d.date||'').trim().match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{2}|\d{4})$/);
+ const stamp=localDay?(localDay[3].length===2?'20':'')+localDay[3]+'-'+localDay[2].padStart(2,'0')+'-'+localDay[1].padStart(2,'0'):d.date;
+ const at=String(d.timehhmmss||'').match(/^(\d{1,2}):(\d\d)/);
+ const minute=s=>Date.parse(s+'Z')/60000;
+ const age=isISO(stamp)&&at?minute(lisbon(now()))-minute(stamp+'T'+at[1].padStart(2,'0')+':'+at[2]):null;
+ const bad=oldObservation(cur)||cur?.thermal_unavailable||cur?.thermal_maintenance||alarm(d.DataStopped)||alarm(d.SensorContactLost)||!valid(d.temp)||Math.abs(d.temp)>60||age!==null&&(!valid(age)||age>20||age< -5);
+ if(bad)for(const k of ['temp','tempTH','tempTL','TtempTH','TtempTL','feelslike','apptemp','dew','wchill','heatindex','humidex','cloudbasevalue','ET','chillhoursToday','avgtemp'])delete d[k];
+ return d;
+}
 function direction(v){return valid(v)?windNames()[(Math.round(+v/22.5)%16+16)%16]:'—'}
 function valuesNow(cur,fc,rows){
  const hour=lisbon(now()).slice(0,13);
  const sky=columns(fc?.primary?.hourly).find(x=>x.time.slice(0,13)===hour)||{};
  const code=sky.weather_code;
- const d=cur?.data||{};
- const tiles=[['vento','wind_avg',t('Vento','Wind'),d.wspeed,'km/h',1,direction(d.bearing)+' · 10 min '+val(d.wgust,'km/h')],['humidade','hum',t('Humidade','Humidity'),d.hum,'%',0,t('Orvalho ','Dew point ')+val(d.dew,'°C')],['precipitacao','rain_mm',t('Chuva hoje','Rain today'),d.rfall,'mm',1,t('Última hora ','Last hour ')+val(d.rhour,'mm')],['pressao','pressure',t('Pressão','Pressure'),d.press,'hPa',1,diff(d.presstrendval,'hPa')+' · 3 h'],['rajada','wind_gust',t('Rajada máxima','Peak gust'),d.wgustTM,'km/h',1,d.TwgustTM||t('Hoje','Today')],['indice-uv','uv',t('Índice UV','UV index'),d.UV,'',1,val(d.SolarRad,'W/m²',0)]];
- return `<article class="hero"><div class="over">${oldObservation(cur)?t('Última leitura','Latest reading'):t('Agora','Now')} · ${esc(String(d.timehhmmss||'—').slice(0,5))}</div><div class="sky" title="${t('Estado do céu estimado pelo modelo','Sky conditions estimated by the model')}">${wx(code,sky.is_day)}</div><div class="mainnum">${f(d.temp)}${valid(d.temp)?'<sup>°C</sup>':''}</div>
- <div class="feel">${!valid(d.temp)?t('Temperatura indisponível','Temperature unavailable'):valid(d.rrate)&&d.rrate>0?t('A chover','Raining'):valid(code)?weatherText(code):t('Temperatura do ar','Air temperature')}</div>
- <div class="highlow">${valid(d.temp)&&valid(d.feelslike)?t('Sensação térmica de ','Feels like ')+val(d.feelslike,'°C'):''}</div></article>
+ const d=visibleNow(cur);
+ const tiles=[['vento','wind_avg',t('Vento','Wind'),d.wspeed,'km/h',1,direction(d.bearing)+' · 10 min '+val(d.wgust,'km/h')],['humidade','hum',t('Humidade','Humidity'),d.hum,'%',0,valid(d.dew)?t('Orvalho ','Dew point ')+val(d.dew,'°C'):''],['precipitacao','rain_mm',t('Chuva hoje','Rain today'),d.rfall,'mm',1,t('Última hora ','Last hour ')+val(d.rhour,'mm')],['pressao','pressure',t('Pressão','Pressure'),d.press,'hPa',1,diff(d.presstrendval,'hPa')+' · 3 h'],['rajada','wind_gust',t('Rajada máxima','Peak gust'),d.wgustTM,'km/h',1,d.TwgustTM||t('Hoje','Today')],['indice-uv','uv',t('Índice UV','UV index'),d.UV,'',1,val(d.SolarRad,'W/m²',0)]];
+ return `<article class="hero"><div class="over">${oldObservation(cur)?t('Última leitura','Latest reading'):t('Agora','Now')} · ${esc(String(d.timehhmmss||'—').slice(0,5))}</div><div class="sky" title="${t('Estado do céu estimado pelo modelo','Sky conditions estimated by the model')}">${wx(code,sky.is_day)}</div>${valid(d.temp)?`<div class="mainnum">${f(d.temp)}<sup>°C</sup></div>
+ <div class="feel">${valid(d.rrate)&&d.rrate>0?t('A chover','Raining'):valid(code)?weatherText(code):t('Temperatura do ar','Air temperature')}</div>
+ <div class="highlow">${valid(d.feelslike)?t('Sensação térmica de ','Feels like ')+val(d.feelslike,'°C'):''}</div>`:`<div class="no-temp">${cur?.thermal_maintenance?t('Termómetro em manutenção','Thermometer under maintenance'):t('Temperatura indisponível','Temperature unavailable')}</div>`}</article>
  <div class="panel instrument">${tiles.map(([ic,k,l,v,u,n,extra])=>go('explore',`<div>${icon(ic)}${l}</div><b>${f(v,n)} <small>${valid(v)?u:''}</small></b><small>${esc(extra)}</small>${valid(v)?instrument(ic,d,rows):''}`,{metric:k})).join('')}</div>`;
 }
 function skyNote(list){
@@ -640,10 +653,12 @@ function skyNote(list){
  return t('Até ','Up to ')+val(high.temperature_2m,'°C')+t(' às ',' at ')+high.time.slice(11,16)+' · '+date(high.time.slice(0,10));
 }
 async function homeView(){
- let [cur,fc,history]=await Promise.all([get(api('current'),55000),get(api('forecast')),get(api('graph-24h'),55000)]),d=cur?.data||{};
+ let [cur,fc,history]=await Promise.all([get(api('current'),55000),get(api('forecast')),get(api('graph-24h'),55000)]);
+ if(demo&&params.avaria==='1')cur={...cur,thermal_maintenance:true};
+ const d=visibleNow(cur);
  const rows=records(history?.samples),limit=['14','15'].includes(params.limit)?15:7;
  const metrics=measureList(false).filter(m=>['temp','rain_mm','wind_avg','pressure','hum','solar','uv'].includes(m.k));
- const m=metrics.find(x=>x.k===params.metric)||metrics[0];
+ const m=metrics.find(x=>x.k===params.metric)||(valid(d.temp)?metrics[0]:metrics.find(x=>x.k==='rain_mm'))||metrics[0];
  const o={rows,series:[m],step:(history?.bucket_minutes||10)*60000,stamp:r=>timestamp(r.x),axis:r=>hhmm(r.x),title:t('Últimas 24 horas','Last 24 hours'),source:t('Cumulus MX · médias e acumulados por intervalo','Cumulus MX · interval averages and totals'),stale:history?.stale,tools:select('metric',t('Leitura','Measure'),metrics.map(v=>[v.k,v.label]),m.k),extra:r=>'<div class="nextlinks">'+anchor('explore',t('Explorar série','Explore series'),{metric:m.k,i:r.x})+'</div>'};
  const list=dailyForecast(fc?.primary).slice(0,limit),note=skyNote(columns(fc?.primary?.hourly));
  const yesterday=shift(today(),-1);
@@ -669,10 +684,12 @@ async function homeView(){
    if(page!=='now'||document.hidden)return;
    const id=epoch;local.delete(api('current'));const latest=await get(api('current'));
    if(id!==epoch)return;
-   const c=latest||{...cur,stale:true};cur=c;
+   const c=latest||{...cur,stale:true};const prev=valid(visibleNow(cur).temp);cur=c;
+   const safe=visibleNow(c);
+   if(prev!==valid(safe.temp)){local.delete(api('graph-24h'));draw(false);return}
    $('#v-now').innerHTML=valuesNow(c,fc,rows);$('#v-extremes').innerHTML=extremesToday(c,rows,m.k);
    $('#v-asof span').textContent='Cumulus MX · '+(c.data?.date||'—')+' '+(c.data?.timehhmmss||'');
-   const tb=$('#v-extra .tablewrap');if(tb)tb.outerHTML=table([t('Indicador','Measure'),t('Valor','Value')],tech.filter(r=>valid(c.data?.[r[0]])).map(([k,a,b,u])=>[t(a,b),val(c.data[k],u)]));
+   const tb=$('#v-extra .tablewrap');if(tb)tb.outerHTML=table([t('Indicador','Measure'),t('Valor','Value')],tech.filter(r=>valid(safe[r[0]])).map(([k,a,b,u])=>[t(a,b),val(safe[k],u)]));
    const img=$('[data-webcam]');if(img&&cycles%5===4)img.src=cameraURL().replaceAll('&amp;','&');
    if(++cycles>=10&&!valid(params.i)&&!$('.plot.large')&&!$('details[open]')&&!$('#v-surface:hover')&&!$('#v-surface:focus'))draw(false);
  },60000)}];
@@ -705,6 +722,54 @@ async function forecastView(){
  details(t('Manhã, tarde e noite','Morning, afternoon and evening'),table([t('Hora','Time'),TEMP(),RAIN(),t('Vento','Wind'),t('Neve','Snow')],rows.filter(r=>[9,15,21].includes(+r.time.slice(11,13))).map(r=>[stamp(r),val(r.temperature_2m,'°C'),val(r.precipitation,'mm'),val(r.wind_speed_10m,'km/h'),val(r.snowfall,'cm')])))+
  `<div class="toolbar">${anchor('skill',t('Consultar o acerto do modelo','Check model accuracy'),{mode:'period',model:id==='primary'?'best_match':id,lead:leadList.includes(String(days(today(),day)-1))?String(days(today(),day)-1):'1'})}${anchor('radar','Radar')}</div>`;
  return [body,()=>{if(series.length)chart(o);const current=$('.forecastday.selected'),rail=$('#v-fdays');if(current&&rail)rail.scrollLeft=Math.max(0,current.offsetLeft-rail.offsetLeft-rail.clientWidth*.35)}];
+}
+
+
+/* Dados de apoio aos boletins. A série oficial não recebe estimativas. */
+const bWater=k=>['precip_mm','rain_days','rain_gt_10','rain_gt_20','rain_gt_30'].includes(k);
+const bStar=(v,partial,n=1)=>valid(v)?f(v,n)+(partial?'*':''):'—';
+const bDays=(n,d)=>f(n,0)+'/'+f(d,0)+t(' dias',' days');
+const bRainMetrics=pp=>({precip_mm:+bSum(pp).toFixed(2),rain_days:pp.filter(z=>z>=1).length,
+ rain_gt_10:pp.filter(z=>z>10).length,rain_gt_20:pp.filter(z=>z>20).length,rain_gt_30:pp.filter(z=>z>30).length});
+function bRainInfo(r,rows){
+ const pp=bNum(rows,'rain_mm'),logged=rows.filter(z=>z.logged),base=bNum(logged,'rain_mm'),o=r?.observed||{};
+ const aligned=!!r&&r.days_expected===rows.length&&logged.length===r.days_available&&base.length===logged.length&&
+  (!logged.length||valid(o.precip_mm)&&Math.abs(bSum(base)-o.precip_mm)<.11);
+ const n=aligned?pp.length:valid(o.precip_mm)?r?.days_available||0:0,total=r?.days_expected||rows.length;
+ const obs=n?(aligned?bRainMetrics(pp):Object.fromEntries(Object.entries(o).filter(([k])=>bWater(k)))):{};
+ const normal=bNormal(r||{},'precip_mm'),pct=normal>0&&valid(obs.precip_mm)?100*obs.precip_mm/normal:null;
+ return {obs,n,total,pct,normal,aligned,partial:n!==total||!aligned&&!bFull(r),recovered:aligned?pp.length-base.length:0,
+   missing:aligned?rows.filter(x=>!valid(x.rain_mm)).map(x=>x.date):(r?.missing_days||[]).filter(isISO)};
+}
+function bSupportMean(r,rows,source,rain){
+ // Exige referência identificada para TODOS os dias em falta de cada variável.
+ const est=source.support?.estimates||{}, gaps=rows.filter(x=>!x.logged).map(x=>x.date);
+ if(!rain.aligned||source.stale||!gaps.length||gaps.length>6||rows.length!==r.days_expected||!Array.isArray(r.missing_days)||r.missing_days.length!==gaps.length||!gaps.every(d=>r.missing_days.includes(d)))return [];
+ const results=[];
+ for(const [k,dates,u] of [['tmean_c',gaps,'°C'],['precip_mm',rain.missing,'mm']]){
+  const temp=k==='tmean_c',vals=temp?bNum(rows,'tmean'):bNum(rows,'rain_mm');
+  if(!dates.length||!vals.length||vals.length+dates.length!==rows.length)continue;
+  if(temp&&(!valid(r.observed?.tmean_c)||Math.abs(avg(vals)-r.observed.tmean_c)>.011))continue;
+  if(!dates.every(d=>typeof est[d]?.source==='string'&&est[d].source.trim()&&valid(est[d][k])&&(temp?+est[d][k]>=-60&&+est[d][k]<=60:+est[d][k]>=0&&+est[d][k]<1000)))continue;
+  const total=bSum(vals)+bSum(dates.map(d=>+est[d][k])),v=temp?total/rows.length:total;
+  results.push({k,dates,v,unit:u,txt:(temp?t('média ','mean '):t('chuva ','rain '))+val(v,u,temp?2:1),sources:[...new Set(dates.map(d=>est[d].source.trim()))]});
+ }
+ return results;
+}
+function bLimitNote(rain,rows){
+ const gapT=rows.filter(z=>!z.logged).map(z=>z.date),gapP=rain.missing;
+ const span=a=>a.length<=6?a.map(d=>bDate(d)).join(', '):cDuration(a.length);
+ const same=gapP.join()===gapT.join()&&gapT.length;
+ if(!rain.aligned)return t('Confirma a sincronização dos resumos e do diário.','Check that summaries and daily observations are in sync.');
+ const desc=same?t('Sem registo em ','No readings on ')+span(gapT):[gapT.length?t('Temperatura em falta em ','Missing temperature on ')+span(gapT):'',gapP.length?t('Chuva em falta em ','Missing rain on ')+span(gapP):t('Chuva medida em todos os dias','Rainfall measured every day')].filter(Boolean).join('. ');
+ return desc+'. '+t('As falhas interrompem as sequências da variável afetada.','Gaps break runs for the affected variable.');
+}
+function bEstimateDetail(b){
+ if(!b.estimates.length)return '';
+ const input=b.source.support.estimates;
+ const list=b.estimates.flatMap(info=>info.dates.map(d=>[date(d,true),info.k==='tmean_c'?TEMP():RAIN(),val(input[d][info.k],info.unit,2),esc(input[d].source)]));
+ return details(t('Origem das estimativas','Estimate sources'),table([t('Data','Date'),t('Variável','Variable'),t('Estimativa','Estimate'),t('Fonte','Source')],list)+
+ '<p class="fine">'+t('Só o cálculo complementar usa estes valores. Ficam fora das observações, recordes, classificações, dias de chuva e verificação dos modelos.','Only the supplementary calculation uses these values. They are excluded from observations, records, rankings, wet days and model verification.')+'</p>');
 }
 
 
@@ -749,13 +814,15 @@ const bPeriods=(rows,kind,current=today())=>rows.filter(r=>r.calendar_period_com
 async function bSource(){
  const [m,a,s,arc,ev,w]=await Promise.all([get(api('monthly')),get(api('annual')),cData('seasonal'),get(dailyFile,900000),get(api('events')),get(api('waves'))]);
  const raw=records(arc?.samples,true);
- return {monthly:bPeriods(m?.months||[],'monthly'),annual:bPeriods(a?.years||[],'annual'),seasonal:bPeriods(s?.seasons||[],'seasonal'),raw,events:ev?.events||[],waves:w||{},stale:[m,a,s,arc].some(r=>r?.stale)};
+ return {support:m?.report_support||{},monthly:bPeriods(m?.months||[],'monthly'),annual:bPeriods(a?.years||[],'annual'),seasonal:bPeriods(s?.seasons||[],'seasonal'),raw,events:ev?.events||[],waves:w||{},stale:[m,a,s,arc].some(r=>r?.stale)};
 }
 function bRows(r,source){
  const lookup=new Map(source.raw.filter(d=>d.date>=r.start&&d.date<=r.end).map(x=>[x.date,x]));
  return Array.from({length:days(r.start,r.end)},(_,i)=>{
  const iso=shift(r.start,i),o=lookup.get(iso);
- return {...o,x:i,iso,date:iso,logged:!!o};
+ const mm=source.support?.rain?.[iso];
+ const ext=!o&&valid(mm)&&+mm>=0&&+mm<1000&&r.missing_days?.includes(iso)?{rain_mm:+mm,recovered:true}:{};
+ return {...o,...ext,x:i,iso,date:iso,logged:!!o};
  });
 }
 const bNum=(list,k)=>list.map(r=>num(r[k])).filter(valid);
@@ -764,13 +831,15 @@ const bExtreme=(a,k,asc=false)=>a.filter(r=>valid(r[k])).sort((x,y)=>(x[k]-y[k])
 const bFmt=(v,u,n=1)=>val(v,u,n);
 const bSegment=(rows,title)=>{
  const n=rows.length,tt=bNum(rows,'tmean'),pp=bNum(rows,'rain_mm');
- return {name:title,n,start:rows[0]?.date,end:rows.at(-1)?.date,t:tt.length===n?avg(tt):null,r:pp.length===n?bSum(pp):null,rainDays:pp.length===n?pp.filter(x=>x>=1).length:null};
+ return {name:title,n,start:rows[0]?.date,end:rows.at(-1)?.date,t:tt.length?avg(tt):null,partial:tt.length!==n,rainPartial:pp.length!==n,r:pp.length?bSum(pp):null,rainDays:pp.length?pp.filter(x=>x>=1).length:null};
 };
 function bAnalysis(source,r){
  const isMonth=r.kind==='monthly',isYear=r.kind==='annual',isSeason=r.kind==='seasonal';
  const list=source[r.kind],peers=list.filter(z=>z.end<=r.end&&z.month===r.month&&z.season_key===r.season_key);
  const rows=bRows(r,source),o=r.observed||{},base=r.normal_1991_2020_same_period||{};
  const logged=rows.filter(z=>z.logged).length,full=bFull(r),okT=bValid(r,'tmean_c'),okP=bValid(r,'precip_mm');
+ const rain=bRainInfo(r,rows),estimates=bSupportMean(r,rows,source,rain);
+ const partial=!full||!okP||!okT;
  const dt=bDelta(r,'tmean_c'),dh=bDelta(r,'tmax_mean_c'),dl=bDelta(r,'tmin_mean_c'),rp=bRain(r),dp=bDelta(r,'precip_mm');
  const comparable=(k)=>peers.filter(z=>bValid(z,k));
  function rank(k){
@@ -785,11 +854,12 @@ function bAnalysis(source,r){
  const months=stamps.map((tag,i)=>{
   const m=parts.find(z=>z.start.slice(0,7)===tag);
   const own=rows.filter(z=>z.date.startsWith(tag)),pick=k=>m&&bValid(m,k)?num(m.observed[k]):null;
-  return {iso:tag+'-01',date:tag+'-01',x:i,name:month(+tag.slice(5),true),tmean:pick('tmean_c'),tmax:pick('tmax_mean_c'),tmin:pick('tmin_mean_c'),rain_mm:pick('precip_mm'),wind_gust_max:bExtreme(own,'wind_gust_max')?.wind_gust_max, sunshine_hours:pick('sunshine_hours'),rainDays:pick('rain_days'),frostDays:pick('frost_days'),normal:m?bNormal(m,'tmean_c'):null,normP:m?bNormal(m,'precip_mm'):null,delta:m?bDelta(m,'tmean_c'):null,m};
+  const water=bRainInfo(m,own),partial=!bFull(m);
+  return {partial,rainPartial:water.partial,rainCount:water.n,total:own.length,iso:tag+'-01',date:tag+'-01',x:i,name:month(+tag.slice(5),true),tmean:pick('tmean_c'),tmax:pick('tmax_mean_c'),tmin:pick('tmin_mean_c'),rain_mm:water.obs.precip_mm,wind_gust_max:bExtreme(own,'wind_gust_max')?.wind_gust_max, sunshine_hours:num(m?.observed?.sunshine_hours),rainDays:water.obs.rain_days,frostDays:pick('frost_days'),normal:m?bNormal(m,'tmean_c'):null,normP:m?bNormal(m,'precip_mm'):null,delta:m?bDelta(m,'tmean_c'):null,m};
  });
  const steps=isYear?months:rows.map(z=>({...z,normal:months.find(m=>m.date.slice(0,7)===z.date.slice(0,7))?.normal}));
- const segs=isMonth?[[0,10],[10,20],[20,rows.length]].map(([a,b])=>bSegment(rows.slice(a,b),t('Dias ','Days ')+(a+1)+'–'+b)):months.map(m=>({m:m.m,name:bCap(m.name),t:m.tmean,r:m.rain_mm,rainDays:m.rainDays,start:m.date}));
- const segWarm=bExtreme(segs,'t'),segWet=bExtreme(segs,'r');
+ const segs=isMonth?[[0,10],[10,20],[20,rows.length]].map(([a,b])=>bSegment(rows.slice(a,b),t('Dias ','Days ')+(a+1)+'–'+b)):months.map(m=>({m:m.m,partial:m.partial,rainPartial:m.rainPartial,name:bCap(m.name),t:m.tmean,r:m.rain_mm,rainDays:m.rainDays,start:m.date}));
+ const segWarm=bExtreme(segs.filter(x=>!x.partial),'t'),segWet=bExtreme(segs.filter(x=>!x.rainPartial),'r');
  const tx=bExtreme(rows,'tmax'),tn=bExtreme(rows,'tmin',true),lx=bExtreme(rows,'tmax',true),hn=bExtreme(rows,'tmin'),gw=bExtreme(rows,'wind_gust_max'),wet=bExtreme(rows,'rain_mm');
  const opts=recordOptions();
  function best(group,id){const metric=opts[group][1].find(m=>m.id===id);return recordSort(recordList(rows,group,metric),metric)[0]}
@@ -801,17 +871,20 @@ function bAnalysis(source,r){
  const share3=rolling&&sameP&&o.precip_mm>0?100*rolling.v/o.precip_mm:null;
  const stamp=capDay=>capDay.start===capDay.end?bDate(capDay.start):bDate(capDay.start)+' – '+bDate(capDay.end);
  const warn=[];
- if(!full)warn.push(t('Série incompleta. Os totais parciais ficam fora das classificações.','Incomplete series. Partial totals are excluded from rankings.'));
- if(!okT)warn.push(t('Cobertura térmica insuficiente para comparar médias.','Temperature coverage is insufficient for comparing means.'));
+ if(!full)warn.push(bLimitNote(rain,rows));
+ if(!okT)warn.push(t('Média térmica sem comparação.','No temperature comparison.'));
  if(!okP&&full)warn.push(t('Precipitação sem validação integral.','Rainfall has not been fully validated.'));
- if(logged!==r.days_available||full&&!completeness||okP&&completeness&&!sameP)warn.push(t('Há diferenças entre o resumo e o arquivo diário. Confirma a atualização da estação.','The daily archive and summary differ. Check the latest station update.'));
+ if(full&&(logged!==r.days_available||!completeness||okP&&!sameP))warn.push(t('Há diferenças entre o resumo e o arquivo diário. Confirma a atualização da estação.','The daily archive and summary differ. Check the latest station update.'));
  if(source.stale)warn.push(t('Cópia guardada. Confirma a ligação antes de divulgar.','Saved copy. Check connectivity before sharing.'));
- const coverage=f(r.days_available,0)+' / '+f(r.days_expected,0)+t(' dias',' days');
+ const coverage=f(r.days_available,0)+' / '+f(r.days_expected,0)+(!full?t(' dias completos',' complete days'):t(' dias',' days'));
  const quality=warn.join(' ');
  const metrics=cMetricSet().map(([k,name,u])=>{
   const hist=comparable(k).filter(x=>x.end<r.end),ref=avg(hist.map(a=>+a.observed[k])),v=bValid(r,k)?num(o[k]):null,n=bNormal(r,k);
   const dec=u==='°C'?2:u===t('dias','days')?0:1;
-  return {key:k,name,unit:u,n:hist.length,obs:f(v,dec),normal:f(n,2),delta:valid(v)&&valid(n)?signed(+(v-n).toFixed(2),2):'—',prior:f(ref,2),v};
+  const measured=bWater(k)?num(rain.obs[k]):num(o[k]);
+  const marked=bWater(k)?rain.partial:bThermal(k)?!okT:!full;
+  if(k==='precip_mm'&&rain.partial)name=t('Chuva medida','Measured rain');
+  return {key:k,name,unit:u,n:hist.length,obs:bStar(measured,marked,dec),normal:f(n,2),delta:valid(v)&&valid(n)?signed(+(v-n).toFixed(2),2):'—',prior:f(ref,2),v};
  });
  const high=(n,d,k,u='°C')=>({name:n,v:d?val(d[k],u):'—',when:d?bDate(d.date):'—',start:d?.date,end:d?.date,k});
  const run=(n,d,u)=>({name:n,v:d?u?val(d.v,u):cDuration(d.v):'—',when:d?stamp(d):'—',start:d?.start,end:d?.end,k:'rain_mm'});
@@ -823,9 +896,9 @@ function bAnalysis(source,r){
   high(t('Rajada mais forte','Peak gust'),gw,'wind_gust_max','km/h'),high(t('Maior insolação','Most sunshine'),bExtreme(rows,'sunshine_hours'),'sunshine_hours','h')
  ];
  const stats=[
-  {name:t('Temperatura média','Mean temperature'),v:val(okT?o.tmean_c:null,'°C',2),note:valid(dt)?diff(dt,'°C',2)+t(' face à normal',' vs normal'):t('Sem comparação','No comparison')},
-  {name:okP?RAIN():t('Chuva parcial','Partial rain'),v:val(o.precip_mm,'mm'),note:valid(rp)?val(rp,'%',0)+t(' da normal',' of normal'):t('Sem comparação','No comparison')},
-  {name:t('Dias de chuva','Rain days'),v:okP?bInt(o.rain_days):'—',note:t('Pelo menos 1 mm','At least 1 mm')},
+  {name:okT?t('Temperatura média','Mean temperature'):t('Média observada','Observed mean'),v:val(o.tmean_c,'°C',2),note:valid(dt)?diff(dt,'°C',2)+t(' face à normal',' vs normal'):t('Sem comparação','No comparison')},
+  {name:rain.partial?t('Chuva medida','Measured rain'):RAIN(),v:val(rain.obs.precip_mm,'mm'),note:rain.partial||rain.recovered?bDays(rain.n,rain.total):valid(rp)?val(rp,'%',0)+t(' da normal',' of normal'):t('Sem comparação','No comparison')},
+  {name:t('Dias de chuva','Rain days'),v:bStar(rain.obs.rain_days,rain.partial,0),note:t('Pelo menos 1 mm','At least 1 mm')},
   {name:t('Rajada máxima','Peak gust'),v:val(gw?.wind_gust_max,'km/h'),note:gw?bDate(gw.date):t('Sem leitura','No reading')}
  ];
  function place(stat,temp){
@@ -838,7 +911,11 @@ function bAnalysis(source,r){
  let headline;
  const tPart=valid(dt)?Math.abs(dt)<.005?t('Temperatura na normal','Temperature at the normal'):val(Math.abs(dt),'°C',2)+(dt>0?t(' acima da normal',' above normal'):t(' abaixo da normal',' below normal')):'';
  const pPart=valid(rp)?val(rp,'%',0)+t(' da chuva habitual',' of normal rain'):'';
- if(!full||!okP||!okT)headline=t('Leituras com cobertura parcial','Partial observation coverage');
+ if(partial){
+  const wetObserved=valid(rain.pct)&&rain.pct>100&&rain.aligned;
+  const rainLine=wetObserved?t('A chuva atingiu ','Rainfall reached ')+val(rain.pct,'%',1)+t(' da normal',' of normal'):rain.n?t('Chuva medida em ','Rain recorded for ')+bDays(rain.n,rain.total):'';
+  headline=[tPart,rainLine].filter(Boolean).join(' · ')||t('Leituras com cobertura parcial','Partial observation coverage');
+ }
  else if(isMonth&&share3>=50&&rolling.v>=5)headline=t('Três dias concentraram ','Three days accounted for ')+val(share3,'%',0)+t(' da chuva',' of rainfall');
  else if(okP&&o.precip_mm===0)headline=t('Sem chuva registada','No recorded rainfall');
  else if(isYear&&segWet&&segWet.r>0&&sameP)headline=bCap(segWet.name)+t(' reuniu ',' accounted for ')+val(segWet.r/o.precip_mm*100,'%',0)+t(' da chuva anual',' of annual rain');
@@ -852,7 +929,18 @@ function bAnalysis(source,r){
   const title=dh*dl<0&&Math.min(Math.abs(dh),Math.abs(dl))>=.2?t('Máximas e mínimas em sentidos opostos','Highs and lows on opposite sides of normal'):Math.abs(Math.abs(dh)-Math.abs(dl))<.1?t('Desvios de dimensão semelhante','Similar departures'):key==='tmax'?t('As máximas afastaram-se mais da normal','Highs departed further from normal'):t('As mínimas afastaram-se mais da normal','Lows departed further from normal');
   add(title,t('As máximas tiveram uma média de ','Daily highs averaged ')+val(o.tmax_mean_c,'°C',2)+' ('+diff(dh,'°C',2)+t(') e as mínimas de ',') and lows ')+val(o.tmin_mean_c,'°C',2)+' ('+diff(dl,'°C',2)+').',thermal());
  }
- if(okP&&valid(dp)){
+ if(partial&&rain.n){
+  const above=valid(rain.pct)&&rain.pct>100;
+  const caption=above?(rain.partial?t('Pelo menos ','At least '):'')+val(rain.obs.precip_mm-rain.normal,'mm')+t(' acima da normal',' above normal'):t('Precipitação observada','Observed rainfall');
+  const line=val(rain.obs.precip_mm,'mm')+t(' em ',' in ')+bDays(rain.n,rain.total)+(valid(rain.pct)?t(', o equivalente a ',', equivalent to ')+val(rain.pct,'%',1)+t(' da normal de ',' of the normal of ')+val(rain.normal,'mm'):'')+'.';
+  add(caption,line+(rain.partial?t(' O acumulado é parcial.',' This is a partial total.'):t(' A série de chuva está completa.',' Rainfall coverage is complete.')),analyse(t('Ver precipitação','Explore rainfall'),'rain_mm'));
+ }
+ if(estimates.length){
+  const label=t('Com estimativas','With estimates');
+  const src=[...new Set(estimates.flatMap(e=>e.sources))].join(' / ');
+  add(label,estimates.map(e=>bCap(e.txt)+' ('+cDuration(e.dates.length)+(e.dates.length===1?t(' estimado',' estimated'):t(' estimados',' estimated'))+')').join(' · ')+'. '+t('Fonte','Source')+' / '+esc(src.length>58?t('ver fontes no site','see website for sources'):src)+'. '+t('Fora das classificações.','Excluded from rankings.'));
+ }
+ if(!partial&&okP&&valid(dp)){
   const lead=Math.abs(dp)<.05?t('Chuva igual à normal','Rainfall at normal'):val(Math.abs(dp),'mm')+(dp>0?t(' acima da normal',' above normal'):t(' abaixo da normal',' below normal'));
   let p=t('A normal é de ','The normal is ')+val(base.precip_mm,'mm')+'.';
   if(rolling&&sameP&&valid(share3))p+=t(' De ',' From ')+bDate(rolling.start)+t(' a ',' to ')+bDate(rolling.end)+t(' caíram ',' rainfall totalled ')+val(rolling.v,'mm')+' ('+val(share3,'%',0)+t(' do total).',' of the total).');
@@ -863,26 +951,30 @@ function bAnalysis(source,r){
   }
   add(lead,p,rolling&&sameP?analyse(t('Ver os três dias','View the three days'),'rain_mm',rolling.start,rolling.end):analyse(t('Ver precipitação','Explore rainfall'),'rain_mm'));
  }
- if(full&&completeness&&waves.length){
+ if(!partial&&full&&completeness&&waves.length){
   const z=waves[0],hot=z.k==='heatwaves',clipped=z.a!==z.start||z.b!==z.end;
   add(hot?t('Onda de calor','Heatwave'):t('Onda de frio','Cold spell'),cSpan(z.start,z.end)+' · '+cDuration(z.days)+'. '+t('Desvio médio do episódio de ','Mean departure for this episode was ')+diff(z.mean_departure_c,'°C',2)+'.'+(clipped?' '+cDuration(days(z.a,z.b))+t(' neste boletim.',' in this report.') :''),go('climate',t('Ver episódio','Explore episode')+' ↗',{section:'waves',kind:z.k,event:z.start},'jump'));
  }else if(dry&&full&&sameP){
   add(t('Maior sequência seca','Longest dry spell'),cDuration(dry.v)+t(' com menos de 1 mm de chuva por dia. ',' with less than 1 mm per day. ')+cSpan(dry.start,dry.end)+'.',analyse(t('Ver sequência','View run'),'rain_mm',dry.start,dry.end));
  }
+ if(partial&&items.length<3&&isYear&&segWet?.r>0&&segWet.m&&rain.aligned&&rain.obs.precip_mm>0){
+  const title=t('Chuva em ','Rainfall in ')+month(segWet.m.month);
+  add(title,t('Em ','In ')+month(segWet.m.month)+t(' registaram-se ',' the station recorded ')+val(segWet.r,'mm')+t(', cerca de ',', about ')+val(100*segWet.r/rain.obs.precip_mm,'%',0)+t(' da chuva medida no ano.',' of annual measured rainfall.'),bIssueLink(segWet.m,t('Ler o mês','Read month')));
+ }
  if(items.length<3&&tx&&tn)add(t('Extremos observados','Observed extremes'),t('Entre ','From ')+val(tn.tmin,'°C')+' ('+bDate(tn.date)+')'+t(' e ',' to ')+val(tx.tmax,'°C')+' ('+bDate(tx.date)+').',thermal());
  if(!full&&items.length<3)add(t('Dias documentados','Recorded days'),coverage+'. '+t('As lacunas interrompem as sequências.','Gaps break consecutive runs.'),go('climate',t('Ver cobertura','View coverage')+' ↗',{section:'quality'},'jump'));
  const short=isMonth?t('O mês em três períodos','Three parts of the month'):t('Evolução mensal','Month by month');
- const side=segWarm&&segWet&&segWet.r>0&&sameP&&okT?(segWarm===segWet?t('Mais quente e mais chuvoso','Warmest and wettest')+' · '+bCap(segWarm.name):t('Mais quente','Warmest')+' · '+segWarm.name+'   /   '+t('Mais chuvoso','Wettest')+' · '+segWet.name):'';
+ const side=partial?t('* Valor parcial. Um dia sem leitura não conta como seco.','* Partial value. A day without readings does not count as dry.'):segWarm&&segWet&&segWet.r>0&&sameP&&okT?(segWarm===segWet?t('Mais quente e mais chuvoso','Warmest and wettest')+' · '+bCap(segWarm.name):t('Mais quente','Warmest')+' · '+segWarm.name+'   /   '+t('Mais chuvoso','Wettest')+' · '+segWet.name):'';
  const scope=t('A classificação compara períodos equivalentes em Ranhados até esta edição. O desvio compara com a normal de 1991–2020.','Ranks compare matching periods at Ranhados up to this issue. Departures refer to the 1991–2020 normal.');
  const comparative=(k,unit,n)=>{
    const a=comparable(k).filter(x=>x.end<r.end),ref=avg(a.map(v=>+v.observed[k]));
    return !a.length||!bValid(r,k)?'':diff(+(o[k]-ref).toFixed(n),unit,n)+t(' face à série anterior',' vs previous mean')+' (n='+a.length+')';
  };
- const contrasts=[comparative('tmean_c','°C',2),comparative('precip_mm','mm',1)];
- const method=t('Temperaturas em relação à normal 1991–2020 configurada na estação. A média local exclui a edição atual e os anos seguintes. Chuva a partir de 1 mm por dia. As sequências terminam nas falhas e nos limites do período.','Temperatures refer to the station’s configured 1991–2020 normal. Local means exclude the current edition and subsequent years. Wet days start at 1 mm. Runs stop at gaps and period boundaries.');
+ const contrasts=[comparative('tmean_c','°C',2),!pr&&rain.n?bDays(rain.n,rain.total)+t(' com leitura',' recorded'):comparative('precip_mm','mm',1)];
+ const method=partial?t('* Valor observado nos dias disponíveis. A chuva parcial fica fora das classificações e dos desvios da série. As médias térmicas usam os dias válidos. Só contam como dias de chuva os dias com pelo menos 1 mm.','* Measured on available days. Partial rainfall is excluded from rankings and formal departures. Temperature means use valid days. Wet days require at least 1 mm.'):t('Temperaturas em relação à normal 1991–2020 configurada na estação. A média local exclui a edição atual e os anos seguintes. Chuva a partir de 1 mm por dia. As sequências terminam nas falhas e nos limites do período.','Temperatures refer to the station’s configured 1991–2020 normal. Local means exclude the current edition and subsequent years. Wet days start at 1 mm. Runs stop at gaps and period boundaries.');
  const title=bCap(bName(r));
  const name='Meteo-Beira-Douro-'+(demo?'Demo-':'')+(r.month?r.year+'-'+String(r.month).padStart(2,'0'):r.season_key?r.year+'-'+r.season_key:r.year)+'-'+lang.toUpperCase()+'.pdf';
- return {r,source,list,rows,months,segs,steps,short,side,peers,axes,positions,contrasts,metrics,extremes,matches,waves,stats,headline,items,coverage,quality,scope,method,title,name,okT,okP,full,isMonth,isYear,isSeason,dt,dp,rp,share3,logged,tr,pr};
+ return {rain,estimates,partial,r,source,list,rows,months,segs,steps,short,side,peers,axes,positions,contrasts,metrics,extremes,matches,waves,stats,headline,items,coverage,quality,scope,method,title,name,okT,okP,full,isMonth,isYear,isSeason,dt,dp,rp,share3,logged,tr,pr};
 }
 
 
@@ -904,11 +996,11 @@ function bPanel(b){
  const {r,isMonth,isYear,source}=b;
  const chartRain=params.chart==='rain';
  const measures=chartRain?[serie('rain_mm',RAIN(),'mm',slate[0],'bar'),...(isYear?[serie('normP',cNormal,'mm',slate[1],'dash')]:[])]:[serie('tmean',t('Média','Mean'),'°C',slate[0]),serie('normal',cNormal,'°C',slate[1],'dash'),serie('tmax',isYear?t('Média das máximas','Mean high'):TMAX(),'°C','#a94e37'),serie('tmin',isYear?t('Média das mínimas','Mean low'):TMIN(),'°C','#3682ae')];
- const showDate=x=>isYear?bCap(month(+x.iso.slice(5,7))):bDate(x.date),idx=d=>b.steps.findIndex(x=>isYear?x.date.slice(0,7)===d?.slice(0,7):x.date===d);
+ const showDate=x=>isYear?bCap(month(+x.iso.slice(5,7)))+(chartRain&&x.rainPartial?' · '+bDays(x.rainCount,x.total):''):bDate(x.date),idx=d=>b.steps.findIndex(x=>isYear?x.date.slice(0,7)===d?.slice(0,7):x.date===d);
  const jump=chartRain?bExtreme(b.steps,'rain_mm'):bExtreme(b.steps,'tmax');
- const o={rows:b.steps,series:measures,title:isYear?t('Evolução mensal','Month by month'):t('Evolução diária','Day by day'),initial:Math.max(0,b.steps.indexOf(jump)),step:1,stamp:showDate,axis:x=>isYear?x.name:isMonth?x.x+1:bDate(x.date),
+ const o={rows:b.steps,series:measures,title:isYear?t('Evolução mensal','Month by month'):t('Evolução diária','Day by day'),initial:Math.max(0,b.steps.indexOf(jump)),step:1,stamp:showDate,axis:x=>isYear?x.name+(chartRain&&x.rainPartial?'*':''):isMonth?x.x+1:bDate(x.date),
   tools:seg('chart',[['temp',TEMP()],['rain',RAIN()]],chartRain?'rain':'temp',t('Variável','Variable')),
-  source:'Ranhados'+(isYear||!chartRain?t(' · normal mensal 1991–2020',' · monthly normal 1991–2020'):''),
+  source:'Ranhados'+(isYear&&chartRain&&b.rain.partial?t(' · * chuva parcial',' · * partial rain'):'')+(isYear||!chartRain?t(' · normal mensal 1991–2020',' · monthly normal 1991–2020'):''),
   extra:x=>isYear?x.m?bIssueLink(x.m,t('Ler o mês','Read month')):'':x.logged?cDay(x.date,chartRain?'rain_mm':'tmax'):'',stale:source.stale};
  const narratives=b.items.map((item,i)=>`<div><div class="b-item-no">0${i+1}</div><h3>${item.name}</h3><p>${item.body}</p>${item.target}</div>`).join('');
  const who=demo?t('Demonstração · Dados simulados','Preview · Simulated data'):t('Estação Meteorológica de Ranhados','Ranhados Weather Station');
@@ -916,8 +1008,8 @@ function bPanel(b){
  ${b.quality?`<div class="b-warning" role="status">${b.quality}</div>`:''}<section class="b-notes">${narratives}</section>`;
  const ext=table([t('Indicador','Measure'),t('Valor','Value'),t('Quando','When')],b.extremes.map(z=>[z.name,z.v,z.start?z.start===z.end?cDay(z.start,z.k,z.when):go('explore',z.when+' ↗',{period:'custom',metric:z.k,from:z.start,to:z.end},'jump'):'—']));
  const ef=`<section class="panel padded"><div class="phead"><h2>${t('Extremos observados','Observed extremes')}</h2>${anchor('records',label('records'),{year:r.year,month:r.month||''})}</div>${ext}<p class="fine">${t('Dias secos com menos de 1 mm. Sequências limitadas às datas do boletim.','Dry days have less than 1 mm. Runs are limited to these dates.')}</p></section>`;
- const periods=table([t('Intervalo','Interval'),t('Média · °C','Mean · °C'),t('Chuva · mm','Rain · mm'),t('Dias ≥ 1 mm','Days ≥ 1 mm')],b.segs.map(z=>[isMonth?go('explore',z.name+' ↗',{period:'custom',from:z.start,to:z.end,metric:'rain_mm',compare:'tmean'},'jump'):z.m?bIssueLink(z.m,z.name):z.name,f(z.t,2),f(z.r),bInt(z.rainDays)]));
- const same=table([t('Edição','Edition'),'°C',t('Desvio · °C','Departure · °C'),'mm',t('% normal','% normal')],b.peers.slice().reverse().map(x=>[x.end===r.end?`<b>${x.year}</b>`:bIssueLink(x,x.year),f(bValid(x,'tmean_c')?x.observed.tmean_c:null,2),signed(bDelta(x,'tmean_c'),2),f(bValid(x,'precip_mm')?x.observed.precip_mm:null),f(bRain(x),0)]));
+ const periods=table([t('Intervalo','Interval'),t('Média · °C','Mean · °C'),t('Chuva · mm','Rain · mm'),t('Dias ≥ 1 mm','Days ≥ 1 mm')],b.segs.map(z=>[isMonth?go('explore',z.name+' ↗',{period:'custom',from:z.start,to:z.end,metric:'rain_mm',compare:'tmean'},'jump'):z.m?bIssueLink(z.m,z.name):z.name,bStar(z.t,z.partial,2),bStar(z.r,z.rainPartial),bStar(z.rainDays,z.rainPartial,0)]));
+ const same=table([t('Edição','Edition'),'°C',t('Desvio · °C','Departure · °C'),'mm',t('% normal','% normal')],b.peers.slice().reverse().map(x=>[x.end===r.end?`<b>${x.year}</b>`:bIssueLink(x,x.year),f(bValid(x,'tmean_c')?x.observed.tmean_c:null,2),signed(bDelta(x,'tmean_c'),2),x===r?bStar(b.rain.obs.precip_mm,b.rain.partial):bStar(x.observed?.precip_mm,!bValid(x,'precip_mm')),f(bRain(x),0)]));
  const matrix=table([t('Indicador','Measure'),cObserved(),cNormal,t('Desvio','Departure'),t('Média anterior','Previous mean'),t('Anos','Years')],b.metrics.map(x=>[x.name+' · '+x.unit,x.obs,x.normal,x.delta,x.prior,String(x.n)]));
  const past=bMap(b);
  const relative=`<section class="panel padded"><div class="phead"><h2>${t('Lugar na série local','In the local record')}</h2>${anchor('climate',t('Ver histórico','View history'),{section:'history',yearMode:isMonth?'month':isYear?'full':'season',month:r.month,season:r.season_key})}</div>
@@ -925,10 +1017,11 @@ function bPanel(b){
  const waves=b.waves.map(z=>go('climate',(z.k==='heatwaves'?t('Onda de calor','Heatwave'):t('Onda de frio','Cold spell'))+' · '+cSpan(z.start,z.end)+' ↗',{section:'waves',kind:z.k,event:z.start},'jump')).join('');
  const storms=b.matches.map(z=>go('events',esc(z.name)+' · '+cSpan(z.start_date,z.end_date)+' ↗',{event:z.id},'jump')).join('');
  const context=waves||storms?details(t('Episódios neste período','Events in this period'),`<div class="b-episodes">${waves}${storms}${storms?`<p class="fine">${t('A coincidência das datas não atribui os valores locais a uma tempestade.','Matching dates alone do not attribute local readings to a storm.')}</p>`:''}</div>`):'';
- const methods=`<p>${b.method}</p><p>${t('Usam-se apenas períodos fechados. Uma média mensal admite até cinco dias em falta, no máximo três consecutivos. A média anual exige 95% dos dias. As estações do ano e os totais de chuva exigem cobertura completa.','Only closed periods are used. Monthly temperature means allow up to five missing days, at most three in a row. Annual means require 95% coverage. Seasons and rainfall totals require full coverage.')}</p>
+ const methods=`<p>${b.method}</p><p>${t('Usam-se apenas períodos fechados. Uma média mensal admite até cinco dias em falta, no máximo três consecutivos. A média anual exige 95% dos dias. A classificação da chuva exige cobertura completa. Os acumulados parciais ficam visíveis com a respetiva cobertura.','Only closed periods are used. Monthly temperature means allow up to five missing days, at most three in a row. Annual means require 95% coverage. Rain rankings require complete coverage. Partial amounts remain visible with coverage.')}</p>
  <p>${t('No inverno, o ano indicado é o de janeiro e fevereiro. Os desvios de temperatura usam a média mensal de referência, sem a tratar como previsão diária.','Winter is labelled by its January and February. Temperature departures use a monthly reference, not a daily prediction.')}</p>
  <p>${t('Boletim independente calculado com os dados da estação. Referências editoriais','Independent station report. Editorial references')} · <a class="jump" target="_blank" rel="noopener" href="https://www.ipma.pt/resources.www/docs/im.publicacoes/edicoes.online/20251114/yMMHwmhGxZmLmqIWsIHS/cli_20251001_20251031_pcl_mm_co_pt.pdf">IPMA</a> · <a class="jump" target="_blank" rel="noopener" href="https://www.aemet.es/documentos/es/serviciosclimaticos/vigilancia_clima/resumenes_climat/mensuales/2025/res_mens_clim_2025_10.pdf">AEMET</a></p>`;
  const final=`<div class="b-columns">${ef}<section class="panel padded"><div class="phead"><h2>${b.short}</h2></div>${periods}<p class="fine">${b.side}</p></section></div>${relative}${context}
+ ${bEstimateDetail(b)}
  ${details(t('Todos os indicadores','All indicators')+' · '+b.metrics.length,matrix)}
  ${details(t('Dados e critérios','Data and methods'),methods)}
  <div class="bridge-links">${bWholeDay(r,'tmean')}${!demo&&!b.isSeason?`<a class="quiet" href="${reportURL(r.year,r.month)}">${t('Anexo técnico em português','Technical appendix in Portuguese')} ↗</a>`:''}${anchor('climate',label('climate'))}</div>`;
@@ -1289,8 +1382,9 @@ function bDocument(b){
    if(isP){
     rows.forEach((r,j)=>{
      if(!valid(r.rain_mm)){ln(X(j)-1.4,bot+1,X(j)+1.4,bot-2,warm,1);return}
+     if(b.isYear)tx(X(j),Y(r.rain_mm)-4,f(r.rain_mm)+(r.rainPartial?'*':''),7.8,true,r.rainPartial?olive:ink,'center',dx-4);
      if(r.rain_mm<=0)return;
-     const bw=Math.min(21,dx*.68);rect(X(j)-bw/2,Y(r.rain_mm),bw,bot-Y(r.rain_mm),ink);
+     const bw=Math.min(21,dx*.68);rect(X(j)-bw/2,Math.min(bot-.45,Y(r.rain_mm)),bw,Math.max(.45,bot-Y(r.rain_mm)),r.rainPartial?olive:ink);
     });
    }else defs.forEach(([k,c])=>{
     let prev=null;rows.forEach((r,j)=>{
@@ -1304,12 +1398,12 @@ function bDocument(b){
   }
   lane(372,476,tv,false);
   tx(L,498,t('Precipitação','Precipitation')+'  /  mm',9,true,ink);
-  lane(509,562,pv,true);
+  lane(b.isYear?514:509,562,pv,true);
   for(let j=0;j<n;j++){
    if(!b.isYear&&j!==0&&j!==n-1&&((j+1)%(n>40?10:5)!==0||j>n-(n>40?8:3)))continue;
-   tx(X(j),577,b.isYear?bCap(rows[j].name):b.isMonth?String(j+1):bDate(rows[j].date),7.8,false,grey,'center',33)
+   tx(X(j),577,b.isYear?bCap(rows[j].name)+(rows[j].rainPartial?'*':''):b.isMonth?String(j+1):bDate(rows[j].date),7.8,false,grey,'center',33)
   }
-  tx(L,594,b.isYear?t('Médias mensais das temperaturas e totais mensais de chuva.','Monthly mean temperatures and rainfall totals.'):t('Extremos e média de cada dia. A linha tracejada é a normal da média mensal.','Daily extremes and mean. The dashed line is the monthly normal mean.'),8.3,false,grey,'left',M);
+  tx(L,594,b.isYear&&b.rain.partial?t('* Valores parciais. A verde, os meses com dias sem medição de chuva.','* Partial values. Months with missing rainfall data are shown in green.'):b.isYear?t('Médias mensais das temperaturas e totais mensais de chuva.','Monthly mean temperatures and rainfall totals.'):t('Extremos e média de cada dia. A linha tracejada é a normal da média mensal.','Daily extremes and mean. The dashed line is the monthly normal mean.'),8.3,false,grey,'left',M);
  }
  const edition=t('Boletim climatológico','Climate report')+'   /   '+editionName(b.r.kind);
  header(1,edition);
@@ -1368,7 +1462,7 @@ function bDocument(b){
   tx(ux,y+16,b.positions[i],12.2,true,ink,'left',244);
   if(b.contrasts[i])tx(ux,y+28,b.contrasts[i],8.3,false,olive,'left',244);
  }
- para(ux,257,mapOk?t('A verde, esta edição. O centro assinala 0 °C de desvio e 100% da chuva normal.','Green marks this edition. The centre is zero thermal departure and 100% of normal rain.'):t('A classificação só é atribuída a partir de três períodos válidos.','Rankings require at least three valid periods.'),238,8.5,10.8,false,grey,2);
+ para(ux,257,b.rain.partial?t('A chuva medida é um mínimo. Só entram na classificação os períodos completos.','Measured rain is a lower bound. Only complete periods are ranked.'):mapOk?t('A verde, esta edição. O centro assinala 0 °C de desvio e 100% da chuva normal.','Green marks this edition. The centre is zero thermal departure and 100% of normal rain.'):t('A classificação só é atribuída a partir de três períodos válidos.','Rankings require at least three valid periods.'),238,8.5,10.8,false,grey,2);
  tx(L,303,b.scope,8.7,false,grey,'left',M);
  tx(L,331,t('Indicadores climáticos','Climate indicators'),15,true);
  const col=[196,74,76,61,75,M-482];
@@ -1396,12 +1490,12 @@ function bDocument(b){
  tableRow(337,headings,cw,{head:true,h:18,sz:8.1,ind:4});
  const step=b.isMonth?12.4:17.3;
  tbl.forEach((v,i)=>{
-  const d=b.isMonth?v.date.slice(-2):bCap(v.name);
-  tableRow(355+i*step,[d,f(v.tmin),f(v.tmean),f(v.tmax),f(v.rain_mm),f(v.wind_gust_max),f(v.sunshine_hours),b.isMonth?f(v.uv_max_day):bInt(v.rainDays)],cw,{sz:b.isMonth?8.2:8.8,bold:2,h:step,fill:b.isMonth&&!v.logged?'#fcece5':i%2===0?pale:'',ind:5,border:!b.isMonth});
+  const d=b.isMonth?v.date.slice(-2):bCap(v.name)+(v.partial?'*':'');
+  tableRow(355+i*step,[d,f(v.tmin),f(v.tmean),f(v.tmax),bStar(v.rain_mm,v.rainPartial),f(v.wind_gust_max),bStar(v.sunshine_hours,v.partial),b.isMonth?f(v.uv_max_day):bStar(v.rainDays,v.rainPartial,0)],cw,{sz:b.isMonth?8.2:8.8,bold:2,h:step,fill:b.isMonth&&!v.logged?'#fcece5':i%2===0?pale:'',ind:5,border:!b.isMonth});
  });
  let top=355+tbl.length*step;
  if(!b.isMonth){
-  para(L,top+15,t('Máximas e mínimas são médias mensais. A rajada é o maior valor registado no mês.','Highs and lows are monthly means. Gust is the highest logged value for the month.'),M,8.3,11,false,grey,2);
+  para(L,top+15,b.partial?t('* Mês com falhas. Os valores com asterisco são parciais. Máximas e mínimas são médias dos dias observados.','* Incomplete month. Starred values are partial. Highs and lows are means of the days observed.'):t('Máximas e mínimas são médias mensais. A rajada é o maior valor registado no mês.','Highs and lows are monthly means. Gust is the highest logged value for the month.'),M,8.3,11,false,grey,2);
   top+=43;
   tx(L,top,t('Episódios de calor e frio','Heat and cold episodes'),14.5,true);
   top+=11;
@@ -1415,7 +1509,7 @@ function bDocument(b){
    tx(L,top+14,t('Episódios apresentados','Episodes shown')+'  '+nW+' / '+b.waves.length+'   ·   '+t('Por duração dentro do período, com as datas integrais.','Ordered by duration within this issue, full dates shown.'),8.1,false,grey);
   }else tx(L,top+15,t('Sem episódios confirmados no arquivo consultado.','No confirmed episodes in the available archive.'),9.2,false,grey);
  }else{
-  tx(L,top+13,b.segs.map(s=>s.name+'   '+val(s.t,'°C')+'  /  '+val(s.r,'mm')).join('       ·       '),8.1,true,olive,'left',M);
+  tx(L,top+13,b.segs.map(s=>s.name+'   '+val(s.t,'°C')+'  /  '+val(s.r,'mm')+(s.rainPartial?'*':'')).join('       ·       '),8.1,true,olive,'left',M);
  }
  if(b.matches.length){
   const events=b.matches.slice(0,3).map(e=>e.name).join(' · ')+(b.matches.length>3?' +'+(b.matches.length-3):'');
@@ -1441,7 +1535,7 @@ function bDocument(b){
  });
  const kids=pages.map(s=>{const data=put(stream(s));return put(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 ${fontIds[0]} 0 R /F2 ${fontIds[1]} 0 R >> >> /Contents ${data} 0 R >>`)+' 0 R'});
  objs[2]='<< /Type /Pages /Count '+pages.length+' /Kids ['+kids.join(' ')+'] >>';
- const info=put('<< /Title <'+hex((demo?'Demo - ':'')+edition+' - '+b.title)+'> /Author (Meteo Beira Douro) /Creator (Meteo Beira Douro 4.2) >>');
+ const info=put('<< /Title <'+hex((demo?'Demo - ':'')+edition+' - '+b.title)+'> /Author (Meteo Beira Douro) /Creator (Meteo Beira Douro 4.2.1) >>');
  let pdf='%PDF-1.4\n%MBD\n',entries=['0000000000 65535 f '];
  for(let i=1;i<objs.length;i++){entries.push(String(pdf.length).padStart(10,'0')+' 00000 n ');pdf+=i+' 0 obj\n'+objs[i]+'\nendobj\n'}
  const start=pdf.length;pdf+='xref\n0 '+entries.length+'\n'+entries.join('\n')+'\ntrailer\n<< /Size '+objs.length+' /Root 1 0 R /Info '+info+' 0 R >>\nstartxref\n'+start+'\n%%EOF\n';
@@ -1665,7 +1759,7 @@ async function contactView(){
   const data=Object.fromEntries(new FormData(form)),btn=$('button',form),msg=$('[role=status]',form);
   if(data.message.trim().length<10){msg.textContent=t('Escreve pelo menos 10 caracteres.','Please enter at least 10 characters.');return}
   btn.disabled=true;msg.textContent=t('A enviar…','Sending…');
-  try{const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...data,page:origin,version:'4.2.0',started_at:started})});if(!r.ok)throw Error();form.reset();msg.textContent=t('Mensagem enviada.','Message sent.')}
+  try{const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...data,page:origin,version:'4.2.1',started_at:started})});if(!r.ok)throw Error();form.reset();msg.textContent=t('Mensagem enviada.','Message sent.')}
   catch{msg.textContent=t('Não foi possível enviar. Tenta novamente mais tarde.','Message not sent. Please try again later.')}finally{btn.disabled=false}
  });
  }];
@@ -1723,7 +1817,7 @@ function chrome(){
  <div class="dirbody">${sub}</div>${extra?`<div class="dirplus">${extra}</div>`:''}</nav><nav id="v-results" hidden aria-label="${prompt}" aria-live="polite"></nav></div></div></header>
  <div class="wrap" id="v-banners" aria-live="polite"></div><main class="wrap" tabindex="-1" id="main-content"></main>
  <nav class="mobnav" aria-label="${t('Acesso rápido','Quick access')}">${mobile}<button data-menu aria-controls="v-drawer" aria-expanded="false">${lines('menu')}<span>Menu</span></button></nav>
- <footer class="bottom"><div class="wrap"><div>${go('now',`<img class="brand" alt="Meteo Beira Douro" src="${asset('marca/marca-horizontal-branco.svg')}">`)}<small>Ranhados · Mêda · 4.2.0</small></div><nav>${go('station')}${go('status')}${go('data')}${go('contact')}${go('privacy')}${native}</nav></div></footer>`;
+ <footer class="bottom"><div class="wrap"><div>${go('now',`<img class="brand" alt="Meteo Beira Douro" src="${asset('marca/marca-horizontal-branco.svg')}">`)}<small>Ranhados · Mêda · 4.2.1</small></div><nav>${go('station')}${go('status')}${go('data')}${go('contact')}${go('privacy')}${native}</nav></div></footer>`;
 }
 function searchSite(text){
  const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
@@ -1844,7 +1938,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#v-drawer,[data-menu
 window.addEventListener('popstate',()=>{readUrl();draw(true)});
 window.addEventListener('online',()=>{local.clear();draw(false)});
 window.addEventListener('offline',()=>{messages(epoch)});
-if(!demo&&'serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js?v=4.2.0',{scope:'/'}).catch(()=>{});
+if(!demo&&'serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js?v=4.2.1',{scope:'/'}).catch(()=>{});
 readUrl();draw(true);
 })();
 

@@ -1,4 +1,4 @@
-const VERSION='4.2.0';
+const VERSION='4.2.1';
 const STATIC_CACHE=`meteo-ranhados-static-${VERSION}`;
 const DATA_CACHE=`meteo-ranhados-data-${VERSION}`;
 const STATIC_SHELL=[
