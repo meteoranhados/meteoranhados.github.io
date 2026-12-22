@@ -4,7 +4,7 @@
   "promoted": false,
   "model_id": "MRL-20261221-724",
   "version": "4.3.0",
-  "generated_utc": "2026-12-22T22:30:08+00:00",
+  "generated_utc": "2026-12-22T23:00:34+00:00",
   "trained_through": "2026-12-21",
   "training_samples_by_lead": {
     "1": 724,
@@ -89961,21 +89961,21 @@
         ]
       },
       "tmean": {
-        "value": 2.74,
+        "value": 2.81,
         "interval80": [
-          -1.32,
-          6.8
+          -1.26,
+          6.87
         ],
         "empirical_mae": 2.48,
-        "model_spread": 0.66,
+        "model_spread": 0.48,
         "confidence": "low",
         "models": [
           {
             "model": "best_match",
             "label": "Best Match",
-            "raw": 3.54,
+            "raw": 3.72,
             "bias": 1.168,
-            "corrected": 2.37,
+            "corrected": 2.55,
             "mae_context": 2.325,
             "n": 20,
             "context_bucket": "full:DJF|dry|mixed|calm|humid"
@@ -90005,21 +90005,21 @@
       "precip": {
         "probability_pct": 1.0,
         "expected_mm": 0.0,
-        "conditional_mm": 0.1,
+        "conditional_mm": 0.0,
         "conditional_range80_mm": [
           0.0,
-          0.1
+          0.0
         ],
         "confidence": "low",
-        "raw_model_mean_mm": 0.1,
-        "raw_model_spread_mm": 0.3,
+        "raw_model_mean_mm": 0.0,
+        "raw_model_spread_mm": 0.0,
         "n_context": 20,
         "context_bucket": "full:DJF|dry|mixed|calm|humid",
         "models": [
           {
             "model": "best_match",
             "label": "Best Match",
-            "raw": 0.3
+            "raw": 0.0
           },
           {
             "model": "ecmwf",
@@ -90043,7 +90043,7 @@
         "wind": "calm",
         "humidity": "humid",
         "pressure": "high",
-        "raw_precip_mean": 0.1,
+        "raw_precip_mean": 0.0,
         "rain_vote": 0.0
       },
       "scenario_label": "sinal seco · nebulosidade variável · vento fraco"
@@ -146411,5 +146411,5 @@
     "validation": "holdout cronológico e comparação estritamente pareada: Meteo Beira Douro e Best Match são avaliados nos mesmos dias",
     "safety": "permanece no Observatório como experimental; não substitui automaticamente a previsão pública"
   },
-  "forecast_updated_utc": "2026-12-22T22:30:08+00:00"
+  "forecast_updated_utc": "2026-12-22T23:00:34+00:00"
 }
