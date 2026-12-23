@@ -4,7 +4,7 @@
   "promoted": false,
   "model_id": "MRL-20261222-429",
   "version": "4.3.0",
-  "generated_utc": "2026-12-23T18:44:28+00:00",
+  "generated_utc": "2026-12-23T19:14:50+00:00",
   "trained_through": "2026-12-22",
   "training_samples_by_lead": {
     "1": 429,
@@ -38963,14 +38963,14 @@
         "season": "DJF",
         "month": 12,
         "rain_signal": "dry",
-        "cloud": "clear",
+        "cloud": "mixed",
         "wind": "calm",
         "humidity": "humid",
         "pressure": "high",
         "raw_precip_mean": 0.0,
         "rain_vote": 0.0
       },
-      "scenario_label": "sinal seco · céu pouco nublado · vento fraco"
+      "scenario_label": "sinal seco · nebulosidade variável · vento fraco"
     },
     "7": {
       "tmax": {
@@ -39040,23 +39040,23 @@
         ]
       },
       "precip": {
-        "probability_pct": 24.2,
-        "expected_mm": 0.5,
-        "conditional_mm": 2.08,
+        "probability_pct": 35.8,
+        "expected_mm": 1.24,
+        "conditional_mm": 3.47,
         "conditional_range80_mm": [
-          0.51,
-          5.03
+          0.85,
+          8.38
         ],
         "confidence": "high",
-        "raw_model_mean_mm": 0.52,
-        "raw_model_spread_mm": 0.56,
+        "raw_model_mean_mm": 0.87,
+        "raw_model_spread_mm": 1.6,
         "n_context": 109,
         "context_bucket": "season:DJF",
         "models": [
           {
             "model": "best_match",
             "label": "Best Match",
-            "raw": 0.76
+            "raw": 1.8
           },
           {
             "model": "ecmwf",
@@ -39080,8 +39080,8 @@
         "wind": "breezy",
         "humidity": "humid",
         "pressure": "high",
-        "raw_precip_mean": 0.52,
-        "rain_vote": 0.0
+        "raw_precip_mean": 0.867,
+        "rain_vote": 0.333
       },
       "scenario_label": "chuva incerta · nebulosidade variável · vento moderado"
     }
@@ -46269,5 +46269,5 @@
     "validation": "holdout cronológico e comparação estritamente pareada: Meteo Beira Douro e Best Match são avaliados nos mesmos dias",
     "safety": "permanece no Observatório como experimental; não substitui automaticamente a previsão pública"
   },
-  "forecast_updated_utc": "2026-12-23T18:44:28+00:00"
+  "forecast_updated_utc": "2026-12-23T19:14:50+00:00"
 }
