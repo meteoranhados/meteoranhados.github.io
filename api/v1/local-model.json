@@ -4,7 +4,7 @@
   "promoted": false,
   "model_id": "MRL-20261222-429",
   "version": "4.3.0",
-  "generated_utc": "2026-12-23T05:04:09+00:00",
+  "generated_utc": "2026-12-23T05:34:33+00:00",
   "trained_through": "2026-12-22",
   "training_samples_by_lead": {
     "1": 429,
@@ -39040,23 +39040,23 @@
         ]
       },
       "precip": {
-        "probability_pct": 24.2,
-        "expected_mm": 0.26,
-        "conditional_mm": 1.07,
+        "probability_pct": 35.8,
+        "expected_mm": 0.75,
+        "conditional_mm": 2.08,
         "conditional_range80_mm": [
-          0.26,
-          2.58
+          0.51,
+          5.03
         ],
         "confidence": "high",
-        "raw_model_mean_mm": 0.27,
-        "raw_model_spread_mm": 0.8,
+        "raw_model_mean_mm": 0.52,
+        "raw_model_spread_mm": 1.4,
         "n_context": 109,
         "context_bucket": "season:DJF",
         "models": [
           {
             "model": "best_match",
             "label": "Best Match",
-            "raw": 0.0
+            "raw": 0.16
           },
           {
             "model": "ecmwf",
@@ -39066,7 +39066,7 @@
           {
             "model": "gfs",
             "label": "GFS",
-            "raw": 0.8
+            "raw": 1.4
           }
         ]
       },
@@ -39076,14 +39076,14 @@
         "season": "DJF",
         "month": 12,
         "rain_signal": "trace",
-        "cloud": "clear",
+        "cloud": "mixed",
         "wind": "calm",
         "humidity": "humid",
         "pressure": "high",
-        "raw_precip_mean": 0.267,
-        "rain_vote": 0.0
+        "raw_precip_mean": 0.52,
+        "rain_vote": 0.333
       },
-      "scenario_label": "chuva incerta · céu pouco nublado · vento fraco"
+      "scenario_label": "chuva incerta · nebulosidade variável · vento fraco"
     }
   },
   "state": {
@@ -46269,5 +46269,5 @@
     "validation": "holdout cronológico e comparação estritamente pareada: Meteo Beira Douro e Best Match são avaliados nos mesmos dias",
     "safety": "permanece no Observatório como experimental; não substitui automaticamente a previsão pública"
   },
-  "forecast_updated_utc": "2026-12-23T05:04:09+00:00"
+  "forecast_updated_utc": "2026-12-23T05:34:33+00:00"
 }
