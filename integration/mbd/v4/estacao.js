@@ -1,4 +1,4 @@
-/* Meteo Beira Douro 4.3.0 · interface local. Todos os textos do percurso principal têm duas versões. */
+/* Meteo Beira Douro 4.3.1 · interface local. Todos os textos do percurso principal têm duas versões. */
 (()=>{
 'use strict';
 const D=window.MeteoDados,{valid,num,avg,shift,days,columns,stats,nearest,records,verification,climateMetric,csv,dayMs}=D;
@@ -58,6 +58,10 @@ const share=()=>demo?'':`<button id="v-share" class="quiet" title="${t('Copiar e
 const api=n=>'/api/v1/'+n+'.json';
 const local=new Map();
 async function get(path,ttl=180000){
+ if(demo&&path===api('status')&&['1','zeros'].includes(params.avaria)){
+   const st=demo.files[path]||{};
+   return {...st,overall:'attention',station:{...st.station,thermal_unavailable:true,thermal_reason:params.avaria==='zeros'?'zero_pair':'maintenance'}};
+ }
  if(demo)return demo.files[path]??null;
  const cached=local.get(path);
  if(cached&&Date.now()-cached.at<ttl)return cached.data;
@@ -701,8 +705,10 @@ function visibleNow(cur){
  const at=String(d.timehhmmss||'').match(/^(\d{1,2}):(\d\d)/);
  const minute=s=>Date.parse(s+'Z')/60000;
  const age=isISO(stamp)&&at?minute(lisbon(now()))-minute(stamp+'T'+at[1].padStart(2,'0')+':'+at[2]):null;
- const bad=oldObservation(cur)||cur?.thermal_unavailable||cur?.thermal_maintenance||alarm(d.DataStopped)||alarm(d.SensorContactLost)||!valid(d.temp)||Math.abs(d.temp)>60||age!==null&&(!valid(age)||age>20||age< -5);
- if(bad)for(const k of ['temp','tempTH','tempTL','TtempTH','TtempTL','feelslike','apptemp','dew','wchill','heatindex','humidex','cloudbasevalue','ET','chillhoursToday','avgtemp'])delete d[k];
+ const zero=v=>typeof v==='number'?v===0:typeof v==='string'&&/^[+-]?0+(?:[.,]0+)?$/.test(v.trim());
+ const bad=zero(d.temp)&&zero(d.hum)||oldObservation(cur)||cur?.thermal_unavailable||cur?.thermal_maintenance||alarm(d.DataStopped)||alarm(d.SensorContactLost)||!valid(d.temp)||Math.abs(d.temp)>60||age!==null&&(!valid(age)||age>20||age< -5);
+ if(bad&&zero(d.hum))delete d.hum;
+ if(bad)for(const k of ['BlackGlobeTemp','WetBulbGlobeTemp','WBGTlevel','temp','tempTH','tempTL','TtempTH','TtempTL','feelslike','apptemp','dew','wchill','heatindex','humidex','cloudbasevalue','ET','chillhoursToday','avgtemp'])delete d[k];
  return d;
 }
 function direction(v){return valid(v)?windNames()[(Math.round(+v/22.5)%16+16)%16]:'—'}
@@ -729,6 +735,7 @@ function skyNote(list){
 async function homeView(){
  let [cur,fc,history]=await Promise.all([get(api('current'),55000),get(api('forecast')),get(api('graph-24h'),55000)]);
  if(demo&&params.avaria==='1')cur={...cur,thermal_maintenance:true};
+ if(demo&&params.avaria==='zeros')cur={...cur,data:{...cur.data,temp:0,hum:0,dew:0,feelslike:0,tempTH:0,tempTL:0}};
  const d=visibleNow(cur);
  const rows=records(history?.samples),limit=['14','15'].includes(params.limit)?15:7;
  const metrics=measureList(false).filter(m=>['temp','rain_mm','wind_avg','pressure','hum','solar','uv'].includes(m.k));
@@ -1671,7 +1678,7 @@ function bDocument(b){
  });
  const kids=pages.map(s=>{const data=put(stream(s));return put(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 ${fontIds[0]} 0 R /F2 ${fontIds[1]} 0 R >> >> /Contents ${data} 0 R >>`)+' 0 R'});
  objs[2]='<< /Type /Pages /Count '+pages.length+' /Kids ['+kids.join(' ')+'] >>';
- const info=put('<< /Title <'+hex((demo?'Demo - ':'')+edition+' - '+b.title)+'> /Author (Meteo Beira Douro) /Creator (Meteo Beira Douro 4.3.0) >>');
+ const info=put('<< /Title <'+hex((demo?'Demo - ':'')+edition+' - '+b.title)+'> /Author (Meteo Beira Douro) /Creator (Meteo Beira Douro 4.3.1) >>');
  let pdf='%PDF-1.4\n%MBD\n',entries=['0000000000 65535 f '];
  for(let i=1;i<objs.length;i++){entries.push(String(pdf.length).padStart(10,'0')+' 00000 n ');pdf+=i+' 0 obj\n'+objs[i]+'\nendobj\n'}
  const start=pdf.length;pdf+='xref\n0 '+entries.length+'\n'+entries.join('\n')+'\ntrailer\n<< /Size '+objs.length+' /Root 1 0 R /Info '+info+' 0 R >>\nstartxref\n'+start+'\n%%EOF\n';
@@ -1871,6 +1878,9 @@ async function statusView(){
  const d=await get(api('status'),30000);if(!d)return [head(label('status'))+empty(t('Sem resposta da estação.','The station did not respond.'))];
  const st=d.station||{},a=st.alarms||{},q=d.data||{},alerts={data_stopped:t('Receção interrompida','Reception stopped'),data_spike:t('Leitura anómala','Data spike'),battery_low:t('Bateria fraca','Low battery'),sensor_contact_lost:t('Sem contacto com um sensor','Sensor contact lost'),error:t('Erro da estação','Station error')};
  const active=Object.entries(alerts).filter(([k])=>a[k]).map(x=>x[1]);
+ if(st.thermal_reason==='zero_pair')active.push(t('Temperatura e humidade exteriores em simultâneo a zero. Leituras excluídas.','Outdoor temperature and humidity are both zero. Readings excluded.'));
+ else if(st.thermal_reason==='maintenance')active.push(t('Termómetro em manutenção','Thermometer under maintenance'));
+ else if(st.thermal_unavailable)active.push(t('Temperatura indisponível','Temperature unavailable'));
  const state=obj=>!obj?t('Sem informação','No information'):obj.stale?t('Em cache','Cached'):obj.available?t('Disponível','Available'):t('Indisponível','Unavailable');
  return [head(t('Estado da estação','Station status'),esc(d.generated_utc?timestamp(d.generated_utc):'Ranhados'))+
  `<div class="panel padded"><h2>${statusText(d.overall)}</h2><p>${active.join(' · ')}</p>${table([t('Serviço','Service'),label('status')],[['Cumulus MX',state(st)],[label('forecast'),state(d.forecast)],['IPMA',state(d.ipma)],[label('explore'),state(d.graphs)]])}</div><div class="stats panel">${card(t('Último dia fechado','Latest closed day'),q.last_closed_day?date(q.last_closed_day,true):'—')}${card(t('Dias válidos','Valid days'),f(q.valid_days,0))}${card(t('Dias em falta','Missing days'),f(q.missing_days,0))}</div>${anchor('contact',t('Reportar um problema','Report a problem'))}`];
@@ -1895,7 +1905,7 @@ async function contactView(){
   const data=Object.fromEntries(new FormData(form)),btn=$('button',form),msg=$('[role=status]',form);
   if(data.message.trim().length<10){msg.textContent=t('Escreve pelo menos 10 caracteres.','Please enter at least 10 characters.');return}
   btn.disabled=true;msg.textContent=t('A enviar…','Sending…');
-  try{const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...data,page:origin,version:'4.3.0',started_at:started})});if(!r.ok)throw Error();form.reset();msg.textContent=t('Mensagem enviada.','Message sent.')}
+  try{const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...data,page:origin,version:'4.3.1',started_at:started})});if(!r.ok)throw Error();form.reset();msg.textContent=t('Mensagem enviada.','Message sent.')}
   catch{msg.textContent=t('Não foi possível enviar. Tenta novamente mais tarde.','Message not sent. Please try again later.')}finally{btn.disabled=false}
  });
  }];
@@ -1996,7 +2006,7 @@ function chrome(){
  <div class="dirbody">${sub}</div>${extra?`<div class="dirplus">${extra}</div>`:''}</nav><nav id="v-results" hidden aria-label="${prompt}" aria-live="polite"></nav></div></div></header>
  <div class="wrap" id="v-banners" aria-live="polite"></div><main class="wrap" tabindex="-1" id="main-content"></main>
  <nav class="mobnav" aria-label="${t('Acesso rápido','Quick access')}">${mobile}<button data-menu aria-controls="v-drawer" aria-expanded="false">${lines('menu')}<span>Menu</span></button></nav>
- <footer class="bottom"><div class="wrap"><div>${go('now',`<img class="brand" alt="Meteo Beira Douro" src="${asset('marca/marca-horizontal-branco.svg')}">`)}<small>Ranhados · Mêda · 4.3.0</small></div><nav>${go('station')}${go('status')}${go('data')}${go('contact')}${go('privacy')}</nav><details id="v-visits" hidden></details></div></footer>`;
+ <footer class="bottom"><div class="wrap"><div>${go('now',`<img class="brand" alt="Meteo Beira Douro" src="${asset('marca/marca-horizontal-branco.svg')}">`)}<small>Ranhados · Mêda · 4.3.1</small></div><nav>${go('station')}${go('status')}${go('data')}${go('contact')}${go('privacy')}</nav><details id="v-visits" hidden></details></div></footer>`;
 }
 function searchSite(text){
  const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
@@ -2126,7 +2136,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')dismissTheme(true)})
 window.addEventListener('popstate',()=>{readUrl();draw(true)});
 window.addEventListener('online',()=>{local.clear();draw(false)});
 window.addEventListener('offline',()=>{messages(epoch)});
-if(!demo&&'serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js?v=4.3.0',{scope:'/'}).catch(()=>{});
+if(!demo&&'serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js?v=4.3.1',{scope:'/'}).catch(()=>{});
 readUrl();draw(true);
 })();
 

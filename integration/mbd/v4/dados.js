@@ -1,4 +1,4 @@
-/* Meteo Beira Douro 4.3.0 · funções puras partilhadas pelas duas línguas. */
+/* Meteo Beira Douro 4.3.1 · funções puras partilhadas pelas duas línguas. */
 (function(host){
 'use strict';
 const valid=x=>(typeof x==='number'||typeof x==='string'&&x.trim()!=='')&&Number.isFinite(+x);
@@ -34,7 +34,12 @@ function records(samples,daily=false){
  for(const r of samples||[]){
    const x=daily&&r.date?Date.parse(r.date+'T12:00Z'):num(r.time_ms);
    if(x==null||!Number.isFinite(x))continue;
-   byTime.set(x,{...r,x});
+   const item={...r,x};
+   // Também protege leituras antigas presentes na cache do navegador.
+   if(!daily&&num(r.temp)===0&&num(r.hum)===0){
+     for(const k of ['temp','temp_min','temp_max','temp_avg','hum','hum_min','hum_max','dew','feelslike','wind_chill','heat_index','apparent','humidex','et'])delete item[k];
+   }
+   byTime.set(x,item);
  }
  return [...byTime.values()].sort((a,b)=>a.x-b.x);
 }

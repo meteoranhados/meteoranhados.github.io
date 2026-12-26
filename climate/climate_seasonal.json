@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-26T00:01:43+00:00",
+  "generated_utc": "2026-12-26T12:38:39+00:00",
   "seasons": [
     {
       "start": "2022-01-01",
@@ -2303,62 +2303,58 @@
     },
     {
       "start": "2026-12-01",
-      "end": "2026-12-25",
-      "days_expected": 25,
-      "days_available": 22,
-      "coverage_pct": 88.0,
-      "missing_day_count": 3,
-      "missing_days": [
-        "2026-12-17",
-        "2026-12-18",
-        "2026-12-19"
-      ],
-      "complete": false,
-      "comparison_eligible": false,
+      "end": "2026-12-16",
+      "days_expected": 16,
+      "days_available": 16,
+      "coverage_pct": 100.0,
+      "missing_day_count": 0,
+      "missing_days": [],
+      "complete": true,
+      "comparison_eligible": true,
       "observed": {
-        "tmax_mean_c": 4.0,
-        "tmean_c": 2.34,
-        "tmin_mean_c": 0.79,
-        "precip_mm": 25.4,
+        "tmax_mean_c": 5.49,
+        "tmean_c": 3.21,
+        "tmin_mean_c": 1.08,
+        "precip_mm": 12.2,
         "tropical_nights": 0,
         "frost_days": 5,
-        "tmin_le_0": 11,
+        "tmin_le_0": 5,
         "tmax_ge_25": 0,
         "tmax_ge_30": 0,
         "tmax_gt_35": 0,
         "tmax_ge_40": 0,
-        "rain_days": 2,
-        "rain_gt_10": 1,
+        "rain_days": 1,
+        "rain_gt_10": 0,
         "rain_gt_20": 0,
         "rain_gt_30": 0,
         "heatwave_days": 0,
         "coldwave_days": 0,
-        "et_mm": 7.79,
-        "sunshine_hours": 15.2,
-        "heating_degree_days": 288.6,
+        "et_mm": 4.53,
+        "sunshine_hours": 13.3,
+        "heating_degree_days": 241.4,
         "cooling_degree_days": 0.0,
-        "chill_hours_season_end": 507.4
+        "chill_hours_season_end": 488.8
       },
       "normal_1991_2020_same_period": {
         "tmax_mean_c": 8.77,
         "tmean_c": 5.32,
         "tmin_mean_c": 1.88,
-        "precip_mm": 63.63,
+        "precip_mm": 40.72,
         "tropical_nights": 0.0,
-        "cold_hours": 436.69,
-        "frost_days": 6.8,
+        "cold_hours": 279.48,
+        "frost_days": 4.35,
         "tmax_gt_35": 0.0,
-        "rain_days": 6.64,
-        "rain_gt_10": 2.18,
-        "rain_gt_20": 0.81,
-        "rain_gt_30": 0.27
+        "rain_days": 4.25,
+        "rain_gt_10": 1.39,
+        "rain_gt_20": 0.52,
+        "rain_gt_30": 0.17
       },
       "anomaly": {
-        "tmax_c": -4.77,
-        "tmean_c": -2.98,
-        "tmin_c": -1.09,
-        "precip_mm": -38.23,
-        "precip_pct_normal": 39.9
+        "tmax_c": -3.28,
+        "tmean_c": -2.11,
+        "tmin_c": -0.8,
+        "precip_mm": -28.52,
+        "precip_pct_normal": 30.0
       },
       "quadrant_simple": "frio / seco",
       "extremes": {
@@ -2371,28 +2367,28 @@
           "date": "2026-12-16"
         },
         "max_daily_precip": {
-          "value_mm": 12.7,
-          "date": "2026-12-20"
+          "value_mm": 8.9,
+          "date": "2026-12-16"
         }
       },
       "rolling_precip_max": {
         "1": {
           "window_days": 1,
-          "precip_mm": 12.7,
-          "start": "2026-12-20",
-          "end": "2026-12-20"
+          "precip_mm": 8.9,
+          "start": "2026-12-16",
+          "end": "2026-12-16"
         },
         "3": {
           "window_days": 3,
-          "precip_mm": 13.2,
-          "start": "2026-12-20",
-          "end": "2026-12-22"
+          "precip_mm": 10.2,
+          "start": "2026-12-14",
+          "end": "2026-12-16"
         },
         "5": {
           "window_days": 5,
-          "precip_mm": 13.2,
-          "start": "2026-12-20",
-          "end": "2026-12-24"
+          "precip_mm": 11.0,
+          "start": "2026-12-12",
+          "end": "2026-12-16"
         },
         "10": {
           "window_days": 10,
@@ -2404,8 +2400,8 @@
       "dry_spell": {
         "threshold_mm": 1.0,
         "definition": "dia seco: precipitação < 1 mm",
-        "current_streak_days": 5,
-        "current_streak_start": "2026-12-21",
+        "current_streak_days": 0,
+        "current_streak_start": null,
         "max_streak_days": 15,
         "max_streak_start": "2026-12-01",
         "max_streak_end": "2026-12-15"

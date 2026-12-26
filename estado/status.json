@@ -1,11 +1,13 @@
 {
-  "version": "4.3.0",
-  "generated_utc": "2026-12-26T12:33:26+00:00",
+  "version": "4.3.1",
+  "generated_utc": "2026-12-26T12:43:50+00:00",
   "overall": "critical",
   "station": {
     "available": true,
     "source": "Cumulus MX Local API",
-    "current_generated_utc": "2026-12-26T12:33:26+00:00",
+    "thermal_reason": "zero_pair",
+    "thermal_unavailable": true,
+    "current_generated_utc": "2026-12-26T12:43:50+00:00",
     "cumulus_version": "5.1.5",
     "cumulus_build": "5012",
     "program_uptime": "0 days 0 hours",
@@ -32,39 +34,39 @@
     }
   },
   "data": {
-    "last_closed_day": "2026-12-25",
-    "valid_days": 1785,
-    "missing_days": 35,
-    "invalid_rows": 1,
+    "last_closed_day": "2026-12-16",
+    "valid_days": 1779,
+    "missing_days": 32,
+    "invalid_rows": 7,
     "duplicates": 0
   },
   "forecast": {
     "available": true,
     "stale": false,
-    "last_success_utc": "2026-12-26T12:15:59+00:00",
+    "last_success_utc": "2026-12-26T12:38:35+00:00",
     "ensemble_available": true
   },
   "ipma": {
     "available": true,
     "stale": false,
     "warning_count": 0,
-    "generated_utc": "2026-12-26T12:27:18+00:00"
+    "generated_utc": "2026-12-26T12:38:39+00:00"
   },
   "graphs": {
     "available": true,
-    "stale": true,
-    "last_ms": 1797930600000,
-    "sample_count": 1
+    "stale": false,
+    "last_ms": 1798287600000,
+    "sample_count": 75
   },
   "laboratory": {
     "local_model_available": true,
-    "model_id": "MRL-20261223-724",
-    "validation_improvement_pct": null,
+    "model_id": "MRL-20261216-727",
+    "validation_improvement_pct": 5.8,
     "verification_available": true,
-    "verification_samples": 13081,
-    "mrl_archive_records": 0,
-    "mrl_verified": 0,
-    "mrl_pending": 0
+    "verification_samples": 13146,
+    "mrl_archive_records": 615,
+    "mrl_verified": 543,
+    "mrl_pending": 72
   },
   "notes": {
     "camera": "A idade da câmara não é avaliada pelo Climate Analyzer porque a câmara é montada apenas no publisher.",
