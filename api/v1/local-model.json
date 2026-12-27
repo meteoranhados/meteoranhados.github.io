@@ -4,7 +4,7 @@
   "promoted": false,
   "model_id": "MRL-20261216-727",
   "version": "4.3.1",
-  "generated_utc": "2026-12-27T21:47:14+00:00",
+  "generated_utc": "2026-12-27T22:17:37+00:00",
   "trained_through": "2026-12-16",
   "training_samples_by_lead": {
     "1": 727,
@@ -77039,119 +77039,119 @@
     },
     "3": {
       "tmax": {
-        "value": 11.39,
+        "value": 8.87,
         "interval80": [
-          9.31,
-          13.46
+          4.87,
+          12.88
         ],
-        "empirical_mae": 1.29,
-        "model_spread": 3.08,
-        "confidence": "low",
+        "empirical_mae": 2.28,
+        "model_spread": 0.22,
+        "confidence": "moderate",
         "models": [
           {
             "model": "ecmwf",
             "label": "ECMWF IFS",
             "raw": 10.1,
-            "bias": 0.62,
-            "corrected": 9.48,
-            "mae_context": 1.486,
-            "n": 106,
-            "context_bucket": "season:DJF"
+            "bias": 1.184,
+            "corrected": 8.92,
+            "mae_context": 1.904,
+            "n": 45,
+            "context_bucket": "season_rain:DJF|dry"
           },
           {
             "model": "gfs",
             "label": "GFS",
             "raw": 11.6,
-            "bias": -0.963,
-            "corrected": 12.56,
-            "mae_context": 1.167,
-            "n": 23,
-            "context_bucket": "season_rain:DJF|trace"
+            "bias": 2.901,
+            "corrected": 8.7,
+            "mae_context": 3.798,
+            "n": 88,
+            "context_bucket": "season_rain:DJF|dry"
           }
         ]
       },
       "tmin": {
-        "value": 3.71,
+        "value": 2.82,
         "interval80": [
-          1.59,
-          5.82
+          0.69,
+          4.96
         ],
-        "empirical_mae": 1.23,
-        "model_spread": 4.16,
-        "confidence": "low",
+        "empirical_mae": 1.26,
+        "model_spread": 1.93,
+        "confidence": "moderate",
         "models": [
           {
             "model": "ecmwf",
             "label": "ECMWF IFS",
             "raw": 1.7,
-            "bias": -0.447,
-            "corrected": 2.15,
-            "mae_context": 1.11,
-            "n": 106,
-            "context_bucket": "season:DJF"
+            "bias": -0.608,
+            "corrected": 2.31,
+            "mae_context": 1.072,
+            "n": 45,
+            "context_bucket": "season_rain:DJF|dry"
           },
           {
             "model": "gfs",
             "label": "GFS",
             "raw": 4.9,
-            "bias": -1.413,
-            "corrected": 6.31,
-            "mae_context": 1.436,
-            "n": 23,
-            "context_bucket": "season_rain:DJF|trace"
+            "bias": 0.66,
+            "corrected": 4.24,
+            "mae_context": 1.774,
+            "n": 88,
+            "context_bucket": "season_rain:DJF|dry"
           }
         ]
       },
       "tmean": {
-        "value": 6.69,
+        "value": 5.4,
         "interval80": [
-          5.13,
-          8.24
+          2.94,
+          7.85
         ],
-        "empirical_mae": 1.02,
-        "model_spread": 3.2,
-        "confidence": "low",
+        "empirical_mae": 1.47,
+        "model_spread": 0.97,
+        "confidence": "moderate",
         "models": [
           {
             "model": "ecmwf",
             "label": "ECMWF IFS",
             "raw": 5.13,
-            "bias": -0.067,
+            "bias": -0.065,
             "corrected": 5.2,
-            "mae_context": 0.988,
-            "n": 106,
-            "context_bucket": "season:DJF"
+            "mae_context": 1.229,
+            "n": 45,
+            "context_bucket": "season_rain:DJF|dry"
           },
           {
             "model": "gfs",
             "label": "GFS",
             "raw": 7.37,
-            "bias": -1.033,
-            "corrected": 8.4,
-            "mae_context": 1.059,
-            "n": 23,
-            "context_bucket": "season_rain:DJF|trace"
+            "bias": 1.198,
+            "corrected": 6.17,
+            "mae_context": 2.395,
+            "n": 88,
+            "context_bucket": "season_rain:DJF|dry"
           }
         ]
       },
       "precip": {
-        "probability_pct": 29.5,
-        "expected_mm": 0.51,
-        "conditional_mm": 1.73,
+        "probability_pct": 2.7,
+        "expected_mm": 0.02,
+        "conditional_mm": 0.67,
         "conditional_range80_mm": [
-          0.63,
-          3.23
+          2.17,
+          3.0
         ],
-        "confidence": "low",
-        "raw_model_mean_mm": 0.43,
-        "raw_model_spread_mm": 1.2,
-        "n_context": 23,
-        "context_bucket": "season_rain:DJF|trace",
+        "confidence": "moderate",
+        "raw_model_mean_mm": 0.17,
+        "raw_model_spread_mm": 0.4,
+        "n_context": 88,
+        "context_bucket": "season_rain:DJF|dry",
         "models": [
           {
             "model": "best_match",
             "label": "Best Match",
-            "raw": 1.2
+            "raw": 0.4
           },
           {
             "model": "ecmwf",
@@ -77170,15 +77170,15 @@
       "scenario": {
         "season": "DJF",
         "month": 12,
-        "rain_signal": "trace",
+        "rain_signal": "dry",
         "cloud": "overcast",
         "wind": "breezy",
         "humidity": "humid",
         "pressure": "high",
-        "raw_precip_mean": 0.433,
-        "rain_vote": 0.333
+        "raw_precip_mean": 0.167,
+        "rain_vote": 0.0
       },
-      "scenario_label": "chuva incerta · céu muito nublado · vento moderado"
+      "scenario_label": "sinal seco · céu muito nublado · vento moderado"
     },
     "5": {
       "tmax": {
@@ -88743,5 +88743,5 @@
     "validation": "holdout cronológico e comparação estritamente pareada: Meteo Beira Douro e Best Match são avaliados nos mesmos dias",
     "safety": "permanece no Observatório como experimental; não substitui automaticamente a previsão pública"
   },
-  "forecast_updated_utc": "2026-12-27T21:47:14+00:00"
+  "forecast_updated_utc": "2026-12-27T22:17:37+00:00"
 }
