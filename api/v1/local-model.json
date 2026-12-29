@@ -4,7 +4,7 @@
   "promoted": false,
   "model_id": "MRL-20261216-727",
   "version": "4.3.1",
-  "generated_utc": "2026-12-29T10:38:34+00:00",
+  "generated_utc": "2026-12-29T11:08:56+00:00",
   "trained_through": "2026-12-16",
   "training_samples_by_lead": {
     "1": 727,
@@ -77279,22 +77279,22 @@
       },
       "precip": {
         "probability_pct": 25.5,
-        "expected_mm": 0.6,
-        "conditional_mm": 2.35,
+        "expected_mm": 0.95,
+        "conditional_mm": 3.73,
         "conditional_range80_mm": [
-          1.53,
-          8.51
+          2.43,
+          13.53
         ],
         "confidence": "low",
-        "raw_model_mean_mm": 0.59,
-        "raw_model_spread_mm": 1.76,
+        "raw_model_mean_mm": 0.93,
+        "raw_model_spread_mm": 2.8,
         "n_context": 24,
         "context_bucket": "season_rain:DJF|trace",
         "models": [
           {
             "model": "best_match",
             "label": "Best Match",
-            "raw": 1.76
+            "raw": 2.8
           },
           {
             "model": "ecmwf",
@@ -77315,13 +77315,13 @@
         "month": 1,
         "rain_signal": "trace",
         "cloud": "mixed",
-        "wind": "calm",
+        "wind": "breezy",
         "humidity": "normal",
         "pressure": "high",
-        "raw_precip_mean": 0.587,
+        "raw_precip_mean": 0.933,
         "rain_vote": 0.333
       },
-      "scenario_label": "chuva incerta · nebulosidade variável · vento fraco"
+      "scenario_label": "chuva incerta · nebulosidade variável · vento moderado"
     },
     "7": {
       "tmax": {
@@ -88743,5 +88743,5 @@
     "validation": "holdout cronológico e comparação estritamente pareada: Meteo Beira Douro e Best Match são avaliados nos mesmos dias",
     "safety": "permanece no Observatório como experimental; não substitui automaticamente a previsão pública"
   },
-  "forecast_updated_utc": "2026-12-29T10:38:34+00:00"
+  "forecast_updated_utc": "2026-12-29T11:08:56+00:00"
 }
