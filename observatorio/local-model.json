@@ -4,7 +4,7 @@
   "promoted": false,
   "model_id": "MRL-20261216-727",
   "version": "4.3.1",
-  "generated_utc": "2026-12-31T10:45:13+00:00",
+  "generated_utc": "2026-12-31T11:15:54+00:00",
   "trained_through": "2026-12-16",
   "training_samples_by_lead": {
     "1": 727,
@@ -76993,22 +76993,22 @@
       },
       "precip": {
         "probability_pct": 91.3,
-        "expected_mm": 12.63,
-        "conditional_mm": 13.83,
+        "expected_mm": 8.31,
+        "conditional_mm": 9.1,
         "conditional_range80_mm": [
-          8.25,
-          19.64
+          5.43,
+          12.93
         ],
         "confidence": "moderate",
-        "raw_model_mean_mm": 7.7,
-        "raw_model_spread_mm": 6.0,
+        "raw_model_mean_mm": 5.07,
+        "raw_model_spread_mm": 3.4,
         "n_context": 53,
         "context_bucket": "season_rain:DJF|rain",
         "models": [
           {
             "model": "best_match",
             "label": "Best Match",
-            "raw": 11.2
+            "raw": 3.3
           },
           {
             "model": "ecmwf",
@@ -77032,7 +77032,7 @@
         "wind": "windy",
         "humidity": "humid",
         "pressure": "normal",
-        "raw_precip_mean": 7.7,
+        "raw_precip_mean": 5.067,
         "rain_vote": 1.0
       },
       "scenario_label": "sinal de chuva · céu muito nublado · vento forte"
@@ -77135,23 +77135,23 @@
         ]
       },
       "precip": {
-        "probability_pct": 79.2,
-        "expected_mm": 3.15,
-        "conditional_mm": 3.98,
+        "probability_pct": 90.9,
+        "expected_mm": 4.85,
+        "conditional_mm": 5.33,
         "conditional_range80_mm": [
-          1.56,
-          6.46
+          2.09,
+          8.66
         ],
         "confidence": "moderate",
-        "raw_model_mean_mm": 1.77,
-        "raw_model_spread_mm": 4.2,
+        "raw_model_mean_mm": 2.37,
+        "raw_model_spread_mm": 3.1,
         "n_context": 49,
         "context_bucket": "season_rain:DJF|rain",
         "models": [
           {
             "model": "best_match",
             "label": "Best Match",
-            "raw": 0.0
+            "raw": 1.8
           },
           {
             "model": "ecmwf",
@@ -77173,10 +77173,10 @@
         "rain_signal": "rain",
         "cloud": "overcast",
         "wind": "breezy",
-        "humidity": "normal",
-        "pressure": "high",
-        "raw_precip_mean": 1.767,
-        "rain_vote": 0.667
+        "humidity": "humid",
+        "pressure": "normal",
+        "raw_precip_mean": 2.367,
+        "rain_vote": 1.0
       },
       "scenario_label": "sinal de chuva · céu muito nublado · vento moderado"
     },
@@ -88743,5 +88743,5 @@
     "validation": "holdout cronológico e comparação estritamente pareada: Meteo Beira Douro e Best Match são avaliados nos mesmos dias",
     "safety": "permanece no Observatório como experimental; não substitui automaticamente a previsão pública"
   },
-  "forecast_updated_utc": "2026-12-31T10:45:13+00:00"
+  "forecast_updated_utc": "2026-12-31T11:15:54+00:00"
 }
